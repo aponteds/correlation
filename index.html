@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Adivina la Correlación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;--grid:#edf1f6;--ink:#2b2a1f;--ink2:#5d5a4b;--muted:#8a8676;
+  --moss:#4f7a3a;--green:#4f9a3c;--blue:#3f7fd6;--orange:#e8a33d;--coral:#e2574c;
+  --yellow:#ffd84d;--sticky:#fff1a8;--tape:rgba(151,166,127,.55);
+  --hand:"Caveat","Comic Sans MS","Chalkboard SE",cursive;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wobble:255px 15px 225px 15px/15px 225px 15px 255px;
+  --wobble2:15px 225px 15px 255px/255px 15px 225px 15px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{color:var(--ink);font-family:var(--sans);line-height:1.45}
+body{min-height:100vh;background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.screen{display:none}
+.screen.active{display:block;animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ico{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.ico svg{width:100%;height:100%;display:block;filter:url(#rough);overflow:visible}
+.hand{font-family:var(--hand)}
+.hl{background:linear-gradient(transparent 55%,rgba(255,216,77,.8) 55%,rgba(255,216,77,.8) 88%,transparent 88%);padding:0 .1em}
+.sketch{border:2px solid var(--ink);border-radius:var(--wobble);background:var(--paper)}
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:21px;background:var(--tape);transform:translateX(-50%) rotate(-4deg);z-index:2;pointer-events:none}
+
+/* ---------- Menú ---------- */
+.hero{margin:6px 0 4px;position:relative;text-align:center}
+.hero canvas{width:100%;height:130px;display:block}
+.logo-row{display:flex;justify-content:center;align-items:center;gap:8px;font-family:var(--hand);font-size:24px;color:var(--moss);font-weight:700}
+h1{font-family:var(--hand);font-weight:700;font-size:clamp(44px,12vw,62px);line-height:.95;margin-top:2px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:10px auto 0;max-width:36ch;font-size:16px}
+.sect{font-family:var(--hand);font-size:30px;font-weight:700;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.sect .ico{color:var(--moss)}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.mode-card{position:relative;border:2px solid var(--ink);border-radius:var(--wobble);background:var(--paper);padding:14px 12px 10px;text-align:left;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-size:inherit;box-shadow:3px 3px 0 rgba(43,42,31,.12)}
+.mode-card:nth-child(odd){transform:rotate(-1deg)}
+.mode-card:nth-child(even){transform:rotate(1deg);border-radius:var(--wobble2)}
+.mode-card:hover{transform:rotate(0) translateY(-2px)}
+.mode-card.sel{background:var(--sticky);box-shadow:4px 4px 0 rgba(43,42,31,.18)}
+.mode-card.sel::before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:19px;background:var(--tape);transform:translateX(-50%) rotate(-5deg)}
+.mode-card .big-ico{width:44px;height:44px;display:block;color:var(--blue)}
+.mode-card .big-ico svg{width:100%;height:100%;filter:url(#rough)}
+.mode-card b{display:block;font-family:var(--hand);font-size:25px;line-height:1;margin-top:4px}
+.mode-card small{display:block;color:var(--ink2);font-size:13px;margin-top:3px;line-height:1.3}
+.mode-card .rec{font-family:var(--hand);font-size:19px;color:var(--orange);margin-top:4px;min-height:22px;display:flex;align-items:center;gap:4px;font-weight:700}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:2px solid var(--ink);border-radius:var(--wobble2);background:var(--paper);padding:8px 4px 6px;cursor:pointer;transition:background .2s,transform .15s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.seg button .chilis{display:flex;gap:1px;color:var(--coral);font-size:18px;min-height:22px}
+.seg button span.t{font-family:var(--hand);font-size:24px;font-weight:700;line-height:1}
+.seg button.sel{background:var(--sticky);transform:rotate(-1.5deg)}
+.hint{color:var(--ink2);font-size:14px;margin-top:8px;min-height:20px;text-align:center}
+.rules{margin-top:22px;padding:16px 16px 14px;background:var(--sticky);transform:rotate(-.6deg);box-shadow:3px 4px 0 rgba(43,42,31,.1)}
+.rules h3{font-family:var(--hand);font-size:26px;margin-bottom:6px}
+.rules ul{list-style:none;display:grid;gap:7px;font-size:14.5px}
+.rules li{display:flex;gap:9px;align-items:flex-start}
+.rules li .ico{margin-top:2px;font-size:18px}
+.sign{text-align:center;font-family:var(--hand);font-size:20px;color:var(--muted);margin-top:26px}
+
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 16px 6px;font-family:var(--hand);font-size:25px;font-weight:700;background:var(--paper);cursor:pointer;transition:transform .15s,background .2s,box-shadow .15s;box-shadow:2px 3px 0 rgba(43,42,31,.15);display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.1}
+.btn:hover{transform:translateY(-1px) rotate(-.5deg)}
+.btn:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(43,42,31,.15)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.btn.primary{background:var(--moss);color:#fff;border-color:var(--ink)}
+.btn.wide{width:100%;margin-top:22px;font-size:32px;padding:10px}
+
+/* ---------- Juego ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.icon-btn{border:2px solid var(--ink);background:var(--paper);width:42px;height:42px;border-radius:var(--wobble2);font-size:22px;cursor:pointer;flex:none;display:grid;place-items:center}
+#lives{display:flex;gap:1px;font-size:24px}
+#lives .on{color:var(--coral)}
+#lives .on svg path{fill:var(--coral)}
+#lives .off{color:#cfcbbb}
+.stat{font-family:var(--hand);font-size:26px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.stat .ico{font-size:24px}
+.stat.coin .ico{color:var(--orange)}
+.stat.fire{color:var(--coral)}
+.stat em{font-style:normal;background:var(--yellow);color:var(--ink);padding:0 6px;border-radius:8px;font-size:20px;transform:rotate(-4deg);display:inline-block}
+.grow{flex:1}
+.muted{color:var(--muted)}
+.pop{animation:pop .5s ease}
+@keyframes pop{35%{transform:scale(1.4) rotate(-6deg)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--ink);background:var(--paper);padding:3px 11px 2px;border-radius:var(--wobble2);font-family:var(--hand);font-size:21px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s;display:flex;align-items:center;gap:5px}
+.chip .ico{color:var(--blue)}
+.chip.sel{background:var(--sticky);transform:rotate(-2deg)}
+.queued{font-family:var(--hand);font-size:20px;color:var(--blue);min-height:24px;margin-top:2px}
+.special{display:none;margin:4px 0 4px;padding:8px 14px 6px;background:#ffe0dc;border:2px dashed var(--coral);border-radius:var(--wobble);font-family:var(--hand);font-size:26px;font-weight:700;color:var(--coral);animation:wiggle .8s ease 2;align-items:center;gap:8px}
+.special.on{display:flex}
+@keyframes wiggle{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.prompt{margin:6px 0 14px;font-size:16.5px;min-height:46px;display:flex;gap:10px;align-items:flex-start}
+.prompt .ico{font-size:30px;color:var(--blue);margin-top:-2px}
+.plotwrap{position:relative;width:100%;aspect-ratio:1/1;border:2px solid var(--ink);border-radius:var(--wobble);background:var(--paper);box-shadow:4px 5px 0 rgba(43,42,31,.1)}
+.plotwrap canvas{display:block;width:100%;height:100%;border-radius:inherit}
+.plotwrap.taped::before{content:"";position:absolute;top:-10px;left:16px;width:64px;height:20px;background:var(--tape);transform:rotate(-8deg);z-index:2;pointer-events:none}
+.plotwrap.taped::after{content:"";position:absolute;top:-10px;right:16px;width:64px;height:20px;background:var(--tape);transform:rotate(7deg);z-index:2;pointer-events:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2 .plotwrap:nth-child(even){border-radius:var(--wobble2)}
+.tap{cursor:pointer;transition:transform .2s,background .2s}
+.tap:hover{transform:rotate(-1deg)}
+.tap.assigned{background:#fffbe0}
+.numb{position:absolute;top:-12px;right:-8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--hand);font-size:28px;font-weight:700;background:var(--yellow);border:2px solid var(--ink);transform:scale(0) rotate(-30deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1);z-index:3}
+.numb.on{transform:scale(1) rotate(-6deg)}
+.tag{position:absolute;left:10px;top:4px;font-family:var(--hand);font-size:30px;font-weight:700;color:var(--blue)}
+.rb{position:absolute;left:6px;bottom:6px;right:6px;font-family:var(--hand);font-size:19px;font-weight:700;padding:2px 8px;background:var(--sticky);border:1.5px solid var(--ink);border-radius:var(--wobble2);opacity:0;transform:translateY(8px) rotate(-2deg);transition:all .35s ease;text-align:center;line-height:1.15}
+.rb.on{opacity:1;transform:rotate(-1.5deg)}
+.rb.ok{background:#dff3d4}
+.rb.bad{background:#ffe0dc}
+.controls{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.controls.done{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.slider-wrap{display:flex;align-items:center;gap:8px;font-family:var(--hand);font-size:22px;font-weight:700}
+input[type=range]{flex:1;accent-color:var(--moss);height:30px}
+.num{flex:1;min-width:0;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wobble2);color:var(--ink);padding:6px 14px 4px;font-size:34px;font-family:var(--hand);font-weight:700}
+.num:focus{outline:none;background:#fffbe0}
+.live{border:2px dashed var(--ink2);border-radius:var(--wobble2);padding:8px 14px 6px;font-size:15px;color:var(--ink2);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.85)}
+.live b{color:var(--ink);font-family:var(--hand);font-size:28px;line-height:1}
+.live .sp{flex:1}
+.feedback{display:none;position:relative;margin-top:22px;background:var(--sticky);padding:20px 18px 18px;transform:rotate(-.7deg);box-shadow:4px 6px 0 rgba(43,42,31,.12);border-radius:2px 2px 18px 2px}
+.feedback::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;background:var(--tape);transform:translateX(-50%) rotate(-3deg)}
+.feedback.show{display:block;animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-4deg)}to{opacity:1;transform:rotate(-.7deg)}}
+.fb-head{display:flex;align-items:center;gap:10px;font-family:var(--hand);font-size:42px;font-weight:700;line-height:1}
+.fb-head .ico{font-size:40px}
+.fb-head.fine{color:var(--green)}.fb-head.close{color:var(--orange)}.fb-head.miss{color:var(--coral)}
+.fb-gain{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:var(--hand);font-size:23px;font-weight:700;margin-top:6px}
+.fb-gain span{display:flex;align-items:center;gap:4px}
+.fb-rows{margin:12px 0}
+.fb-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1.5px dashed rgba(43,42,31,.25);font-size:14.5px}
+.fb-row span{color:var(--ink2)}
+.fb-row b{font-family:var(--hand);font-size:24px;text-align:right;line-height:1.1}
+.fb-row b.g{color:var(--green)}
+.fb-text{font-size:15px;line-height:1.55;margin:4px 0 16px;display:flex;gap:10px}
+.fb-text .ico{font-size:26px;color:var(--orange);margin-top:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--hand);font-size:20px;font-weight:700;margin-bottom:8px}
+.legend i{display:inline-block;width:20px;height:4px;border-radius:3px;vertical-align:middle;margin-right:5px}
+.shake{animation:shake .45s ease}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ---------- Fin ---------- */
+.over-card{padding:22px 18px;margin-top:18px;text-align:center}
+.over-title{font-family:var(--hand);font-size:52px;font-weight:700;line-height:1}
+.over-score{font-family:var(--hand);font-size:84px;font-weight:700;line-height:1;margin:12px 0 4px;display:flex;justify-content:center;align-items:center;gap:10px}
+.over-score .ico{color:var(--orange);font-size:66px}
+.hist{font-size:16px;letter-spacing:1px;margin:14px 0;word-break:break-all}
+.ms{text-align:left;margin-top:10px}
+.ms div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1.5px dashed rgba(43,42,31,.25);font-size:15px;gap:8px}
+.ms span{display:flex;align-items:center;gap:6px}
+.ms b{font-family:var(--hand);font-size:23px}
+.over-actions{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px) rotate(-1deg);background:var(--sticky);border:2px solid var(--ink);border-radius:var(--wobble2);padding:6px 16px 4px;font-family:var(--hand);font-size:24px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s ease;max-width:90vw;text-align:center;z-index:9;box-shadow:3px 4px 0 rgba(43,42,31,.15)}
+#toast.on{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:8;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="app">
+
+  <section id="menu" class="screen active">
+    <div class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <h1>Adivina la <span class="hl">correlación</span></h1>
+      <p class="sub">Un juego para entrenar el ojo con nubes de puntos. Sin fórmulas (bueno, alguna).</p>
+    </div>
+    <p class="sect"><span class="ico" data-i="pin"></span>¿A qué jugamos?</p>
+    <div id="modeGrid" class="mode-grid"></div>
+    <p class="sect"><span class="ico" data-i="chili"></span>¿Cuánto picante?</p>
+    <div id="diffSeg" class="seg"></div>
+    <p id="diffHint" class="hint"></p>
+    <button id="playBtn" class="btn primary wide">¡A jugar! <span class="ico" data-i="play"></span></button>
+    <div class="rules tape">
+      <h3>Cómo va esto</h3>
+      <ul>
+        <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Empiezas con <b>3 vidas</b>. Fallar quita una.</span></li>
+        <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Acierto fino: <b>+1 vida y +5 monedas</b>. Cerca: <b>+1 moneda</b>.</span></li>
+        <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span><b>3 aciertos seguidos</b> y las monedas valen el doble.</span></li>
+        <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>De vez en cuando se cuela un <b>outlier</b>. Cázalo.</span></li>
+        <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Puedes cambiar de modo entre rondas.</span></li>
+      </ul>
+    </div>
+    <p class="sign">Dibujado a mano (bueno, casi) por Álvaro Ponte</p>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="topbar">
+      <button id="backBtn" class="icon-btn" aria-label="Volver al menú"><span class="ico" data-i="back"></span></button>
+      <div id="lives"></div>
+      <div class="grow"></div>
+      <div class="stat fire" id="streak"></div>
+      <div class="stat coin"><span class="ico" data-i="coin"></span><span id="coins">0</span></div>
+    </div>
+    <div id="modeChips" class="chips"></div>
+    <div id="queued" class="queued"></div>
+    <div id="special" class="special"><span class="ico" data-i="lens"></span>¡Ronda especial! Caza el outlier</div>
+    <div id="prompt" class="prompt"></div>
+    <div id="stage"></div>
+    <div id="controls" class="controls"></div>
+    <div id="feedback" class="feedback"></div>
+  </section>
+
+  <section id="over" class="screen">
+    <div class="over-card sketch tape" id="overBody"></div>
+    <div class="over-actions">
+      <button id="shareBtn" class="btn primary"><span class="ico" data-i="share"></span>Compartir resultado</button>
+      <button id="againBtn" class="btn"><span class="ico" data-i="again"></span>Otra partida</button>
+      <button id="menuBtn" class="btn"><span class="ico" data-i="back"></span>Volver al menú</button>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= Iconos dibujados ================= */
+const SV=(b,fill)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const D=(x,y,r=1.7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
+const ICONS={
+  corr:SV(`<path d="M3 3.5v17h17.5"/>${D(7,16)}${D(9.5,13.5)}${D(12,14)}${D(13,10.5)}${D(16,9)}${D(18.5,6)}${D(10,17)}`),
+  line:SV(`<path d="M3 3.5v17h17.5"/>${D(7,15)}${D(10,14)}${D(12,10)}${D(16,9.5)}${D(17,6)}<path d="M5 18.5 L20 4.5" stroke-width="2.4"/>`),
+  mean:SV(`<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>${D(12,12,2)}`),
+  order:SV(`<path d="M5 20v-3.5M10 20v-7M15 20v-10.5M20 20v-15" stroke-width="3"/><path d="M3 21.5h19"/>`),
+  build:SV(`<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/>${D(5,7,1.3)}${D(8,4,1.3)}${D(3,11,1.3)}`),
+  slope:SV(`<path d="M3 21.5h18.5M3 21.5V3"/><path d="M5 19L12 7" stroke-width="2.4"/><path d="M8 19.5L21 15" stroke-width="2.4"/><path d="M15.5 5.2a2.3 2.3 0 1 1 3.2 2.1c-.8.4-1.2.9-1.2 1.7"/>${D(17.5,11.4,1.1)}`),
+  outlier:SV(`<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5" stroke-width="2.6"/>${D(10,10,2)}`),
+  lens:SV(`<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5" stroke-width="2.6"/>${D(10,10,2)}`),
+  heart:SV(`<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.7c0 5.8-7.5 10.4-7.5 10.4z"/>`),
+  coin:SV(`<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.8" stroke-width="1.4"/><path d="M10.6 14.6v-4.4M10.6 11.4c.6-1.2 1.7-1.6 2.9-1.3" stroke-width="1.8"/>`),
+  fire:SV(`<path d="M12 21.5c-3.8 0-6.5-2.6-6.5-6 0-3.7 3.2-5.3 3.2-9 2.2 1.1 3.8 3.2 3.8 5.4 1-.9 1.6-2.2 1.6-3.6 2.2 1.6 4.4 4.5 4.4 7.4 0 3.3-2.7 5.8-6.5 5.8z"/>`),
+  chili:SV(`<path d="M6.5 9.5c3.5-.5 10 1 13 8.5-6 .5-12.5-2.5-13-8.5z"/><path d="M6.5 9.5C5.5 7.5 6.5 5 9 4.5"/>`),
+  pin:SV(`<path d="M12 21v-6"/><path d="M7 15h10l-2-4V5h-6v6z"/>`),
+  play:SV(`<path d="M7 4.5l12 7.5-12 7.5z"/>`),
+  back:SV(`<path d="M15 5l-7 7 7 7"/>`),
+  share:SV(`<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>`),
+  again:SV(`<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4.5H15"/>`),
+  swap:SV(`<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>`),
+  target:SV(`<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>${D(12,12,1.6)}`),
+  check:SV(`<path d="M4 12.5l5 5L20 6" stroke-width="3"/>`),
+  almost:SV(`<path d="M3.5 13c2.5-4 5-4 8.5 0s6 4 8.5 0" stroke-width="3"/>`),
+  cross:SV(`<path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke-width="3"/>`),
+  bulb:SV(`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
+  eye:SV(`<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`),
+  trophy:SV(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.5 4.5 3.7 4.8M16 6h3.5c0 3-1.5 4.5-3.7 4.8M12 13v4M8.5 20.5h7M10 17h4"/>`),
+  wand:SV(`<path d="M4 20L15 9"/><path d="M17 3v3M15.5 4.5h3M20 8v2M19 9h2M12 4v1.5"/>`)
+};
+const ico=(k,style='')=>`<span class="ico"${style?` style="${style}"`:''}>${ICONS[k]||''}</span>`;
+function paintIcons(root=document){root.querySelectorAll('.ico[data-i]').forEach(e=>{e.innerHTML=ICONS[e.dataset.i]||''})}
+
+/* ================= Utilidades ================= */
+const $=s=>document.querySelector(s);
+const TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=t=>1-Math.pow(1-t,3);
+const prog=(t0,now,d)=>ease(clamp((now-t0)/d,0,1));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const sgn=()=>Math.random()<.5?-1:1;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v)}
+function fmt(v,d=2){if(!isFinite(v))return '—';let s=Math.abs(v)<.5*Math.pow(10,-d)?(0).toFixed(d):v.toFixed(d);return s.replace('.',',').replace('-','−')}
+function fmtIn(v){return v.toFixed(2).replace('.',',')}
+function fmtInt(v){return Math.round(v).toLocaleString('es-ES')}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+const COL={pt:'#2b2a1f',user:'#3f7fd6',green:'#4f9a3c',mean:'#e8a33d',coral:'#e2574c',muted:'#8a8676',ink:'#2b2a1f',grid:'#edf1f6'};
+const HANDF='"Caveat","Comic Sans MS",cursive';
+
+/* ================= Estadística ================= */
+function stdz(v){const n=v.length;let m=0;for(const x of v)m+=x;m/=n;let s=0;for(const x of v)s+=(x-m)*(x-m);s=Math.sqrt(s/n)||1;return v.map(x=>(x-m)/s)}
+// n puntos de una normal bivariante con correlación muestral EXACTA r
+function genZ(n,r){
+  let a=[],b=[];for(let i=0;i<n;i++){a.push(randn());b.push(randn())}
+  a=stdz(a);b=stdz(b);let c=0;for(let i=0;i<n;i++)c+=a[i]*b[i];c/=n;
+  b=stdz(b.map((x,i)=>x-c*a[i]));const k=Math.sqrt(Math.max(0,1-r*r));
+  return a.map((x,i)=>[x,r*x+k*b[i]]);
+}
+function randScale(){return{mx:rand(20,80),my:rand(20,80),sx:rand(6,16),sy:rand(6,16)}}
+function scaleZ(z,o){return z.map(([x,y])=>[o.mx+o.sx*x,o.my+o.sy*y])}
+function stats(p){
+  const n=p.length;let mx=0,my=0;for(const[x,y]of p){mx+=x;my+=y}mx/=n;my/=n;
+  let sxx=0,syy=0,sxy=0;for(const[x,y]of p){const dx=x-mx,dy=y-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}
+  const ok=sxx>1e-12&&syy>1e-12;const r=ok?sxy/Math.sqrt(sxx*syy):0;const b=sxx>1e-12?sxy/sxx:0;
+  return{n,mx,my,ok,sx:Math.sqrt(sxx/Math.max(1,n-1)),sy:Math.sqrt(syy/Math.max(1,n-1)),r,b,a:my-b*mx,sse:syy-(sxx>1e-12?sxy*sxy/sxx:0)};
+}
+function median(v){const s=[...v].sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function viewOf(pts,pad=.1){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const[x,y]of pts){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const dx=(x1-x0)||1,dy=(y1-y0)||1;return{xmin:x0-dx*pad,xmax:x1+dx*pad,ymin:y0-dy*pad,ymax:y1+dy*pad}}
+function pickR(d=S.diff){
+  if(d==='easy')return Math.random()<.5?sgn()*rand(.76,.98):rand(-.24,.24);
+  if(d==='hard')return sgn()*rand(.4,.7);
+  return rand(-.97,.97);
+}
+function grade(err,f,c){return err<=f+1e-9?'fine':err<=c+1e-9?'close':'miss'}
+
+/* ================= Textos ================= */
+function describeR(r){
+  const a=Math.abs(r),s=r>=0?'positiva':'negativa',dir=r>=0?'si x sube, y tiende a subir':'si x sube, y tiende a bajar';
+  if(a>=.9)return `Puntos casi en fila india: relación ${s} muy fuerte (${dir}).`;
+  if(a>=.7)return `Una elipse estrecha, tipo puro: relación ${s} fuerte, con algo de ruido.`;
+  if(a>=.4)return `Una elipse gordita: hay tendencia ${s}, pero con bastante dispersión.`;
+  if(a>=.2)return `Casi una pelota, apenas inclinada: relación ${s} débil.`;
+  return 'Una pelota redonda: no hay relación lineal que rascar.';
+}
+function r2txt(r){return `Y r² = ${fmt(r*r*100,0)} %: la parte de la variabilidad de y que «explica» la recta.`}
+function biasTip(r,g){
+  if(Math.sign(g)!==Math.sign(r)&&Math.abs(r)>.15&&Math.abs(g)>.05)return 'Ojo al signo: si la nube baja hacia la derecha, r es negativa.';
+  const d=Math.abs(g)-Math.abs(r);
+  if(d<-.1)return 'Te quedaste corto: los r moderados parecen más flojos de lo que son (le pasa a casi todo el mundo).';
+  if(d>.1)return 'Te pasaste: inclinación no es fuerza; mira lo estrecha que es la nube.';
+  return '';
+}
+
+/* ================= Lienzo a mano ================= */
+class Plot{
+  constructor(wrap,interactive){
+    this.wrap=wrap;this.c=document.createElement('canvas');wrap.appendChild(this.c);
+    this.ctx=this.c.getContext('2d');this.pad=12;this.w=1;this.h=1;this.seed=Math.random()*1000;
+    this.view={xmin:0,xmax:1,ymin:0,ymax:1};
+    if(interactive){this.c.style.touchAction='none';this.c.style.cursor='crosshair'}
+  }
+  resize(){const r=this.c.getBoundingClientRect(),d=window.devicePixelRatio||1;this.w=Math.max(1,r.width);this.h=Math.max(1,r.height);
+    this.c.width=Math.round(this.w*d);this.c.height=Math.round(this.h*d);this.ctx.setTransform(d,0,0,d,0,0);this.pad=Math.max(14,this.w*.045)}
+  X(x){const v=this.view;return this.pad+(x-v.xmin)/(v.xmax-v.xmin)*(this.w-2*this.pad)}
+  Y(y){const v=this.view;return this.h-this.pad-(y-v.ymin)/(v.ymax-v.ymin)*(this.h-2*this.pad)}
+  iX(px){const v=this.view;return v.xmin+(px-this.pad)/(this.w-2*this.pad)*(v.xmax-v.xmin)}
+  iY(py){const v=this.view;return v.ymin+(this.h-this.pad-py)/(this.h-2*this.pad)*(v.ymax-v.ymin)}
+  pos(e){const r=this.c.getBoundingClientRect();const px=clamp(e.clientX-r.left,this.pad,this.w-this.pad),py=clamp(e.clientY-r.top,this.pad,this.h-this.pad);return{px,py,x:this.iX(px),y:this.iY(py)}}
+  get rad(){return clamp(this.w/140,2,3.6)}
+  // trazo con un poco de temblor de lápiz (determinista)
+  wob(i){return Math.sin(this.seed+i*12.9898)*.9}
+  hline(x1,y1,x2,y2){const c=this.ctx,n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/40));c.moveTo(x1,y1);
+    for(let i=1;i<=n;i++){const t=i/n,ox=i<n?this.wob(i+x1):0,oy=i<n?this.wob(i*3+y1):0;c.lineTo(lerp(x1,x2,t)+ox,lerp(y1,y2,t)+oy)}}
+  clear(){const c=this.ctx,w=this.w,h=this.h,p=this.pad;c.clearRect(0,0,w,h);
+    c.strokeStyle=COL.grid;c.lineWidth=1;c.beginPath();const s=Math.max(16,(w-2*p)/12);
+    for(let x=p;x<=w-p+1;x+=s){c.moveTo(Math.round(x)+.5,p);c.lineTo(Math.round(x)+.5,h-p)}
+    for(let y=h-p;y>=p-1;y-=s){c.moveTo(p,Math.round(y)+.5);c.lineTo(w-p,Math.round(y)+.5)}c.stroke();
+    c.strokeStyle='rgba(43,42,31,.55)';c.lineWidth=1.6;c.lineCap='round';c.beginPath();
+    this.hline(p,h-p,p,p+4);this.hline(p,h-p,w-p-4,h-p);
+    c.moveTo(p-4,p+9);c.lineTo(p,p+3);c.lineTo(p+4,p+9);c.moveTo(w-p-9,h-p-4);c.lineTo(w-p-3,h-p);c.lineTo(w-p-9,h-p+4);c.stroke()}
+  points(pts,{now=0,t0=null,color=COL.pt,alpha=.75,rad=null,stagger=4,skip=-1}={}){
+    const c=this.ctx,R=rad||this.rad;c.fillStyle=color;
+    for(let i=0;i<pts.length;i++){if(i===skip)continue;let k=1;
+      if(t0!==null)k=ease(clamp((now-t0-i*stagger)/380,0,1));if(k<=0)continue;
+      const pop=k<1?1+.5*Math.sin(k*Math.PI):1;
+      c.globalAlpha=alpha*k;c.beginPath();c.arc(this.X(pts[i][0]),this.Y(pts[i][1]),R*pop,0,TAU);c.fill()}
+    c.globalAlpha=1}
+  clip(){const c=this.ctx;c.beginPath();c.rect(this.pad,this.pad,this.w-2*this.pad,this.h-2*this.pad);c.clip()}
+  seg(x1,y1,x2,y2,color,w=1,alpha=1,dash=null){const c=this.ctx;c.save();this.clip();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';if(dash)c.setLineDash(dash);
+    c.beginPath();c.moveTo(this.X(x1),this.Y(y1));c.lineTo(this.X(x2),this.Y(y2));c.stroke();c.restore()}
+  line(a,b,{color=COL.green,width=3,dash=null,progress=1,alpha=1}={}){if(progress<=0)return;const v=this.view,c=this.ctx;
+    const cx=(v.xmin+v.xmax)/2,h=(v.xmax-v.xmin)/2*progress,x0=cx-h,x1=cx+h;
+    const X0=this.X(x0),Y0=this.Y(a+b*x0),X1=this.X(x1),Y1=this.Y(a+b*x1);
+    c.save();this.clip();c.strokeStyle=color;c.lineCap='round';c.lineJoin='round';if(dash)c.setLineDash(dash);
+    c.globalAlpha=alpha;c.lineWidth=width;c.beginPath();this.hline(X0,Y0,X1,Y1);c.stroke();
+    if(!dash){c.globalAlpha=alpha*.35;c.lineWidth=width*.6;c.beginPath();this.hline(X0+1,Y0-1.6,X1-1,Y1-1.2);c.stroke()}
+    c.restore()}
+  mean(x,y,color,k=1,label=''){if(k<=0)return;const c=this.ctx,X=this.X(x),Y=this.Y(y),R=10*(.5+.5*k);c.save();c.globalAlpha=k;c.strokeStyle=color;c.lineWidth=2.4;c.lineCap='round';
+    c.beginPath();c.ellipse(X,Y,R,R*.94,.3,0,TAU*.97);c.stroke();c.globalAlpha=k*.5;c.beginPath();c.ellipse(X+.8,Y-.6,R+1.6,R*.9,-.2,.4,TAU*.85);c.stroke();c.globalAlpha=k;
+    c.beginPath();c.moveTo(X-17,Y);c.lineTo(X-6,Y);c.moveTo(X+6,Y);c.lineTo(X+17,Y);c.moveTo(X,Y-17);c.lineTo(X,Y-6);c.moveTo(X,Y+6);c.lineTo(X,Y+17);c.stroke();
+    c.fillStyle=color;c.beginPath();c.arc(X,Y,3,0,TAU);c.fill();
+    if(label){c.font=`700 22px ${HANDF}`;c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(label,X+13,Y-12);c.fillText(label,X+13,Y-12)}c.restore()}
+  dot(x,y,color,r=8,alpha=1){const c=this.ctx;c.save();c.globalAlpha=alpha;c.fillStyle=color;c.strokeStyle=COL.ink;c.lineWidth=2;c.beginPath();c.arc(this.X(x),this.Y(y),r,0,TAU);c.fill();c.stroke();
+    c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(this.X(x)-r*.3,this.Y(y)-r*.3,r*.28,0,TAU);c.fill();c.restore()}
+  ring(x,y,color,r=11,w=2.6,alpha=1){const c=this.ctx,X=this.X(x),Y=this.Y(y);c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';
+    c.beginPath();c.ellipse(X,Y,r,r*.9,.4,0,TAU*.95);c.stroke();c.beginPath();c.ellipse(X,Y,r+2.5,r*.95,-.3,.6,TAU*.8);c.globalAlpha=alpha*.55;c.stroke();c.restore()}
+}
+function mkPlot(parent,interactive,taped){const w=document.createElement('div');w.className='plotwrap'+(taped?' taped':'');parent.appendChild(w);return new Plot(w,interactive)}
+
+/* ================= Estado ================= */
+const MODES={
+  corr:{name:'Correlación',icon:'corr',desc:'Mira la nube y di cuánto vale r.'},
+  line:{name:'Línea',icon:'line',desc:'Pon dos chinchetas y traza la recta.'},
+  mean:{name:'Media',icon:'mean',desc:'Encuentra el centro de la nube.'},
+  order:{name:'Ordena',icon:'order',desc:'Cuatro nubes, de menor a mayor r.'},
+  build:{name:'Construye',icon:'build',desc:'Dibuja tú una nube con la r pedida.'},
+  slope:{name:'Trampa',icon:'slope',desc:'¿Misma r aunque cambie la pendiente?'}
+};
+const DIFFS={easy:{name:'Fácil',n:1,hint:'Nubes muy claras: |r| mayor que 0,75 o menor que 0,25.'},
+  medium:{name:'Medio',n:2,hint:'Cualquier r entre −1 y 1. Lo normal.'},
+  hard:{name:'Difícil',n:3,hint:'La zona traicionera: |r| entre 0,4 y 0,7.'}};
+const MAXL=5;
+const S={nextMode:'corr',mode:'corr',diff:'medium',lives:3,coins:0,streak:0,best:0,round:0,fine:0,byMode:{},hist:[],phase:'menu',cur:null,untilOutlier:5,notified:{}};
+function loadHS(){try{return JSON.parse(localStorage.getItem('adc_hs_v1'))||{}}catch(e){return{}}}
+function saveHS(){try{localStorage.setItem('adc_hs_v1',JSON.stringify(HS))}catch(e){}}
+let HS=loadHS();
+
+/* ================= Animación ================= */
+let animUntil=0,rafOn=false;
+function render(){if(S.cur&&S.cur.render)S.cur.render(performance.now())}
+function animate(ms){animUntil=Math.max(animUntil,performance.now()+ms);if(!rafOn){rafOn=true;requestAnimationFrame(loop)}}
+function loop(){render();if(performance.now()<animUntil)requestAnimationFrame(loop);else{rafOn=false;render()}}
+function say(icon,html){$('#prompt').innerHTML=ico(icon)+`<div>${html}</div>`}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* confeti de papelitos */
+function confetti(n=90){
+  if(RM)return;const cv=$('#fx'),d=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
+  const cols=['#ffd84d','#4f9a3c','#3f7fd6','#e2574c','#e8a33d','#97a67f'];
+  const ps=Array.from({length:n},()=>({x:W/2+rand(-60,60),y:H*.45,vx:rand(-7,7),vy:rand(-14,-5),r:rand(0,TAU),vr:rand(-.3,.3),w:rand(6,11),h:rand(3,7),c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function f(){const t=performance.now()-t0;c.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.globalAlpha=clamp(1-(t-1100)/600,0,1);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}
+    if(t<1700)requestAnimationFrame(f);else c.clearRect(0,0,W,H)})();
+}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* ================= Modos ================= */
+const FACT={
+
+/* ---- 1. Correlación ---- */
+corr(R){
+  const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
+  const p=mkPlot($('#stage'),false,true);p.view=viewOf(pts);R.plots=[p];
+  say('eye','A ojo: ¿cuánto vale la correlación <b>r</b> de esta nube? Algo entre −1 y 1.');
+  $('#controls').innerHTML=`<div class="slider-wrap"><span>−1</span><input type="range" id="gs" min="-1" max="1" step="0.01" value="0" aria-label="Estimación de r"><span>1</span></div>
+    <div class="row"><input id="gi" class="num" type="text" inputmode="decimal" placeholder="r = ?" autocomplete="off" aria-label="Tu estimación de r">
+    <button class="btn primary" id="sub">${ico('check')}Comprobar</button></div>`;
+  const gs=$('#gs'),gi=$('#gi');
+  gs.oninput=()=>{gi.value=fmtIn(+gs.value)};
+  gi.oninput=()=>{const v=parseNum(gi.value);if(!isNaN(v))gs.value=clamp(v,-1,1)};
+  const go=()=>{const g=parseNum(gi.value);if(isNaN(g)||g<-1||g>1){toast('Pon un número entre −1 y 1');gi.focus();return}
+    gi.blur();const err=Math.abs(g-st.r);
+    resolve({grade:grade(err,.05,.10),
+      rows:[['Tu apuesta',fmt(g)],['r de verdad',fmt(st.r),'g'],['Te desviaste',fmt(err)]],
+      legend:[[COL.green,'recta de regresión'],[COL.green,'punto medio',true]],
+      text:[describeR(st.r),r2txt(st.r),biasTip(st.r,g)].join(' ')});
+  };
+  $('#sub').onclick=go;gi.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();go()}};
+  R.render=now=>{p.clear();p.points(pts,{t0:R.t0,now});
+    if(R.revealed){const k=prog(R.rt,now,800);p.line(st.a,st.b,{progress:k});p.mean(st.mx,st.my,COL.green,k)}};
+},
+
+/* ---- 2. Línea ---- */
+line(R){
+  const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
+  const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.h=[];
+  say('line','Clava <b>dos chinchetas</b> para trazar la recta que mejor encaja y arrástralas para afinar. Pista: la buena pasa por el <b style="color:var(--orange)">punto medio</b>.');
+  $('#controls').innerHTML=`<div class="live" id="live"></div>
+    <div class="row"><button class="btn" id="rst">${ico('again')}Borrar</button><button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button></div>`;
+  const userLine=()=>{if(R.h.length<2)return null;const[[x1,y1],[x2,y2]]=R.h;if(Math.abs(p.X(x1)-p.X(x2))<6)return null;const b=(y2-y1)/(x2-x1);return{a:y1-b*x1,b}};
+  const sseOf=L=>{let s=0;for(const[x,y]of pts)s+=(y-L.a-L.b*x)**2;return s};
+  const upd=()=>{const L=userLine();$('#sub').disabled=!L;
+    $('#live').innerHTML=L?`${ico('pin',`color:${COL.coral}`)} Residuos² (cuanto menos, mejor): <span class="sp"></span><b>${fmtInt(sseOf(L))}</b>`
+      :ico('pin',`color:${COL.user}`)+' '+(R.h.length<2?`Te falta${R.h.length?'':'n'} ${2-R.h.length} chincheta${R.h.length?'':'s'}`:'Separa más las chinchetas en horizontal');render()};
+  let drag=-1;
+  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=26;
+    R.h.forEach((h,i)=>{const d=Math.hypot(p.X(h[0])-q.px,p.Y(h[1])-q.py);if(d<bd){bd=d;best=i}});
+    if(best<0){if(R.h.length<2){R.h.push([q.x,q.y]);best=R.h.length-1}
+      else{let md=Infinity;R.h.forEach((h,i)=>{const d=Math.hypot(p.X(h[0])-q.px,p.Y(h[1])-q.py);if(d<md){md=d;best=i}});R.h[best]=[q.x,q.y]}}
+    drag=best;p.c.setPointerCapture(e.pointerId);upd()};
+  p.c.onpointermove=e=>{if(drag<0)return;const q=p.pos(e);R.h[drag]=[q.x,q.y];upd()};
+  p.c.onpointerup=p.c.onpointercancel=()=>{drag=-1};
+  $('#rst').onclick=()=>{R.h=[];upd()};
+  $('#sub').onclick=()=>{const L=userLine();if(!L)return;const v=p.view;let d=0;
+    for(let i=0;i<=40;i++){const x=v.xmin+(v.xmax-v.xmin)*i/40;d+=Math.abs((L.a+L.b*x)-(st.a+st.b*x))}d/=41*st.sy;
+    let tip;
+    if(Math.sign(L.b)!==Math.sign(st.b)&&Math.abs(st.r)>.15)tip='Tu recta iba al revés: fíjate hacia dónde «sube» la nube.';
+    else if(Math.abs(L.b)>Math.abs(st.b)*1.15)tip='Tu recta salió más empinada de la cuenta. Es el clásico: trazar el eje de la elipse (la gris) en vez de la de regresión, que es más plana porque r < 1. Eso es la regresión a la media.';
+    else if(Math.abs(L.b)<Math.abs(st.b)*.85)tip='Tu recta quedó demasiado plana: la nube tenía más tendencia.';
+    else tip='¡Inclinación muy fina!';
+    resolve({grade:grade(d,.12,.25),
+      rows:[['Tu pendiente',fmt(L.b)],['Pendiente real',fmt(st.b),'g'],['Desvío entre rectas',fmt(d)+' σ'],['Tus residuos² / el mínimo',`${fmtInt(sseOf(L))} / ${fmtInt(st.sse)}`]],
+      legend:[[COL.user,'tu recta'],[COL.green,'mínimos cuadrados'],[COL.muted,'eje de la elipse']],
+      text:`La recta de mínimos cuadrados siempre pasa por (x̄, ȳ) y su pendiente es r·(sy/sx) = ${fmt(st.r)} × ${fmt(st.sy/st.sx)} = ${fmt(st.b)}. ${tip}`});
+  };
+  upd();
+  R.render=now=>{p.clear();const L=userLine();
+    if(L){const c=p.ctx;c.save();p.clip();c.strokeStyle=COL.coral;c.globalAlpha=R.revealed?.15:.45;c.lineWidth=1.2;c.beginPath();
+      for(const[x,y]of pts){c.moveTo(p.X(x),p.Y(y));c.lineTo(p.X(x),p.Y(L.a+L.b*x))}c.stroke();c.restore()}
+    p.points(pts,{t0:R.t0,now});
+    if(R.revealed){const k=prog(R.rt,now,900),sdb=Math.sign(st.r||1)*st.sy/st.sx;
+      p.line(st.my-sdb*st.mx,sdb,{color:COL.muted,dash:[3,7],width:2,progress:k});
+      p.line(st.a,st.b,{color:COL.green,width:3.4,progress:k})}
+    if(L)p.line(L.a,L.b,{color:COL.user,width:2.8,dash:R.revealed?[8,7]:null});
+    R.h.forEach(h=>p.dot(h[0],h[1],COL.user,9));
+    p.mean(st.mx,st.my,COL.mean,1,'x̄, ȳ');
+  };
+},
+
+/* ---- 3. Media ---- */
+mean(R){
+  let z=genZ(100,pickR());const skew=Math.random()<.6;
+  if(skew){let kx=Math.random()<.7?rand(.5,.8)*sgn():0,ky=Math.random()<.5?rand(.5,.8)*sgn():0;if(!kx&&!ky)kx=.7;
+    z=z.map(([a,b])=>[kx?Math.exp(kx*a):a,ky?Math.exp(ky*b):b])}
+  const pts=scaleZ(z,randScale()),st=stats(pts),med=[median(pts.map(q=>q[0])),median(pts.map(q=>q[1]))];
+  const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.g=null;
+  say('mean','Toca donde creas que está el <b>punto medio</b> (x̄, ȳ). Puedes arrastrar la diana.');
+  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button>`;
+  let drag=false;
+  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;p.c.setPointerCapture(e.pointerId);$('#sub').disabled=false;render()};
+  p.c.onpointermove=e=>{if(!drag)return;const q=p.pos(e);R.g=[q.x,q.y];render()};
+  p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
+  $('#sub').onclick=()=>{if(!R.g)return;const err=Math.hypot((R.g[0]-st.mx)/st.sx,(R.g[1]-st.my)/st.sy);
+    resolve({grade:grade(err,.15,.30),
+      rows:[['Distancia a la media',fmt(err)+' σ'],['Tu diana',`(${fmt(R.g[0],1)}; ${fmt(R.g[1],1)})`],['Media real',`(${fmt(st.mx,1)}; ${fmt(st.my,1)})`,'g']],
+      legend:skew?[[COL.user,'tu diana'],[COL.green,'media real'],[COL.muted,'mediana']]:[[COL.user,'tu diana'],[COL.green,'media real']],
+      text:skew?'Nube asimétrica: la cola larga «tira» de la media y la saca del montón de puntos. La mediana (gris) se queda más cerca del montón. El ojo va a donde se amontonan los puntos, no a la media.'
+        :'Nube simétrica: la media cae en el centro de la elipse. Truco: imagina el rectángulo que la envuelve y busca su centro, sin hacer caso a puntos sueltos.'});
+  };
+  R.render=now=>{p.clear();p.points(pts,{t0:R.t0,now});
+    if(R.revealed){const k=prog(R.rt,now,800);
+      if(R.g)p.seg(R.g[0],R.g[1],lerp(R.g[0],st.mx,k),lerp(R.g[1],st.my,k),COL.ink,2,.45,[4,5]);
+      if(skew)p.mean(med[0],med[1],COL.muted,k);
+      p.mean(st.mx,st.my,COL.green,k)}
+    if(R.g)p.mean(R.g[0],R.g[1],COL.user,1)};
+},
+
+/* ---- 4. Ordena ---- */
+order(R){
+  const gap={easy:.3,medium:.18,hard:.08}[S.diff];let rs,tries=0;
+  const ok=a=>{const s=[...a].sort((x,y)=>x-y);for(let i=1;i<4;i++)if(s[i]-s[i-1]<(tries>2000?gap/2:gap))return false;return true};
+  do{rs=[0,1,2,3].map(()=>pickR());tries++}while(!ok(rs)&&tries<4000);
+  const grid=document.createElement('div');grid.className='grid2';$('#stage').appendChild(grid);
+  R.items=rs.map(r=>{const pts=genZ(60,r),st=stats(pts),p=mkPlot(grid);p.view=viewOf(pts);p.wrap.classList.add('tap');
+    const nb=document.createElement('div');nb.className='numb';p.wrap.appendChild(nb);
+    const rb=document.createElement('div');rb.className='rb';p.wrap.appendChild(rb);
+    return{pts,st,p,nb,rb,num:0}});
+  R.plots=R.items.map(i=>i.p);
+  say('order','Toca las nubes en orden, de <b>menor</b> a <b>mayor</b> r (las negativas van primero). Toca otra vez para quitar el número.');
+  $('#controls').innerHTML=`<div class="row"><button class="btn" id="rst">${ico('again')}Quitar todo</button><button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button></div>`;
+  const upd=()=>{R.items.forEach(it=>{if(it.num)it.nb.textContent=it.num;it.nb.classList.toggle('on',!!it.num);it.p.wrap.classList.toggle('assigned',!!it.num)});
+    $('#sub').disabled=R.items.some(it=>!it.num)};
+  R.items.forEach(it=>{it.p.wrap.onclick=()=>{if(S.phase!=='play')return;
+    if(it.num)it.num=0;else{const used=R.items.map(i=>i.num);for(let n=1;n<=4;n++)if(!used.includes(n)){it.num=n;break}}upd()}});
+  $('#rst').onclick=()=>{R.items.forEach(i=>i.num=0);upd()};
+  $('#sub').onclick=()=>{const seq=[...R.items].sort((a,b)=>a.num-b.num).map(i=>i.st.r);let inv=0;
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(seq[i]>seq[j])inv++;
+    const sorted=[...seq].sort((a,b)=>a-b);
+    R.items.forEach(it=>{const rank=sorted.indexOf(it.st.r)+1;it.rb.textContent=`r = ${fmt(it.st.r)} · era la ${rank}ª`;it.rb.classList.add('on',rank===it.num?'ok':'bad')});
+    resolve({grade:inv===0?'fine':inv===1?'close':'miss',
+      rows:[['Tu orden',seq.map(v=>fmt(v)).join(' < ')],['El bueno',sorted.map(v=>fmt(v)).join(' < '),'g'],['Parejas al revés',String(inv)]],
+      text:'Ordena por r, no por inclinación: cuenta lo estrecha que es la nube alrededor de su recta, y el signo (−0,8 es menor que 0,3). Una r cerca de 0 es una pelota sin dirección.'});
+  };
+  R.render=now=>{R.items.forEach((it,i)=>{const p=it.p;p.clear();p.points(it.pts,{t0:R.t0+i*120,now,stagger:3});
+    if(R.revealed)p.line(it.st.a,it.st.b,{width:2.4,progress:prog(R.rt+i*120,now,700)})})};
+},
+
+/* ---- 5. Construye ---- */
+build(R){
+  let t=Math.round(pickR()*100)/100;if(Math.abs(t)>.95)t=Math.sign(t)*.95;R.target=t;R.pts=[];
+  const p=mkPlot($('#stage'),true,true);p.view={xmin:0,xmax:10,ymin:0,ymax:10};R.plots=[p];
+  say('build',`Te toca dibujar: una nube con <b class="hl">r = ${fmt(t)}</b>. Toca para poner puntos (de 20 a 30), arrástralos para moverlos y toca uno para borrarlo.`);
+  $('#controls').innerHTML=`<div class="live" id="live"></div>
+    <div class="row"><button class="btn" id="undo">${ico('back')}Deshacer</button><button class="btn" id="clr">${ico('again')}Limpiar</button></div>
+    <button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button>`;
+  const cur=()=>R.pts.length>=3?stats(R.pts):null;
+  const upd=()=>{const n=R.pts.length,st=cur();let col=COL.ink;
+    if(st&&st.ok){const d=Math.abs(st.r-t);col=d<=.05?COL.green:d<=.10?COL.mean:COL.ink}
+    $('#live').innerHTML=`Tu r: <b style="color:${col}">${st&&st.ok?fmt(st.r):'—'}</b> objetivo <b>${fmt(t)}</b><span class="sp"></span>${ico('pin',`color:${COL.user}`)} <b>${n}</b>/30`;
+    $('#sub').disabled=n<20||!(st&&st.ok);render()};
+  let drag=-1,moved=false,start=null,isNew=false;
+  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=18;
+    R.pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<bd){bd=d;best=i}});
+    isNew=false;if(best<0){if(R.pts.length>=30){toast('Máximo 30 puntos');return}R.pts.push([q.x,q.y]);best=R.pts.length-1;isNew=true}
+    drag=best;moved=false;start=[q.px,q.py];p.c.setPointerCapture(e.pointerId);upd()};
+  p.c.onpointermove=e=>{if(drag<0)return;const q=p.pos(e);if(!moved&&Math.hypot(q.px-start[0],q.py-start[1])<5)return;moved=true;R.pts[drag]=[q.x,q.y];upd()};
+  p.c.onpointerup=p.c.onpointercancel=()=>{if(drag>=0&&!moved&&!isNew){R.pts.splice(drag,1);upd()}drag=-1};
+  $('#undo').onclick=()=>{R.pts.pop();upd()};
+  $('#clr').onclick=()=>{R.pts=[];upd()};
+  $('#sub').onclick=()=>{const st=cur();if(!st)return;const err=Math.abs(st.r-t);
+    resolve({grade:grade(err,.05,.10),
+      rows:[['Objetivo',fmt(t)],['Tu r',fmt(st.r),'g'],['Diferencia',fmt(err)],['Puntos',String(R.pts.length)]],
+      legend:[[COL.green,'tu recta de regresión']],
+      text:'Para subir |r|, pega los puntos a una recta; para bajarlo, añade dispersión perpendicular. Con tan pocos puntos, uno solo que se escape cambia mucho r.'+(t<0?' Y el signo negativo solo pide que la nube baje hacia la derecha.':'')});
+  };
+  upd();
+  R.render=now=>{p.clear();const st=cur();
+    if(st&&st.ok)R.revealed?p.line(st.a,st.b,{progress:prog(R.rt,now,800),width:3.4}):p.line(st.a,st.b,{color:COL.user,width:2,alpha:.5,dash:[5,7]});
+    R.pts.forEach(q=>p.dot(q[0],q[1],'#9cc0f0',clamp(p.w/75,5,7)));
+    if(R.revealed&&st)p.mean(st.mx,st.my,COL.green,prog(R.rt,now,800))};
+},
+
+/* ---- 6. Trampa pendiente ---- */
+slope(R){
+  const same=Math.random()<.5,s=sgn();let r1,r2,sy1=1,sy2;
+  if(same){r1=r2=s*rand(.45,.9);const k=rand(2.4,3.6);sy2=Math.random()<.5?k:1/k}
+  else{const gap={easy:.35,medium:.22,hard:.13}[S.diff];let a,b;do{a=rand(.3,.95);b=rand(.3,.95)}while(Math.abs(a-b)<gap);r1=s*a;r2=s*b;sy2=sy1*a/b}
+  const A=genZ(70,r1).map(([x,y])=>[x,y*sy1]),B=genZ(70,r2).map(([x,y])=>[x,y*sy2]);
+  const sA=stats(A),sB=stats(B),view=viewOf(A.concat(B),.08);
+  const grid=document.createElement('div');grid.className='grid2';$('#stage').appendChild(grid);
+  const pa=mkPlot(grid),pb=mkPlot(grid);pa.view=pb.view=view;R.plots=[pa,pb];
+  const tags=[[pa,'A',sA],[pb,'B',sB]].map(([p,l,st])=>{const t=document.createElement('div');t.className='tag';t.textContent=l;p.wrap.appendChild(t);
+    const rb=document.createElement('div');rb.className='rb';rb.textContent=`r = ${fmt(st.r)} · pend. ${fmt(st.b)}`;p.wrap.appendChild(rb);return rb});
+  say('slope','Pregunta trampa: ¿estas dos nubes tienen la <b>misma r</b>? Ojo, las dos usan los mismos ejes.');
+  $('#controls').innerHTML=`<div class="row"><button class="btn" id="eq">= Misma r</button><button class="btn" id="ne">≠ r distinta</button></div>`;
+  const answer=g=>{const right=g===same;tags.forEach(t=>t.classList.add('on',right?'ok':'bad'));
+    resolve({grade:right?'fine':'miss',okLabel:'¡Bien visto!',missLabel:'¡Te la colé!',
+      rows:[['Dijiste',g?'Misma r':'r distinta'],['r de A / r de B',`${fmt(sA.r)} / ${fmt(sB.r)}`,'g'],['Pendiente A / B',`${fmt(sA.b)} / ${fmt(sB.b)}`]],
+      text:same?`Misma r (${fmt(sA.r)}) y pendientes muy distintas. La pendiente es b = r·(sy/sx), así que depende de la escala de y. La correlación no mide la inclinación, sino lo pegados que están los puntos a su recta.`
+        :`Pendientes casi iguales (${fmt(sA.b)} y ${fmt(sB.b)}) pero r distintas: la nube ${Math.abs(sA.r)<Math.abs(sB.r)?'A':'B'} está más desparramada alrededor de su recta. Misma pendiente no es misma correlación.`});
+  };
+  $('#eq').onclick=()=>answer(true);$('#ne').onclick=()=>answer(false);
+  R.render=now=>{[[pa,A,sA],[pb,B,sB]].forEach(([p,pts,st],i)=>{p.clear();p.points(pts,{t0:R.t0+i*150,now,stagger:4});
+    if(R.revealed)p.line(st.a,st.b,{progress:prog(R.rt+i*150,now,700)})})};
+},
+
+/* ---- Extra: caza el outlier ---- */
+outlier(R){
+  const r=sgn()*rand(.35,.85),z=genZ(50,r),dir=sgn();
+  const xo=dir*rand(3.3,4.3),yo=-Math.sign(r)*dir*rand(1.3,2.4),idx=Math.floor(Math.random()*51);
+  z.splice(idx,0,[xo,yo]);
+  const pts=scaleZ(z,randScale()),sAll=stats(pts),sNo=stats(pts.filter((_,i)=>i!==idx));
+  const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.sel=-1;
+  say('lens','Aquí hay <b>un punto gamberro</b> que arrastra la recta. Tócalo para señalarlo.');
+  $('#controls').innerHTML=`<div class="live" id="live">${ico('lens',`color:${COL.user}`)} Toca el punto sospechoso</div><button class="btn primary" id="sub" disabled>${ico('target')}¡Es este!</button>`;
+  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let md=Infinity;
+    pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<md){md=d;R.sel=i}});
+    $('#sub').disabled=false;$('#live').innerHTML=ico('lens',`color:${COL.user}`)+' Marcado. Confirma o toca otro.';render()};
+  $('#sub').onclick=()=>{if(R.sel<0)return;const right=R.sel===idx;
+    resolve({grade:right?'fine':'miss',okLabel:'¡Cazado!',missLabel:'Se te escapó',
+      rows:[['r con el outlier',fmt(sAll.r)],['r sin él',fmt(sNo.r),'g'],['Pendiente con él',fmt(sAll.b)],['Pendiente sin él',fmt(sNo.b),'g']],
+      legend:[[COL.coral,'recta con el outlier'],[COL.green,'recta sin él']],
+      text:(right?'':'Era el punto rodeado en rojo. ')+`Un solo punto lejos en x tiene mucho «apalancamiento»: tira de la recta hacia él. Sin él, la pendiente pasa de ${fmt(sAll.b)} a ${fmt(sNo.b)} y r de ${fmt(sAll.r)} a ${fmt(sNo.r)}. Antes de fiarte de r, mira siempre el gráfico.`});
+  };
+  R.render=now=>{p.clear();
+    if(!R.revealed){p.points(pts,{t0:R.t0,now});if(R.sel>=0)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12)}
+    else{const k=prog(R.rt+500,now,1400);p.points(pts,{skip:idx});
+      p.line(sAll.a,sAll.b,{color:COL.coral,width:2.4,dash:[8,7]});
+      p.line(lerp(sAll.a,sNo.a,k),lerp(sAll.b,sNo.b,k),{color:COL.green,width:3.4});
+      const o=pts[idx];p.dot(o[0],o[1],COL.coral,6,lerp(1,.5,k));p.ring(o[0],o[1],COL.coral,14,2.4);
+      if(R.sel>=0&&R.sel!==idx)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12,2,.7)}};
+}
+};
+
+/* ================= Flujo de juego ================= */
+function newRound(){
+  S.round++;S.mode=S.nextMode;S.phase='play';
+  let kind=S.mode;S.untilOutlier--;
+  if(S.untilOutlier<=0&&S.round>1){kind='outlier';S.untilOutlier=4+Math.floor(Math.random()*3)}
+  $('#stage').innerHTML='';const c=$('#controls');c.innerHTML='';c.className='controls';
+  const fb=$('#feedback');fb.className='feedback';fb.innerHTML='';
+  $('#special').classList.toggle('on',kind==='outlier');
+  const R={kind,plots:[],revealed:false,t0:performance.now(),render:null};S.cur=R;
+  FACT[kind](R);
+  R.plots.forEach(p=>p.resize());hud();chips();render();animate(1300);
+  window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}
+
+function resolve(res){
+  const R=S.cur;if(S.phase!=='play')return;S.phase='feedback';R.revealed=true;R.rt=performance.now();animate(2400);
+  let coins=0,life=0;
+  if(res.grade==='fine'){S.streak++;coins=5;life=1;S.fine++}
+  else if(res.grade==='close'){S.streak++;coins=1}
+  else{S.streak=0;life=-1}
+  const mult=res.grade!=='miss'&&S.streak>=3?2:1;coins*=mult;
+  const before=S.lives;S.lives=clamp(S.lives+life,0,MAXL);
+  S.coins+=coins;S.byMode[S.mode]=(S.byMode[S.mode]||0)+coins;S.best=Math.max(S.best,S.streak);
+  S.hist.push(res.grade);
+  const old=HS[S.mode]||0;
+  if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`🏆 ¡Nuevo récord en ${MODES[S.mode].name}!`),700)}}
+  const c=$('#controls');c.classList.add('done');c.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+  const head={fine:res.okLabel||'¡Clavado!',close:'¡Uy, casi!',miss:res.missLabel||'¡Nope!'}[res.grade];
+  const hico={fine:'check',close:'almost',miss:'cross'}[res.grade];
+  const coinI=ico('coin',`color:${COL.mean}`),heartI=ico('heart',`color:${COL.coral}`),fireI=ico('fire',`color:${COL.coral}`);
+  let gain;
+  if(res.grade==='fine')gain=`<span>${coinI}+${coins}</span><span>${heartI}${S.lives>before?'+1':'a tope'}</span>${mult>1?`<span>${fireI}racha ×2</span>`:''}`;
+  else if(res.grade==='close')gain=`<span>${coinI}+${coins}</span>${mult>1?`<span>${fireI}racha ×2</span>`:''}`;
+  else gain=`<span>${heartI}−1</span><span class="muted">la racha vuelve a cero</span>`;
+  const legend=res.legend?`<div class="legend">${res.legend.map(([col,t,ring])=>`<span><i style="${ring?`width:11px;height:11px;border-radius:50%;border:2.5px solid ${col}`:`background:${col}`}"></i>${t}</span>`).join('')}</div>`:'';
+  const fb=$('#feedback');
+  fb.innerHTML=`<div class="fb-head ${res.grade}">${ico(hico)}${head}</div><div class="fb-gain">${gain}</div>
+    <div class="fb-rows">${res.rows.map(([k,v,g])=>`<div class="fb-row"><span>${k}</span><b class="${g==='g'?'g':''}">${v}</b></div>`).join('')}</div>
+    ${legend}<p class="fb-text">${ico('bulb')}<span>${res.text}</span></p>
+    <button class="btn primary" id="next" style="width:100%">${S.lives<=0?ico('trophy')+'Ver resultados':'Siguiente ronda '+ico('play')}</button>`;
+  fb.classList.add('show');
+  $('#next').onclick=next;
+  hud(['#coins','#lives']);chips();
+  if(res.grade==='fine')confetti();else if(res.grade==='miss')shake($('#stage'));
+  setTimeout(()=>fb.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),300);
+}
+function next(){if(S.phase!=='feedback')return;if(S.lives<=0)gameOver();else newRound()}
+
+function hud(popIds){
+  let h='';const n=Math.max(3,S.lives);for(let i=0;i<n;i++)h+=`<span class="ico ${i<S.lives?'on':'off'}">${ICONS.heart}</span>`;
+  $('#lives').innerHTML=h;$('#lives').setAttribute('aria-label',`${S.lives} vidas`);
+  $('#coins').textContent=S.coins;
+  $('#streak').innerHTML=S.streak>0?`${ico('fire')}${S.streak}${S.streak>=3?' <em>×2</em>':''}`:'';
+  (popIds||[]).forEach(id=>{const e=$(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});
+}
+function buildChips(){const c=$('#modeChips');c.innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="chip" data-m="${k}">${ico(m.icon)}${m.name}</button>`).join('');
+  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.nextMode=b.dataset.m;chips();if(S.phase==='play'&&S.nextMode!==S.mode)toast('Vale, en la siguiente ronda')})}
+function chips(){document.querySelectorAll('#modeChips .chip').forEach(b=>b.classList.toggle('sel',b.dataset.m===S.nextMode));
+  $('#queued').textContent=S.nextMode!==S.mode?`→ Siguiente ronda: ${MODES[S.nextMode].name}`:''}
+
+function startGame(){
+  Object.assign(S,{lives:3,coins:0,streak:0,best:0,round:0,fine:0,byMode:{},hist:[],notified:{},untilOutlier:4+Math.floor(Math.random()*3)});
+  S.mode=S.nextMode;showScreen('game');newRound();
+}
+function gameOver(){
+  S.phase='over';showScreen('over');
+  const played=Object.keys(MODES).filter(k=>S.byMode[k]!==undefined);
+  const msg=S.coins>=40?'¡Ojo de halcón!':S.coins>=15?'¡Nada mal!':'¡A por la revancha!';
+  $('#overBody').innerHTML=`<div class="over-title">${msg}</div>
+    <div class="over-score">${ico('coin')}${S.coins}</div>
+    <p class="muted">${S.round} rondas, ${S.fine} aciertos finos y una racha máxima de ${S.best}.</p>
+    <div class="hist">${histEmoji()}</div>
+    <div class="ms">${(played.length?played:[S.mode]).map(k=>`<div><span>${ico(MODES[k].icon,`color:${COL.user}`)}${MODES[k].name}</span><b>${S.byMode[k]||0} <span class="muted">(récord ${HS[k]||0})</span></b></div>`).join('')}</div>`;
+  if((S.coins>0))confetti(60);
+}
+function histEmoji(){return S.hist.slice(-40).map(g=>g==='fine'?'🟩':g==='close'?'🟨':'🟥').join('')}
+function shareText(){
+  const played=Object.keys(MODES).filter(k=>S.byMode[k]!==undefined).map(k=>`${MODES[k].name} ${S.byMode[k]}`).join(', ');
+  return `📈 Adivina la Correlación (${DIFFS[S.diff].name})\n🪙 ${S.coins} monedas en ${S.round} rondas, 🔥 racha máxima ${S.best}\n${histEmoji()}\nModos: ${played}\n¿Me superas leyendo nubes de puntos?`;
+}
+async function share(){
+  const t=shareText();
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);toast('¡Copiado! Pégalo donde quieras');return}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('¡Copiado! Pégalo donde quieras')}catch(e){toast('No se pudo copiar')}ta.remove();
+}
+
+/* ================= Menú ================= */
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0);if(id==='menu')drawHero()}
+function refreshMenu(){
+  const g=$('#modeGrid');
+  g.innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode-card${k===S.nextMode?' sel':''}" data-m="${k}">
+    <span class="big-ico">${ICONS[m.icon]}</span><b>${m.name}</b><small>${m.desc}</small><div class="rec">${HS[k]?ico('trophy')+' '+HS[k]:''}</div></button>`).join('');
+  g.querySelectorAll('.mode-card').forEach(b=>b.onclick=()=>{S.nextMode=b.dataset.m;refreshMenu()});
+  const d=$('#diffSeg');d.innerHTML=Object.entries(DIFFS).map(([k,v])=>`<button data-d="${k}" class="${k===S.diff?'sel':''}"><span class="chilis">${ico('chili').repeat(v.n)}</span><span class="t">${v.name}</span></button>`).join('');
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.diff=b.dataset.d;try{localStorage.setItem('adc_diff',S.diff)}catch(e){}refreshMenu()});
+  $('#diffHint').textContent=DIFFS[S.diff].hint;
+}
+// nube animada de portada
+function drawHero(){
+  const cv=$('#heroCanvas');const p=Object.create(Plot.prototype);p.c=cv;p.ctx=cv.getContext('2d');p.seed=Math.random()*1000;p.resize();
+  const pts=genZ(70,sgn()*rand(.65,.9));p.view=viewOf(pts,.05);const st=stats(pts);const t0=performance.now();
+  const step=()=>{const now=performance.now();if(!$('#menu').classList.contains('active'))return;
+    p.ctx.clearRect(0,0,p.w,p.h);p.points(pts,{t0,now,stagger:8,alpha:.7,color:COL.user});
+    p.line(st.a,st.b,{progress:prog(t0+700,now,900),width:3});
+    if(now-t0<2000)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+/* ================= Eventos ================= */
+$('#playBtn').onclick=startGame;
+$('#backBtn').onclick=()=>{S.phase='menu';S.cur=null;showScreen('menu');refreshMenu()};
+$('#againBtn').onclick=startGame;
+$('#menuBtn').onclick=()=>{S.phase='menu';S.cur=null;showScreen('menu');refreshMenu()};
+$('#shareBtn').onclick=share;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.phase==='feedback'&&!e.repeat&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}});
+let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.cur){S.cur.plots.forEach(p=>p.resize());render()}},80)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
+
+try{const d=localStorage.getItem('adc_diff');if(d&&DIFFS[d])S.diff=d}catch(e){}
+paintIcons();buildChips();refreshMenu();drawHero();
+</script>
+</body>
+</html>
