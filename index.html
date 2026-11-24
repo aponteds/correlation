@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Adivina la Correlación</title>
+<title>Guess the Correlation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--blue);outline-
 .tape{position:relative}
 .tape::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:21px;background:var(--tape);transform:translateX(-50%) rotate(-4deg);z-index:2;pointer-events:none}
 
-/* ---------- Menú ---------- */
+/* ---------- Menu ---------- */
 .hero{margin:6px 0 4px;position:relative;text-align:center}
 .hero canvas{width:100%;height:130px;display:block}
 .logo-row{display:flex;justify-content:center;align-items:center;gap:8px;font-family:var(--hand);font-size:24px;color:var(--moss);font-weight:700}
@@ -79,7 +79,7 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(44px,12vw,62px);line-
 .btn.primary{background:var(--moss);color:#fff;border-color:var(--ink)}
 .btn.wide{width:100%;margin-top:22px;font-size:32px;padding:10px}
 
-/* ---------- Juego ---------- */
+/* ---------- Game ---------- */
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .icon-btn{border:2px solid var(--ink);background:var(--paper);width:42px;height:42px;border-radius:var(--wobble2);font-size:22px;cursor:pointer;flex:none;display:grid;place-items:center}
 #lives{display:flex;gap:1px;font-size:24px}
@@ -154,7 +154,7 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
 .shake{animation:shake .45s ease}
 @keyframes shake{20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 
-/* ---------- Fin ---------- */
+/* ---------- Game over ---------- */
 .over-card{padding:22px 18px;margin-top:18px;text-align:center}
 .over-title{font-family:var(--hand);font-size:52px;font-weight:700;line-height:1}
 .over-score{font-family:var(--hand);font-size:84px;font-weight:700;line-height:1;margin:12px 0 4px;display:flex;justify-content:center;align-items:center;gap:10px}
@@ -182,31 +182,31 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
   <section id="menu" class="screen active">
     <div class="hero">
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
-      <h1>Adivina la <span class="hl">correlación</span></h1>
-      <p class="sub">Un juego para entrenar el ojo con nubes de puntos. Sin fórmulas (bueno, alguna).</p>
+      <h1>Guess the <span class="hl">correlation</span></h1>
+      <p class="sub">Train your eye with scatter plots. No formulas (well, almost).</p>
     </div>
-    <p class="sect"><span class="ico" data-i="pin"></span>¿A qué jugamos?</p>
+    <p class="sect"><span class="ico" data-i="pin"></span>Choose your challenge</p>
     <div id="modeGrid" class="mode-grid"></div>
-    <p class="sect"><span class="ico" data-i="chili"></span>¿Cuánto picante?</p>
+    <p class="sect"><span class="ico" data-i="chili"></span>How spicy?</p>
     <div id="diffSeg" class="seg"></div>
     <p id="diffHint" class="hint"></p>
-    <button id="playBtn" class="btn primary wide">¡A jugar! <span class="ico" data-i="play"></span></button>
+    <button id="playBtn" class="btn primary wide">Let’s play! <span class="ico" data-i="play"></span></button>
     <div class="rules tape">
-      <h3>Cómo va esto</h3>
+      <h3>How it works</h3>
       <ul>
-        <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Empiezas con <b>3 vidas</b>. Fallar quita una.</span></li>
-        <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Acierto fino: <b>+1 vida y +5 monedas</b>. Cerca: <b>+1 moneda</b>.</span></li>
-        <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span><b>3 aciertos seguidos</b> y las monedas valen el doble.</span></li>
-        <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>De vez en cuando se cuela un <b>outlier</b>. Cázalo.</span></li>
-        <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Puedes cambiar de modo entre rondas.</span></li>
+        <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Start with <b>3 lives</b>. A miss costs one.</span></li>
+        <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Spot on: <b>+1 life and +5 coins</b>. Close: <b>+1 coin</b>.</span></li>
+        <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span>Get <b>3 correct answers in a row</b> to earn double coins.</span></li>
+        <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>An <b>outlier</b> sneaks in occasionally. Catch it.</span></li>
+        <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Switch modes between rounds.</span></li>
       </ul>
     </div>
-    <p class="sign">Dibujado a mano (bueno, casi) por Álvaro Ponte</p>
+    <p class="sign">Hand-drawn (well, almost) by Álvaro Ponte</p>
   </section>
 
   <section id="game" class="screen">
     <div class="topbar">
-      <button id="backBtn" class="icon-btn" aria-label="Volver al menú"><span class="ico" data-i="back"></span></button>
+      <button id="backBtn" class="icon-btn" aria-label="Back to menu"><span class="ico" data-i="back"></span></button>
       <div id="lives"></div>
       <div class="grow"></div>
       <div class="stat fire" id="streak"></div>
@@ -214,7 +214,7 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
     </div>
     <div id="modeChips" class="chips"></div>
     <div id="queued" class="queued"></div>
-    <div id="special" class="special"><span class="ico" data-i="lens"></span>¡Ronda especial! Caza el outlier</div>
+    <div id="special" class="special"><span class="ico" data-i="lens"></span>Bonus round! Catch the outlier</div>
     <div id="prompt" class="prompt"></div>
     <div id="stage"></div>
     <div id="controls" class="controls"></div>
@@ -224,9 +224,9 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
   <section id="over" class="screen">
     <div class="over-card sketch tape" id="overBody"></div>
     <div class="over-actions">
-      <button id="shareBtn" class="btn primary"><span class="ico" data-i="share"></span>Compartir resultado</button>
-      <button id="againBtn" class="btn"><span class="ico" data-i="again"></span>Otra partida</button>
-      <button id="menuBtn" class="btn"><span class="ico" data-i="back"></span>Volver al menú</button>
+      <button id="shareBtn" class="btn primary"><span class="ico" data-i="share"></span>Share results</button>
+      <button id="againBtn" class="btn"><span class="ico" data-i="again"></span>Play again</button>
+      <button id="menuBtn" class="btn"><span class="ico" data-i="back"></span>Back to menu</button>
     </div>
   </section>
 </div>
@@ -234,7 +234,7 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
 
 <script>
 "use strict";
-/* ================= Iconos dibujados ================= */
+/* ================= Hand-drawn icons ================= */
 const SV=(b,fill)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
 const D=(x,y,r=1.7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" stroke="none"/>`;
 const ICONS={
@@ -268,7 +268,7 @@ const ICONS={
 const ico=(k,style='')=>`<span class="ico"${style?` style="${style}"`:''}>${ICONS[k]||''}</span>`;
 function paintIcons(root=document){root.querySelectorAll('.ico[data-i]').forEach(e=>{e.innerHTML=ICONS[e.dataset.i]||''})}
 
-/* ================= Utilidades ================= */
+/* ================= Utilities ================= */
 const $=s=>document.querySelector(s);
 const TAU=Math.PI*2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -279,16 +279,16 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const sgn=()=>Math.random()<.5?-1:1;
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v)}
-function fmt(v,d=2){if(!isFinite(v))return '—';let s=Math.abs(v)<.5*Math.pow(10,-d)?(0).toFixed(d):v.toFixed(d);return s.replace('.',',').replace('-','−')}
-function fmtIn(v){return v.toFixed(2).replace('.',',')}
-function fmtInt(v){return Math.round(v).toLocaleString('es-ES')}
+function fmt(v,d=2){if(!isFinite(v))return '—';let s=Math.abs(v)<.5*Math.pow(10,-d)?(0).toFixed(d):v.toFixed(d);return s.replace('-','−')}
+function fmtIn(v){return v.toFixed(2)}
+function fmtInt(v){return Math.round(v).toLocaleString('en-US')}
 function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
 const COL={pt:'#2b2a1f',user:'#3f7fd6',green:'#4f9a3c',mean:'#e8a33d',coral:'#e2574c',muted:'#8a8676',ink:'#2b2a1f',grid:'#edf1f6'};
 const HANDF='"Caveat","Comic Sans MS",cursive';
 
-/* ================= Estadística ================= */
+/* ================= Statistics ================= */
 function stdz(v){const n=v.length;let m=0;for(const x of v)m+=x;m/=n;let s=0;for(const x of v)s+=(x-m)*(x-m);s=Math.sqrt(s/n)||1;return v.map(x=>(x-m)/s)}
-// n puntos de una normal bivariante con correlación muestral EXACTA r
+// n bivariate normal points with EXACT sample correlation r
 function genZ(n,r){
   let a=[],b=[];for(let i=0;i<n;i++){a.push(randn());b.push(randn())}
   a=stdz(a);b=stdz(b);let c=0;for(let i=0;i<n;i++)c+=a[i]*b[i];c/=n;
@@ -313,25 +313,25 @@ function pickR(d=S.diff){
 }
 function grade(err,f,c){return err<=f+1e-9?'fine':err<=c+1e-9?'close':'miss'}
 
-/* ================= Textos ================= */
+/* ================= Copy ================= */
 function describeR(r){
-  const a=Math.abs(r),s=r>=0?'positiva':'negativa',dir=r>=0?'si x sube, y tiende a subir':'si x sube, y tiende a bajar';
-  if(a>=.9)return `Puntos casi en fila india: relación ${s} muy fuerte (${dir}).`;
-  if(a>=.7)return `Una elipse estrecha, tipo puro: relación ${s} fuerte, con algo de ruido.`;
-  if(a>=.4)return `Una elipse gordita: hay tendencia ${s}, pero con bastante dispersión.`;
-  if(a>=.2)return `Casi una pelota, apenas inclinada: relación ${s} débil.`;
-  return 'Una pelota redonda: no hay relación lineal que rascar.';
+  const a=Math.abs(r),s=r>=0?'positive':'negative',dir=r>=0?'as x increases, y tends to increase':'as x increases, y tends to decrease';
+  if(a>=.9)return `Almost a straight line: a very strong ${s} relationship (${dir}).`;
+  if(a>=.7)return `A narrow ellipse: a strong ${s} relationship with some noise.`;
+  if(a>=.4)return `A wide ellipse: a ${s} trend with considerable scatter.`;
+  if(a>=.2)return `Almost a ball, barely tilted: a weak ${s} relationship.`;
+  return 'A round ball: no clear linear relationship.';
 }
-function r2txt(r){return `Y r² = ${fmt(r*r*100,0)} %: la parte de la variabilidad de y que «explica» la recta.`}
+function r2txt(r){return `And r² = ${fmt(r*r*100,0)}%: the proportion of variation in y explained by the line.`}
 function biasTip(r,g){
-  if(Math.sign(g)!==Math.sign(r)&&Math.abs(r)>.15&&Math.abs(g)>.05)return 'Ojo al signo: si la nube baja hacia la derecha, r es negativa.';
+  if(Math.sign(g)!==Math.sign(r)&&Math.abs(r)>.15&&Math.abs(g)>.05)return 'Watch the sign: if the points slope down to the right, r is negative.';
   const d=Math.abs(g)-Math.abs(r);
-  if(d<-.1)return 'Te quedaste corto: los r moderados parecen más flojos de lo que son (le pasa a casi todo el mundo).';
-  if(d>.1)return 'Te pasaste: inclinación no es fuerza; mira lo estrecha que es la nube.';
+  if(d<-.1)return 'You underestimated it: moderate correlations often look weaker than they are (it happens to almost everyone).';
+  if(d>.1)return 'You overestimated it: slope is not strength; look at how tightly the points cluster.';
   return '';
 }
 
-/* ================= Lienzo a mano ================= */
+/* ================= Hand-drawn canvas ================= */
 class Plot{
   constructor(wrap,interactive){
     this.wrap=wrap;this.c=document.createElement('canvas');wrap.appendChild(this.c);
@@ -347,7 +347,7 @@ class Plot{
   iY(py){const v=this.view;return v.ymin+(this.h-this.pad-py)/(this.h-2*this.pad)*(v.ymax-v.ymin)}
   pos(e){const r=this.c.getBoundingClientRect();const px=clamp(e.clientX-r.left,this.pad,this.w-this.pad),py=clamp(e.clientY-r.top,this.pad,this.h-this.pad);return{px,py,x:this.iX(px),y:this.iY(py)}}
   get rad(){return clamp(this.w/140,2,3.6)}
-  // trazo con un poco de temblor de lápiz (determinista)
+  // stroke with a slight deterministic pencil wobble
   wob(i){return Math.sin(this.seed+i*12.9898)*.9}
   hline(x1,y1,x2,y2){const c=this.ctx,n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/40));c.moveTo(x1,y1);
     for(let i=1;i<=n;i++){const t=i/n,ox=i<n?this.wob(i+x1):0,oy=i<n?this.wob(i*3+y1):0;c.lineTo(lerp(x1,x2,t)+ox,lerp(y1,y2,t)+oy)}}
@@ -387,25 +387,25 @@ class Plot{
 }
 function mkPlot(parent,interactive,taped){const w=document.createElement('div');w.className='plotwrap'+(taped?' taped':'');parent.appendChild(w);return new Plot(w,interactive)}
 
-/* ================= Estado ================= */
+/* ================= State ================= */
 const MODES={
-  corr:{name:'Correlación',icon:'corr',desc:'Mira la nube y di cuánto vale r.'},
-  line:{name:'Línea',icon:'line',desc:'Pon dos chinchetas y traza la recta.'},
-  mean:{name:'Media',icon:'mean',desc:'Encuentra el centro de la nube.'},
-  order:{name:'Ordena',icon:'order',desc:'Cuatro nubes, de menor a mayor r.'},
-  build:{name:'Construye',icon:'build',desc:'Dibuja tú una nube con la r pedida.'},
-  slope:{name:'Trampa',icon:'slope',desc:'¿Misma r aunque cambie la pendiente?'}
+  corr:{name:'Correlation',icon:'corr',desc:'Look at the scatter plot and estimate r.'},
+  line:{name:'Line',icon:'line',desc:'Place two pins and fit the line.'},
+  mean:{name:'Mean',icon:'mean',desc:'Find the center of the scatter plot.'},
+  order:{name:'Rank',icon:'order',desc:'Four scatter plots, from lowest to highest r.'},
+  build:{name:'Build',icon:'build',desc:'Draw a scatter plot with the target r.'},
+  slope:{name:'Trick question',icon:'slope',desc:'Same r, different slope?'}
 };
-const DIFFS={easy:{name:'Fácil',n:1,hint:'Nubes muy claras: |r| mayor que 0,75 o menor que 0,25.'},
-  medium:{name:'Medio',n:2,hint:'Cualquier r entre −1 y 1. Lo normal.'},
-  hard:{name:'Difícil',n:3,hint:'La zona traicionera: |r| entre 0,4 y 0,7.'}};
+const DIFFS={easy:{name:'Easy',n:1,hint:'Clear patterns: |r| above 0.75 or below 0.25.'},
+  medium:{name:'Medium',n:2,hint:'Any r between −1 and 1. The usual.'},
+  hard:{name:'Hard',n:3,hint:'The tricky zone: |r| between 0.4 and 0.7.'}};
 const MAXL=5;
 const S={nextMode:'corr',mode:'corr',diff:'medium',lives:3,coins:0,streak:0,best:0,round:0,fine:0,byMode:{},hist:[],phase:'menu',cur:null,untilOutlier:5,notified:{}};
 function loadHS(){try{return JSON.parse(localStorage.getItem('adc_hs_v1'))||{}}catch(e){return{}}}
 function saveHS(){try{localStorage.setItem('adc_hs_v1',JSON.stringify(HS))}catch(e){}}
 let HS=loadHS();
 
-/* ================= Animación ================= */
+/* ================= Animation ================= */
 let animUntil=0,rafOn=false;
 function render(){if(S.cur&&S.cur.render)S.cur.render(performance.now())}
 function animate(ms){animUntil=Math.max(animUntil,performance.now()+ms);if(!rafOn){rafOn=true;requestAnimationFrame(loop)}}
@@ -413,7 +413,7 @@ function loop(){render();if(performance.now()<animUntil)requestAnimationFrame(lo
 function say(icon,html){$('#prompt').innerHTML=ico(icon)+`<div>${html}</div>`}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 
-/* confeti de papelitos */
+/* paper confetti */
 function confetti(n=90){
   if(RM)return;const cv=$('#fx'),d=window.devicePixelRatio||1,W=innerWidth,H=innerHeight;cv.width=W*d;cv.height=H*d;
   const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);
@@ -426,25 +426,25 @@ function confetti(n=90){
 }
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 
-/* ================= Modos ================= */
+/* ================= Modes ================= */
 const FACT={
 
-/* ---- 1. Correlación ---- */
+/* ---- 1. Correlation ---- */
 corr(R){
   const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
   const p=mkPlot($('#stage'),false,true);p.view=viewOf(pts);R.plots=[p];
-  say('eye','A ojo: ¿cuánto vale la correlación <b>r</b> de esta nube? Algo entre −1 y 1.');
-  $('#controls').innerHTML=`<div class="slider-wrap"><span>−1</span><input type="range" id="gs" min="-1" max="1" step="0.01" value="0" aria-label="Estimación de r"><span>1</span></div>
-    <div class="row"><input id="gi" class="num" type="text" inputmode="decimal" placeholder="r = ?" autocomplete="off" aria-label="Tu estimación de r">
-    <button class="btn primary" id="sub">${ico('check')}Comprobar</button></div>`;
+  say('eye','By eye: what is the correlation <b>r</b> in this scatter plot? Pick a value between −1 and 1.');
+  $('#controls').innerHTML=`<div class="slider-wrap"><span>−1</span><input type="range" id="gs" min="-1" max="1" step="0.01" value="0" aria-label="Estimate of r"><span>1</span></div>
+    <div class="row"><input id="gi" class="num" type="text" inputmode="decimal" placeholder="r = ?" autocomplete="off" aria-label="Your estimate of r">
+    <button class="btn primary" id="sub">${ico('check')}Check</button></div>`;
   const gs=$('#gs'),gi=$('#gi');
   gs.oninput=()=>{gi.value=fmtIn(+gs.value)};
   gi.oninput=()=>{const v=parseNum(gi.value);if(!isNaN(v))gs.value=clamp(v,-1,1)};
-  const go=()=>{const g=parseNum(gi.value);if(isNaN(g)||g<-1||g>1){toast('Pon un número entre −1 y 1');gi.focus();return}
+  const go=()=>{const g=parseNum(gi.value);if(isNaN(g)||g<-1||g>1){toast('Enter a number between −1 and 1');gi.focus();return}
     gi.blur();const err=Math.abs(g-st.r);
     resolve({grade:grade(err,.05,.10),
-      rows:[['Tu apuesta',fmt(g)],['r de verdad',fmt(st.r),'g'],['Te desviaste',fmt(err)]],
-      legend:[[COL.green,'recta de regresión'],[COL.green,'punto medio',true]],
+      rows:[['Your guess',fmt(g)],['Actual r',fmt(st.r),'g'],['Absolute error',fmt(err)]],
+      legend:[[COL.green,'regression line'],[COL.green,'mean point',true]],
       text:[describeR(st.r),r2txt(st.r),biasTip(st.r,g)].join(' ')});
   };
   $('#sub').onclick=go;gi.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();go()}};
@@ -452,18 +452,18 @@ corr(R){
     if(R.revealed){const k=prog(R.rt,now,800);p.line(st.a,st.b,{progress:k});p.mean(st.mx,st.my,COL.green,k)}};
 },
 
-/* ---- 2. Línea ---- */
+/* ---- 2. Line ---- */
 line(R){
   const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.h=[];
-  say('line','Clava <b>dos chinchetas</b> para trazar la recta que mejor encaja y arrástralas para afinar. Pista: la buena pasa por el <b style="color:var(--orange)">punto medio</b>.');
+  say('line','Place <b>two pins</b> to fit the best line, then drag them to fine-tune it. Hint: the best line passes through the <b style="color:var(--orange)">mean point</b>.');
   $('#controls').innerHTML=`<div class="live" id="live"></div>
-    <div class="row"><button class="btn" id="rst">${ico('again')}Borrar</button><button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button></div>`;
+    <div class="row"><button class="btn" id="rst">${ico('again')}Reset</button><button class="btn primary" id="sub" disabled>${ico('check')}Check</button></div>`;
   const userLine=()=>{if(R.h.length<2)return null;const[[x1,y1],[x2,y2]]=R.h;if(Math.abs(p.X(x1)-p.X(x2))<6)return null;const b=(y2-y1)/(x2-x1);return{a:y1-b*x1,b}};
   const sseOf=L=>{let s=0;for(const[x,y]of pts)s+=(y-L.a-L.b*x)**2;return s};
   const upd=()=>{const L=userLine();$('#sub').disabled=!L;
-    $('#live').innerHTML=L?`${ico('pin',`color:${COL.coral}`)} Residuos² (cuanto menos, mejor): <span class="sp"></span><b>${fmtInt(sseOf(L))}</b>`
-      :ico('pin',`color:${COL.user}`)+' '+(R.h.length<2?`Te falta${R.h.length?'':'n'} ${2-R.h.length} chincheta${R.h.length?'':'s'}`:'Separa más las chinchetas en horizontal');render()};
+    $('#live').innerHTML=L?`${ico('pin',`color:${COL.coral}`)} Squared residuals (lower is better): <span class="sp"></span><b>${fmtInt(sseOf(L))}</b>`
+      :ico('pin',`color:${COL.user}`)+' '+(R.h.length<2?`Place ${2-R.h.length} more pin${R.h.length?'':'s'}`:'Move the pins farther apart horizontally');render()};
   let drag=-1;
   p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=26;
     R.h.forEach((h,i)=>{const d=Math.hypot(p.X(h[0])-q.px,p.Y(h[1])-q.py);if(d<bd){bd=d;best=i}});
@@ -476,14 +476,14 @@ line(R){
   $('#sub').onclick=()=>{const L=userLine();if(!L)return;const v=p.view;let d=0;
     for(let i=0;i<=40;i++){const x=v.xmin+(v.xmax-v.xmin)*i/40;d+=Math.abs((L.a+L.b*x)-(st.a+st.b*x))}d/=41*st.sy;
     let tip;
-    if(Math.sign(L.b)!==Math.sign(st.b)&&Math.abs(st.r)>.15)tip='Tu recta iba al revés: fíjate hacia dónde «sube» la nube.';
-    else if(Math.abs(L.b)>Math.abs(st.b)*1.15)tip='Tu recta salió más empinada de la cuenta. Es el clásico: trazar el eje de la elipse (la gris) en vez de la de regresión, que es más plana porque r < 1. Eso es la regresión a la media.';
-    else if(Math.abs(L.b)<Math.abs(st.b)*.85)tip='Tu recta quedó demasiado plana: la nube tenía más tendencia.';
-    else tip='¡Inclinación muy fina!';
+    if(Math.sign(L.b)!==Math.sign(st.b)&&Math.abs(st.r)>.15)tip='Your line went the wrong way: check which way the points trend.';
+    else if(Math.abs(L.b)>Math.abs(st.b)*1.15)tip='Your line was too steep. A common mistake is following the ellipse axis (gray) instead of the regression line, which is flatter because |r| < 1. This is regression toward the mean.';
+    else if(Math.abs(L.b)<Math.abs(st.b)*.85)tip='Your line was too flat: the points showed a stronger trend.';
+    else tip='Excellent slope!';
     resolve({grade:grade(d,.12,.25),
-      rows:[['Tu pendiente',fmt(L.b)],['Pendiente real',fmt(st.b),'g'],['Desvío entre rectas',fmt(d)+' σ'],['Tus residuos² / el mínimo',`${fmtInt(sseOf(L))} / ${fmtInt(st.sse)}`]],
-      legend:[[COL.user,'tu recta'],[COL.green,'mínimos cuadrados'],[COL.muted,'eje de la elipse']],
-      text:`La recta de mínimos cuadrados siempre pasa por (x̄, ȳ) y su pendiente es r·(sy/sx) = ${fmt(st.r)} × ${fmt(st.sy/st.sx)} = ${fmt(st.b)}. ${tip}`});
+      rows:[['Your slope',fmt(L.b)],['Actual slope',fmt(st.b),'g'],['Distance between lines',fmt(d)+' σ'],['Your squared residuals / minimum',`${fmtInt(sseOf(L))} / ${fmtInt(st.sse)}`]],
+      legend:[[COL.user,'your line'],[COL.green,'least squares'],[COL.muted,'ellipse axis']],
+      text:`The least-squares line always passes through (x̄, ȳ), and its slope is r·(sy/sx) = ${fmt(st.r)} × ${fmt(st.sy/st.sx)} = ${fmt(st.b)}. ${tip}`});
   };
   upd();
   R.render=now=>{p.clear();const L=userLine();
@@ -499,25 +499,25 @@ line(R){
   };
 },
 
-/* ---- 3. Media ---- */
+/* ---- 3. Mean ---- */
 mean(R){
   let z=genZ(100,pickR());const skew=Math.random()<.6;
   if(skew){let kx=Math.random()<.7?rand(.5,.8)*sgn():0,ky=Math.random()<.5?rand(.5,.8)*sgn():0;if(!kx&&!ky)kx=.7;
     z=z.map(([a,b])=>[kx?Math.exp(kx*a):a,ky?Math.exp(ky*b):b])}
   const pts=scaleZ(z,randScale()),st=stats(pts),med=[median(pts.map(q=>q[0])),median(pts.map(q=>q[1]))];
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.g=null;
-  say('mean','Toca donde creas que está el <b>punto medio</b> (x̄, ȳ). Puedes arrastrar la diana.');
-  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button>`;
+  say('mean','Tap where you think the <b>mean point</b> (x̄, ȳ) is. Drag the target to adjust it.');
+  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}Check</button>`;
   let drag=false;
   p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;p.c.setPointerCapture(e.pointerId);$('#sub').disabled=false;render()};
   p.c.onpointermove=e=>{if(!drag)return;const q=p.pos(e);R.g=[q.x,q.y];render()};
   p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
   $('#sub').onclick=()=>{if(!R.g)return;const err=Math.hypot((R.g[0]-st.mx)/st.sx,(R.g[1]-st.my)/st.sy);
     resolve({grade:grade(err,.15,.30),
-      rows:[['Distancia a la media',fmt(err)+' σ'],['Tu diana',`(${fmt(R.g[0],1)}; ${fmt(R.g[1],1)})`],['Media real',`(${fmt(st.mx,1)}; ${fmt(st.my,1)})`,'g']],
-      legend:skew?[[COL.user,'tu diana'],[COL.green,'media real'],[COL.muted,'mediana']]:[[COL.user,'tu diana'],[COL.green,'media real']],
-      text:skew?'Nube asimétrica: la cola larga «tira» de la media y la saca del montón de puntos. La mediana (gris) se queda más cerca del montón. El ojo va a donde se amontonan los puntos, no a la media.'
-        :'Nube simétrica: la media cae en el centro de la elipse. Truco: imagina el rectángulo que la envuelve y busca su centro, sin hacer caso a puntos sueltos.'});
+      rows:[['Distance from the mean',fmt(err)+' σ'],['Your target',`(${fmt(R.g[0],1)}; ${fmt(R.g[1],1)})`],['Actual mean',`(${fmt(st.mx,1)}; ${fmt(st.my,1)})`,'g']],
+      legend:skew?[[COL.user,'your target'],[COL.green,'actual mean'],[COL.muted,'median']]:[[COL.user,'your target'],[COL.green,'actual mean']],
+      text:skew?'An asymmetric distribution: the long tail pulls the mean away from the main cluster. The median (gray) stays closer to the cluster. Your eye tends to find the densest area rather than the mean.'
+        :'A symmetric distribution: the mean lies at the center of the ellipse. Tip: imagine its bounding rectangle and find the center, ignoring isolated points.'});
   };
   R.render=now=>{p.clear();p.points(pts,{t0:R.t0,now});
     if(R.revealed){const k=prog(R.rt,now,800);
@@ -527,7 +527,7 @@ mean(R){
     if(R.g)p.mean(R.g[0],R.g[1],COL.user,1)};
 },
 
-/* ---- 4. Ordena ---- */
+/* ---- 4. Rank ---- */
 order(R){
   const gap={easy:.3,medium:.18,hard:.08}[S.diff];let rs,tries=0;
   const ok=a=>{const s=[...a].sort((x,y)=>x-y);for(let i=1;i<4;i++)if(s[i]-s[i-1]<(tries>2000?gap/2:gap))return false;return true};
@@ -538,8 +538,8 @@ order(R){
     const rb=document.createElement('div');rb.className='rb';p.wrap.appendChild(rb);
     return{pts,st,p,nb,rb,num:0}});
   R.plots=R.items.map(i=>i.p);
-  say('order','Toca las nubes en orden, de <b>menor</b> a <b>mayor</b> r (las negativas van primero). Toca otra vez para quitar el número.');
-  $('#controls').innerHTML=`<div class="row"><button class="btn" id="rst">${ico('again')}Quitar todo</button><button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button></div>`;
+  say('order','Tap the plots from <b>lowest</b> to <b>highest</b> r (negative values first). Tap again to remove a number.');
+  $('#controls').innerHTML=`<div class="row"><button class="btn" id="rst">${ico('again')}Clear all</button><button class="btn primary" id="sub" disabled>${ico('check')}Check</button></div>`;
   const upd=()=>{R.items.forEach(it=>{if(it.num)it.nb.textContent=it.num;it.nb.classList.toggle('on',!!it.num);it.p.wrap.classList.toggle('assigned',!!it.num)});
     $('#sub').disabled=R.items.some(it=>!it.num)};
   R.items.forEach(it=>{it.p.wrap.onclick=()=>{if(S.phase!=='play')return;
@@ -548,32 +548,32 @@ order(R){
   $('#sub').onclick=()=>{const seq=[...R.items].sort((a,b)=>a.num-b.num).map(i=>i.st.r);let inv=0;
     for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(seq[i]>seq[j])inv++;
     const sorted=[...seq].sort((a,b)=>a-b);
-    R.items.forEach(it=>{const rank=sorted.indexOf(it.st.r)+1;it.rb.textContent=`r = ${fmt(it.st.r)} · era la ${rank}ª`;it.rb.classList.add('on',rank===it.num?'ok':'bad')});
+    R.items.forEach(it=>{const rank=sorted.indexOf(it.st.r)+1;it.rb.textContent=`r = ${fmt(it.st.r)} · rank ${rank}`;it.rb.classList.add('on',rank===it.num?'ok':'bad')});
     resolve({grade:inv===0?'fine':inv===1?'close':'miss',
-      rows:[['Tu orden',seq.map(v=>fmt(v)).join(' < ')],['El bueno',sorted.map(v=>fmt(v)).join(' < '),'g'],['Parejas al revés',String(inv)]],
-      text:'Ordena por r, no por inclinación: cuenta lo estrecha que es la nube alrededor de su recta, y el signo (−0,8 es menor que 0,3). Una r cerca de 0 es una pelota sin dirección.'});
+      rows:[['Your order',seq.map(v=>fmt(v)).join(' < ')],['Correct order',sorted.map(v=>fmt(v)).join(' < '),'g'],['Inverted pairs',String(inv)]],
+      text:'Rank by r, considering the sign and how tightly points cluster around their line (−0.8 is less than 0.3). A value near 0 looks like a ball with no clear direction.'});
   };
   R.render=now=>{R.items.forEach((it,i)=>{const p=it.p;p.clear();p.points(it.pts,{t0:R.t0+i*120,now,stagger:3});
     if(R.revealed)p.line(it.st.a,it.st.b,{width:2.4,progress:prog(R.rt+i*120,now,700)})})};
 },
 
-/* ---- 5. Construye ---- */
+/* ---- 5. Build ---- */
 build(R){
   let t=Math.round(pickR()*100)/100;if(Math.abs(t)>.95)t=Math.sign(t)*.95;R.target=t;R.pts=[];
   const p=mkPlot($('#stage'),true,true);p.view={xmin:0,xmax:10,ymin:0,ymax:10};R.plots=[p];
-  say('build',`Te toca dibujar: una nube con <b class="hl">r = ${fmt(t)}</b>. Toca para poner puntos (de 20 a 30), arrástralos para moverlos y toca uno para borrarlo.`);
+  say('build',`Your turn to draw: make a scatter plot with <b class="hl">r = ${fmt(t)}</b>. Tap to add 20–30 points, drag to move them, and tap a point to remove it.`);
   $('#controls').innerHTML=`<div class="live" id="live"></div>
-    <div class="row"><button class="btn" id="undo">${ico('back')}Deshacer</button><button class="btn" id="clr">${ico('again')}Limpiar</button></div>
-    <button class="btn primary" id="sub" disabled>${ico('check')}Comprobar</button>`;
+    <div class="row"><button class="btn" id="undo">${ico('back')}Undo</button><button class="btn" id="clr">${ico('again')}Clear</button></div>
+    <button class="btn primary" id="sub" disabled>${ico('check')}Check</button>`;
   const cur=()=>R.pts.length>=3?stats(R.pts):null;
   const upd=()=>{const n=R.pts.length,st=cur();let col=COL.ink;
     if(st&&st.ok){const d=Math.abs(st.r-t);col=d<=.05?COL.green:d<=.10?COL.mean:COL.ink}
-    $('#live').innerHTML=`Tu r: <b style="color:${col}">${st&&st.ok?fmt(st.r):'—'}</b> objetivo <b>${fmt(t)}</b><span class="sp"></span>${ico('pin',`color:${COL.user}`)} <b>${n}</b>/30`;
+    $('#live').innerHTML=`Your r: <b style="color:${col}">${st&&st.ok?fmt(st.r):'—'}</b> target <b>${fmt(t)}</b><span class="sp"></span>${ico('pin',`color:${COL.user}`)} <b>${n}</b>/30`;
     $('#sub').disabled=n<20||!(st&&st.ok);render()};
   let drag=-1,moved=false,start=null,isNew=false;
   p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=18;
     R.pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<bd){bd=d;best=i}});
-    isNew=false;if(best<0){if(R.pts.length>=30){toast('Máximo 30 puntos');return}R.pts.push([q.x,q.y]);best=R.pts.length-1;isNew=true}
+    isNew=false;if(best<0){if(R.pts.length>=30){toast('Maximum 30 points');return}R.pts.push([q.x,q.y]);best=R.pts.length-1;isNew=true}
     drag=best;moved=false;start=[q.px,q.py];p.c.setPointerCapture(e.pointerId);upd()};
   p.c.onpointermove=e=>{if(drag<0)return;const q=p.pos(e);if(!moved&&Math.hypot(q.px-start[0],q.py-start[1])<5)return;moved=true;R.pts[drag]=[q.x,q.y];upd()};
   p.c.onpointerup=p.c.onpointercancel=()=>{if(drag>=0&&!moved&&!isNew){R.pts.splice(drag,1);upd()}drag=-1};
@@ -581,9 +581,9 @@ build(R){
   $('#clr').onclick=()=>{R.pts=[];upd()};
   $('#sub').onclick=()=>{const st=cur();if(!st)return;const err=Math.abs(st.r-t);
     resolve({grade:grade(err,.05,.10),
-      rows:[['Objetivo',fmt(t)],['Tu r',fmt(st.r),'g'],['Diferencia',fmt(err)],['Puntos',String(R.pts.length)]],
-      legend:[[COL.green,'tu recta de regresión']],
-      text:'Para subir |r|, pega los puntos a una recta; para bajarlo, añade dispersión perpendicular. Con tan pocos puntos, uno solo que se escape cambia mucho r.'+(t<0?' Y el signo negativo solo pide que la nube baje hacia la derecha.':'')});
+      rows:[['Target',fmt(t)],['Your r',fmt(st.r),'g'],['Difference',fmt(err)],['Points',String(R.pts.length)]],
+      legend:[[COL.green,'your regression line']],
+      text:'To increase |r|, bring points closer to a line; to decrease it, add perpendicular scatter. With so few points, a single stray point can change r significantly.'+(t<0?' A negative sign simply means the points trend down to the right.':'')});
   };
   upd();
   R.render=now=>{p.clear();const st=cur();
@@ -592,7 +592,7 @@ build(R){
     if(R.revealed&&st)p.mean(st.mx,st.my,COL.green,prog(R.rt,now,800))};
 },
 
-/* ---- 6. Trampa pendiente ---- */
+/* ---- 6. Slope trick ---- */
 slope(R){
   const same=Math.random()<.5,s=sgn();let r1,r2,sy1=1,sy2;
   if(same){r1=r2=s*rand(.45,.9);const k=rand(2.4,3.6);sy2=Math.random()<.5?k:1/k}
@@ -602,37 +602,37 @@ slope(R){
   const grid=document.createElement('div');grid.className='grid2';$('#stage').appendChild(grid);
   const pa=mkPlot(grid),pb=mkPlot(grid);pa.view=pb.view=view;R.plots=[pa,pb];
   const tags=[[pa,'A',sA],[pb,'B',sB]].map(([p,l,st])=>{const t=document.createElement('div');t.className='tag';t.textContent=l;p.wrap.appendChild(t);
-    const rb=document.createElement('div');rb.className='rb';rb.textContent=`r = ${fmt(st.r)} · pend. ${fmt(st.b)}`;p.wrap.appendChild(rb);return rb});
-  say('slope','Pregunta trampa: ¿estas dos nubes tienen la <b>misma r</b>? Ojo, las dos usan los mismos ejes.');
-  $('#controls').innerHTML=`<div class="row"><button class="btn" id="eq">= Misma r</button><button class="btn" id="ne">≠ r distinta</button></div>`;
+    const rb=document.createElement('div');rb.className='rb';rb.textContent=`r = ${fmt(st.r)} · slope ${fmt(st.b)}`;p.wrap.appendChild(rb);return rb});
+  say('slope','Trick question: do these scatter plots have the <b>same r</b>? Both use the same axis scales.');
+  $('#controls').innerHTML=`<div class="row"><button class="btn" id="eq">= Same r</button><button class="btn" id="ne">≠ Different r</button></div>`;
   const answer=g=>{const right=g===same;tags.forEach(t=>t.classList.add('on',right?'ok':'bad'));
-    resolve({grade:right?'fine':'miss',okLabel:'¡Bien visto!',missLabel:'¡Te la colé!',
-      rows:[['Dijiste',g?'Misma r':'r distinta'],['r de A / r de B',`${fmt(sA.r)} / ${fmt(sB.r)}`,'g'],['Pendiente A / B',`${fmt(sA.b)} / ${fmt(sB.b)}`]],
-      text:same?`Misma r (${fmt(sA.r)}) y pendientes muy distintas. La pendiente es b = r·(sy/sx), así que depende de la escala de y. La correlación no mide la inclinación, sino lo pegados que están los puntos a su recta.`
-        :`Pendientes casi iguales (${fmt(sA.b)} y ${fmt(sB.b)}) pero r distintas: la nube ${Math.abs(sA.r)<Math.abs(sB.r)?'A':'B'} está más desparramada alrededor de su recta. Misma pendiente no es misma correlación.`});
+    resolve({grade:right?'fine':'miss',okLabel:'Well spotted!',missLabel:'Tricked you!',
+      rows:[['Your answer',g?'Same r':'Different r'],['r of A / r of B',`${fmt(sA.r)} / ${fmt(sB.r)}`,'g'],['Slope A / B',`${fmt(sA.b)} / ${fmt(sB.b)}`]],
+      text:same?`Same r (${fmt(sA.r)}), very different slopes. Slope is b = r·(sy/sx), so it depends on the scale of y. Correlation measures how tightly points cluster around their line.`
+        :`Almost identical slopes (${fmt(sA.b)} and ${fmt(sB.b)}), but different r values: plot ${Math.abs(sA.r)<Math.abs(sB.r)?'A':'B'} has more scatter around its line. Equal slopes do not imply equal correlations.`});
   };
   $('#eq').onclick=()=>answer(true);$('#ne').onclick=()=>answer(false);
   R.render=now=>{[[pa,A,sA],[pb,B,sB]].forEach(([p,pts,st],i)=>{p.clear();p.points(pts,{t0:R.t0+i*150,now,stagger:4});
     if(R.revealed)p.line(st.a,st.b,{progress:prog(R.rt+i*150,now,700)})})};
 },
 
-/* ---- Extra: caza el outlier ---- */
+/* ---- Bonus: catch the outlier ---- */
 outlier(R){
   const r=sgn()*rand(.35,.85),z=genZ(50,r),dir=sgn();
   const xo=dir*rand(3.3,4.3),yo=-Math.sign(r)*dir*rand(1.3,2.4),idx=Math.floor(Math.random()*51);
   z.splice(idx,0,[xo,yo]);
   const pts=scaleZ(z,randScale()),sAll=stats(pts),sNo=stats(pts.filter((_,i)=>i!==idx));
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.sel=-1;
-  say('lens','Aquí hay <b>un punto gamberro</b> que arrastra la recta. Tócalo para señalarlo.');
-  $('#controls').innerHTML=`<div class="live" id="live">${ico('lens',`color:${COL.user}`)} Toca el punto sospechoso</div><button class="btn primary" id="sub" disabled>${ico('target')}¡Es este!</button>`;
+  say('lens','There is <b>one rogue point</b> pulling the line away. Tap to identify it.');
+  $('#controls').innerHTML=`<div class="live" id="live">${ico('lens',`color:${COL.user}`)} Tap the suspicious point</div><button class="btn primary" id="sub" disabled>${ico('target')}This one!</button>`;
   p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let md=Infinity;
     pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<md){md=d;R.sel=i}});
-    $('#sub').disabled=false;$('#live').innerHTML=ico('lens',`color:${COL.user}`)+' Marcado. Confirma o toca otro.';render()};
+    $('#sub').disabled=false;$('#live').innerHTML=ico('lens',`color:${COL.user}`)+' Selected. Confirm or tap another point.';render()};
   $('#sub').onclick=()=>{if(R.sel<0)return;const right=R.sel===idx;
-    resolve({grade:right?'fine':'miss',okLabel:'¡Cazado!',missLabel:'Se te escapó',
-      rows:[['r con el outlier',fmt(sAll.r)],['r sin él',fmt(sNo.r),'g'],['Pendiente con él',fmt(sAll.b)],['Pendiente sin él',fmt(sNo.b),'g']],
-      legend:[[COL.coral,'recta con el outlier'],[COL.green,'recta sin él']],
-      text:(right?'':'Era el punto rodeado en rojo. ')+`Un solo punto lejos en x tiene mucho «apalancamiento»: tira de la recta hacia él. Sin él, la pendiente pasa de ${fmt(sAll.b)} a ${fmt(sNo.b)} y r de ${fmt(sAll.r)} a ${fmt(sNo.r)}. Antes de fiarte de r, mira siempre el gráfico.`});
+    resolve({grade:right?'fine':'miss',okLabel:'Caught it!',missLabel:'It got away',
+      rows:[['r with the outlier',fmt(sAll.r)],['r without it',fmt(sNo.r),'g'],['Slope with it',fmt(sAll.b)],['Slope without it',fmt(sNo.b),'g']],
+      legend:[[COL.coral,'line with the outlier'],[COL.green,'line without it']],
+      text:(right?'':'It was the point circled in red. ')+`A point far away in x has high leverage: it pulls the line toward itself. Without it, the slope changes from ${fmt(sAll.b)} to ${fmt(sNo.b)}, and r from ${fmt(sAll.r)} to ${fmt(sNo.r)}. Always look at the plot before trusting r.`});
   };
   R.render=now=>{p.clear();
     if(!R.revealed){p.points(pts,{t0:R.t0,now});if(R.sel>=0)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12)}
@@ -644,7 +644,7 @@ outlier(R){
 }
 };
 
-/* ================= Flujo de juego ================= */
+/* ================= Game flow ================= */
 function newRound(){
   S.round++;S.mode=S.nextMode;S.phase='play';
   let kind=S.mode;S.untilOutlier--;
@@ -669,21 +669,21 @@ function resolve(res){
   S.coins+=coins;S.byMode[S.mode]=(S.byMode[S.mode]||0)+coins;S.best=Math.max(S.best,S.streak);
   S.hist.push(res.grade);
   const old=HS[S.mode]||0;
-  if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`🏆 ¡Nuevo récord en ${MODES[S.mode].name}!`),700)}}
+  if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`🏆 New high score in ${MODES[S.mode].name}!`),700)}}
   const c=$('#controls');c.classList.add('done');c.querySelectorAll('button,input').forEach(x=>x.disabled=true);
-  const head={fine:res.okLabel||'¡Clavado!',close:'¡Uy, casi!',miss:res.missLabel||'¡Nope!'}[res.grade];
+  const head={fine:res.okLabel||'Spot on!',close:'So close!',miss:res.missLabel||'Nope!'}[res.grade];
   const hico={fine:'check',close:'almost',miss:'cross'}[res.grade];
   const coinI=ico('coin',`color:${COL.mean}`),heartI=ico('heart',`color:${COL.coral}`),fireI=ico('fire',`color:${COL.coral}`);
   let gain;
-  if(res.grade==='fine')gain=`<span>${coinI}+${coins}</span><span>${heartI}${S.lives>before?'+1':'a tope'}</span>${mult>1?`<span>${fireI}racha ×2</span>`:''}`;
-  else if(res.grade==='close')gain=`<span>${coinI}+${coins}</span>${mult>1?`<span>${fireI}racha ×2</span>`:''}`;
-  else gain=`<span>${heartI}−1</span><span class="muted">la racha vuelve a cero</span>`;
+  if(res.grade==='fine')gain=`<span>${coinI}+${coins}</span><span>${heartI}${S.lives>before?'+1':'full'}</span>${mult>1?`<span>${fireI}streak ×2</span>`:''}`;
+  else if(res.grade==='close')gain=`<span>${coinI}+${coins}</span>${mult>1?`<span>${fireI}streak ×2</span>`:''}`;
+  else gain=`<span>${heartI}−1</span><span class="muted">streak reset</span>`;
   const legend=res.legend?`<div class="legend">${res.legend.map(([col,t,ring])=>`<span><i style="${ring?`width:11px;height:11px;border-radius:50%;border:2.5px solid ${col}`:`background:${col}`}"></i>${t}</span>`).join('')}</div>`:'';
   const fb=$('#feedback');
   fb.innerHTML=`<div class="fb-head ${res.grade}">${ico(hico)}${head}</div><div class="fb-gain">${gain}</div>
     <div class="fb-rows">${res.rows.map(([k,v,g])=>`<div class="fb-row"><span>${k}</span><b class="${g==='g'?'g':''}">${v}</b></div>`).join('')}</div>
     ${legend}<p class="fb-text">${ico('bulb')}<span>${res.text}</span></p>
-    <button class="btn primary" id="next" style="width:100%">${S.lives<=0?ico('trophy')+'Ver resultados':'Siguiente ronda '+ico('play')}</button>`;
+    <button class="btn primary" id="next" style="width:100%">${S.lives<=0?ico('trophy')+'See results':'Next round '+ico('play')}</button>`;
   fb.classList.add('show');
   $('#next').onclick=next;
   hud(['#coins','#lives']);chips();
@@ -694,15 +694,15 @@ function next(){if(S.phase!=='feedback')return;if(S.lives<=0)gameOver();else new
 
 function hud(popIds){
   let h='';const n=Math.max(3,S.lives);for(let i=0;i<n;i++)h+=`<span class="ico ${i<S.lives?'on':'off'}">${ICONS.heart}</span>`;
-  $('#lives').innerHTML=h;$('#lives').setAttribute('aria-label',`${S.lives} vidas`);
+  $('#lives').innerHTML=h;$('#lives').setAttribute('aria-label',`${S.lives} lives`);
   $('#coins').textContent=S.coins;
   $('#streak').innerHTML=S.streak>0?`${ico('fire')}${S.streak}${S.streak>=3?' <em>×2</em>':''}`:'';
   (popIds||[]).forEach(id=>{const e=$(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});
 }
 function buildChips(){const c=$('#modeChips');c.innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="chip" data-m="${k}">${ico(m.icon)}${m.name}</button>`).join('');
-  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.nextMode=b.dataset.m;chips();if(S.phase==='play'&&S.nextMode!==S.mode)toast('Vale, en la siguiente ronda')})}
+  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.nextMode=b.dataset.m;chips();if(S.phase==='play'&&S.nextMode!==S.mode)toast('Sure, starting next round')})}
 function chips(){document.querySelectorAll('#modeChips .chip').forEach(b=>b.classList.toggle('sel',b.dataset.m===S.nextMode));
-  $('#queued').textContent=S.nextMode!==S.mode?`→ Siguiente ronda: ${MODES[S.nextMode].name}`:''}
+  $('#queued').textContent=S.nextMode!==S.mode?`→ Next round: ${MODES[S.nextMode].name}`:''}
 
 function startGame(){
   Object.assign(S,{lives:3,coins:0,streak:0,best:0,round:0,fine:0,byMode:{},hist:[],notified:{},untilOutlier:4+Math.floor(Math.random()*3)});
@@ -711,28 +711,28 @@ function startGame(){
 function gameOver(){
   S.phase='over';showScreen('over');
   const played=Object.keys(MODES).filter(k=>S.byMode[k]!==undefined);
-  const msg=S.coins>=40?'¡Ojo de halcón!':S.coins>=15?'¡Nada mal!':'¡A por la revancha!';
+  const msg=S.coins>=40?'Eagle eyes!':S.coins>=15?'Not bad!':'Time for a rematch!';
   $('#overBody').innerHTML=`<div class="over-title">${msg}</div>
     <div class="over-score">${ico('coin')}${S.coins}</div>
-    <p class="muted">${S.round} rondas, ${S.fine} aciertos finos y una racha máxima de ${S.best}.</p>
+    <p class="muted">${S.round} rounds, ${S.fine} spot-on answers and a best streak of ${S.best}.</p>
     <div class="hist">${histEmoji()}</div>
-    <div class="ms">${(played.length?played:[S.mode]).map(k=>`<div><span>${ico(MODES[k].icon,`color:${COL.user}`)}${MODES[k].name}</span><b>${S.byMode[k]||0} <span class="muted">(récord ${HS[k]||0})</span></b></div>`).join('')}</div>`;
+    <div class="ms">${(played.length?played:[S.mode]).map(k=>`<div><span>${ico(MODES[k].icon,`color:${COL.user}`)}${MODES[k].name}</span><b>${S.byMode[k]||0} <span class="muted">(best ${HS[k]||0})</span></b></div>`).join('')}</div>`;
   if((S.coins>0))confetti(60);
 }
 function histEmoji(){return S.hist.slice(-40).map(g=>g==='fine'?'🟩':g==='close'?'🟨':'🟥').join('')}
 function shareText(){
   const played=Object.keys(MODES).filter(k=>S.byMode[k]!==undefined).map(k=>`${MODES[k].name} ${S.byMode[k]}`).join(', ');
-  return `📈 Adivina la Correlación (${DIFFS[S.diff].name})\n🪙 ${S.coins} monedas en ${S.round} rondas, 🔥 racha máxima ${S.best}\n${histEmoji()}\nModos: ${played}\n¿Me superas leyendo nubes de puntos?`;
+  return `📈 Guess the Correlation (${DIFFS[S.diff].name})\n🪙 ${S.coins} coins in ${S.round} rounds, 🔥 best streak ${S.best}\n${histEmoji()}\nModes: ${played}\nCan you beat my scatter-plot skills?`;
 }
 async function share(){
   const t=shareText();
   try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(t);toast('¡Copiado! Pégalo donde quieras');return}catch(e){}
+  try{await navigator.clipboard.writeText(t);toast('Copied! Paste it anywhere');return}catch(e){}
   const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');toast('¡Copiado! Pégalo donde quieras')}catch(e){toast('No se pudo copiar')}ta.remove();
+  try{document.execCommand('copy');toast('Copied! Paste it anywhere')}catch(e){toast('Could not copy')}ta.remove();
 }
 
-/* ================= Menú ================= */
+/* ================= Menu ================= */
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0);if(id==='menu')drawHero()}
 function refreshMenu(){
   const g=$('#modeGrid');
@@ -743,7 +743,7 @@ function refreshMenu(){
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.diff=b.dataset.d;try{localStorage.setItem('adc_diff',S.diff)}catch(e){}refreshMenu()});
   $('#diffHint').textContent=DIFFS[S.diff].hint;
 }
-// nube animada de portada
+// animated cover scatter plot
 function drawHero(){
   const cv=$('#heroCanvas');const p=Object.create(Plot.prototype);p.c=cv;p.ctx=cv.getContext('2d');p.seed=Math.random()*1000;p.resize();
   const pts=genZ(70,sgn()*rand(.65,.9));p.view=viewOf(pts,.05);const st=stats(pts);const t0=performance.now();
@@ -754,7 +754,7 @@ function drawHero(){
   requestAnimationFrame(step);
 }
 
-/* ================= Eventos ================= */
+/* ================= Events ================= */
 $('#playBtn').onclick=startGame;
 $('#backBtn').onclick=()=>{S.phase='menu';S.cur=null;showScreen('menu');refreshMenu()};
 $('#againBtn').onclick=startGame;
