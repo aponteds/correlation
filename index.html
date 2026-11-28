@@ -169,6 +169,116 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px) rotate(-1deg);background:var(--sticky);border:2px solid var(--ink);border-radius:var(--wobble2);padding:6px 16px 4px;font-family:var(--hand);font-size:24px;font-weight:700;opacity:0;pointer-events:none;transition:all .3s ease;max-width:90vw;text-align:center;z-index:9;box-shadow:3px 4px 0 rgba(43,42,31,.15)}
 #toast.on{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:8;width:100%;height:100%}
+/* ---------- Multiplayer ---------- */
+.play-tabs{margin:14px 0 4px}
+.play-tabs button{flex-direction:row;justify-content:center;gap:8px;padding:10px 8px 8px}
+.play-tabs button .ico{font-size:22px;color:var(--moss)}
+.play-tabs .live-tag{font-family:var(--hand);font-size:15px;font-weight:700;background:var(--moss);color:#fff;padding:0 6px;border-radius:8px;transform:rotate(-3deg)}
+.mp-card{padding:16px 15px 14px;margin-top:14px;box-shadow:3px 4px 0 rgba(43,42,31,.12)}
+.mp-card h3{font-family:var(--hand);font-size:27px;line-height:1;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.mp-card h3 .ico{color:var(--moss)}
+.txt-in{width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wobble2);color:var(--ink);padding:7px 13px 5px;font-size:26px;font-family:var(--hand);font-weight:700}
+.txt-in:focus{outline:none;background:#fffbe0}
+.txt-in.code-in{text-transform:uppercase;letter-spacing:.18em;text-align:center;font-size:32px}
+.swatches{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;transition:transform .15s;position:relative}
+.swatch:hover{transform:scale(1.12)}
+.swatch.sel{transform:scale(1.18);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.mp-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:460px){.mp-split{grid-template-columns:1fr}}
+.mp-action-card{padding:15px 13px 13px;box-shadow:3px 3px 0 rgba(43,42,31,.12);display:flex;flex-direction:column;gap:10px}
+.mp-action-card:first-child{transform:rotate(-.6deg)}
+.mp-action-card:last-child{transform:rotate(.6deg);border-radius:var(--wobble2)}
+.mp-action-card h3{font-family:var(--hand);font-size:26px;line-height:1}
+.mp-action-card p{font-size:13.5px;color:var(--ink2);flex:1}
+.mp-conn-status{display:none;margin-top:12px;text-align:center;font-family:var(--hand);font-size:23px;font-weight:700;color:var(--blue)}
+
+/* Lobby */
+.lobby-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lobby-title{font-family:var(--hand);font-size:34px;font-weight:700;line-height:1}
+.p2p-pill{font-family:var(--hand);font-size:18px;font-weight:700;padding:2px 9px;border:1.5px solid var(--ink);border-radius:var(--wobble2);background:#dff3d4;color:var(--moss);display:inline-flex;align-items:center;gap:5px}
+.p2p-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.code-box{background:var(--sticky);padding:16px 14px 14px;text-align:center;transform:rotate(-.6deg);box-shadow:4px 5px 0 rgba(43,42,31,.12);border:2px solid var(--ink);border-radius:var(--wobble)}
+.code-lbl{font-size:13.5px;color:var(--ink2)}
+.code-val{font-family:var(--hand);font-size:58px;font-weight:700;letter-spacing:.18em;line-height:1.05;margin:2px 0 10px;color:var(--ink)}
+.code-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.code-btns .btn{font-size:21px;padding:6px 13px 4px}
+.mp-player-row{display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1.5px dashed rgba(43,42,31,.2);font-size:15.5px}
+.mp-player-row:last-child{border-bottom:none}
+.mp-dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.8px solid var(--ink);flex:none}
+.mp-dot.lg{width:18px;height:18px}
+.mp-pname{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-badge{font-family:var(--hand);font-size:18px;font-weight:700;padding:0 7px;border-radius:8px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;gap:3px}
+.mp-badge.host{background:var(--yellow)}
+.mp-badge.you{background:#e8f1fd;color:var(--blue);border-color:var(--blue)}
+.mp-kick{border:1.5px solid var(--coral);background:#fff;color:var(--coral);width:26px;height:26px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.mp-set-lbl{font-family:var(--hand);font-size:22px;font-weight:700;margin:12px 0 6px;color:var(--ink2)}
+.mp-set-lbl:first-of-type{margin-top:4px}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.pill{border:2px solid var(--ink);background:var(--paper);border-radius:var(--wobble2);padding:4px 12px 3px;font-family:var(--hand);font-size:21px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s}
+.pill.sel{background:var(--sticky);transform:rotate(-1.5deg)}
+.pill:disabled,.chip:disabled,.seg button:disabled{opacity:.78;cursor:default}
+.mp-wait-note{margin-top:18px;padding:12px 14px;background:var(--sticky);border:2px dashed var(--ink2);border-radius:var(--wobble2);text-align:center;font-family:var(--hand);font-size:24px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.mp-sub-btn{width:100%;margin-top:10px;font-size:22px}
+
+/* In-game MP chrome */
+#mpTopbar{display:none}
+.mp-round-pill{font-family:var(--hand);font-size:23px;font-weight:700;padding:2px 10px;border:2px solid var(--ink);border-radius:var(--wobble2);background:var(--sticky);white-space:nowrap}
+.mp-timer{font-family:var(--hand);font-size:25px;font-weight:700;padding:2px 10px;border:2px solid var(--ink);border-radius:var(--wobble);background:var(--paper);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.mp-timer.warn{background:#fff1d6;color:var(--orange);border-color:var(--orange)}
+.mp-timer.crit{background:#ffe0dc;color:var(--coral);border-color:var(--coral);animation:wiggle .45s ease infinite}
+.mp-rank{font-family:var(--hand);font-size:22px;font-weight:700;background:#e8f1fd;color:var(--blue);border:1.5px solid var(--blue);padding:1px 7px;border-radius:8px}
+.mp-status-bar{display:none;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.mp-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 7px;border:1.5px solid rgba(43,42,31,.4);border-radius:16px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600;transition:background .2s,border-color .2s}
+.mp-pill.done{background:#dff3d4;border-color:var(--green)}
+.mp-pill.me{border-width:2px;border-color:var(--ink)}
+.mp-chk{color:var(--green);font-weight:700}
+.mp-locked{display:none;margin-top:12px;padding:10px 14px;background:#e8f1fd;border:2px dashed var(--blue);border-radius:var(--wobble2);font-family:var(--hand);font-size:24px;font-weight:700;color:var(--blue);align-items:center;justify-content:center;gap:8px;text-align:center}
+.mp-locked.on{display:flex}
+
+/* Comparative Reveal */
+.nl-wrap{margin:14px 0 12px;padding:10px 12px 8px;background:rgba(255,255,255,.78);border:1.5px solid rgba(43,42,31,.35);border-radius:var(--wobble2)}
+.nl-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:26px}
+.nl-head b{font-family:var(--hand);font-size:23px}
+.nl-track{position:relative;height:8px;background:rgba(43,42,31,.15);border-radius:6px;margin:0 8px}
+.nl-zero{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:rgba(43,42,31,.35)}
+.nl-true{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid var(--ink);display:grid;place-items:center;z-index:3}
+.nl-true span{color:#fff;font-size:10px;line-height:1}
+.nl-pin{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:4}
+.nl-dot{display:block;width:12px;height:12px;border-radius:50%;background:var(--pc);border:2px solid var(--ink)}
+.nl-pin em{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--hand);font-size:16px;font-weight:700;background:#fff;border:1.5px solid var(--pc);color:var(--ink);padding:0 4px;border-radius:6px;line-height:1.1;white-space:nowrap}
+.nl-ticks{display:flex;justify-content:space-between;font-family:var(--hand);font-size:17px;color:var(--ink2);margin:6px 4px 0}
+.mp-board{margin:12px 0 14px;background:rgba(255,255,255,.72);border:1.5px solid rgba(43,42,31,.3);border-radius:var(--wobble2);padding:8px 10px}
+.mp-board-h{display:flex;justify-content:space-between;font-family:var(--hand);font-size:20px;font-weight:700;color:var(--ink2);padding-bottom:4px;border-bottom:1.5px dashed rgba(43,42,31,.25)}
+.mp-row{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px dashed rgba(43,42,31,.18);border-radius:8px}
+.mp-row:last-child{border-bottom:none}
+.mp-row.me{background:rgba(255,216,77,.28)}
+.mp-row.previewable{cursor:pointer}
+.mp-row.previewable:hover,.mp-row.previewable.active{background:rgba(63,127,214,.14)}
+.mp-rk{font-family:var(--hand);font-size:22px;font-weight:700;width:20px;text-align:center;color:var(--ink2)}
+.mp-rinfo{flex:1;min-width:0}
+.mp-rname{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mp-rsum{font-size:12.5px;color:var(--ink2)}
+.mp-crown{color:var(--orange);font-size:16px}
+.mp-rpts{text-align:right;line-height:1.1}
+.mp-rpts b{display:block;font-family:var(--hand);font-size:24px}
+.mp-rpts b.g-fine{color:var(--green)}.mp-rpts b.g-close{color:var(--orange)}.mp-rpts b.g-miss{color:var(--coral)}
+.mp-rpts small{font-size:12px;color:var(--ink2);font-weight:600}
+.mp-ready-info{text-align:center;font-family:var(--hand);font-size:20px;color:var(--ink2);margin:6px 0}
+
+/* Podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:20px 0 18px}
+.pod-col{flex:1;max-width:138px;display:flex;flex-direction:column;align-items:center}
+.pod-who{text-align:center;margin-bottom:6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pod-who b{font-family:var(--hand);font-size:23px;line-height:1;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-who small{font-size:13px;color:var(--ink2);font-weight:700}
+.pod-crown{color:var(--orange);font-size:24px;line-height:1}
+.pod-bar{width:100%;border:2.5px solid var(--ink);border-radius:12px 12px 4px 4px;background:var(--sticky);display:grid;place-items:center;font-family:var(--hand);font-size:38px;font-weight:700;box-shadow:3px 3px 0 rgba(43,42,31,.12)}
+.pod-col.p1 .pod-bar{background:#ffe680}
+.mp-final-list .me-fin{background:rgba(255,216,77,.28);border-radius:8px;padding-left:6px;padding-right:6px}
+.mp-fin-left{display:flex;align-items:center;gap:7px;min-width:0}
+.mp-fin-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mp-fin-hist{font-size:13px;letter-spacing:1px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -185,39 +295,127 @@ input[type=range]{flex:1;accent-color:var(--moss);height:30px}
       <h1>Guess the <span class="hl">correlation</span></h1>
       <p class="sub">Train your eye with scatter plots. No formulas (well, almost).</p>
     </div>
-    <p class="sect"><span class="ico" data-i="pin"></span>Choose your challenge</p>
-    <div id="modeGrid" class="mode-grid"></div>
-    <p class="sect"><span class="ico" data-i="chili"></span>How spicy?</p>
-    <div id="diffSeg" class="seg"></div>
-    <p id="diffHint" class="hint"></p>
-    <button id="playBtn" class="btn primary wide">Let’s play! <span class="ico" data-i="play"></span></button>
-    <div class="rules tape">
-      <h3>How it works</h3>
-      <ul>
-        <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Start with <b>3 lives</b>. A miss costs one.</span></li>
-        <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Spot on: <b>+1 life and +5 coins</b>. Close: <b>+1 coin</b>.</span></li>
-        <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span>Get <b>3 correct answers in a row</b> to earn double coins.</span></li>
-        <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>An <b>outlier</b> sneaks in occasionally. Catch it.</span></li>
-        <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Switch modes between rounds.</span></li>
-      </ul>
+
+    <div class="seg play-tabs" role="tablist" aria-label="Game mode">
+      <button type="button" id="tabSolo" class="sel" role="tab"><span class="ico" data-i="user"></span><span class="t">Solo</span></button>
+      <button type="button" id="tabMP" role="tab"><span class="ico" data-i="users"></span><span class="t">Multiplayer</span><span class="live-tag">Live</span></button>
     </div>
+
+    <div id="soloPanel">
+      <p class="sect"><span class="ico" data-i="pin"></span>Choose your challenge</p>
+      <div id="modeGrid" class="mode-grid"></div>
+      <p class="sect"><span class="ico" data-i="chili"></span>How spicy?</p>
+      <div id="diffSeg" class="seg"></div>
+      <p id="diffHint" class="hint"></p>
+      <button id="playBtn" class="btn primary wide">Let’s play! <span class="ico" data-i="play"></span></button>
+      <div class="rules tape">
+        <h3>How it works</h3>
+        <ul>
+          <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Start with <b>3 lives</b>. A miss costs one.</span></li>
+          <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Spot on: <b>+1 life and +5 coins</b>. Close: <b>+1 coin</b>.</span></li>
+          <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span>Get <b>3 correct answers in a row</b> to earn double coins.</span></li>
+          <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>An <b>outlier</b> sneaks in occasionally. Catch it.</span></li>
+          <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Switch modes between rounds.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="mpPanel" style="display:none">
+      <div class="sketch mp-card">
+        <h3><span class="ico" data-i="user"></span>Your player badge</h3>
+        <input id="mpName" class="txt-in" type="text" maxlength="18" placeholder="Your nickname" autocomplete="nickname" aria-label="Your nickname">
+        <div id="mpColors" class="swatches" aria-label="Pick your ink color"></div>
+      </div>
+
+      <div class="mp-split">
+        <div class="sketch mp-action-card">
+          <h3>Host a room</h3>
+          <p>Get a 5-letter code &amp; invite link. Pick modes, rounds &amp; timer.</p>
+          <button type="button" id="createRoomBtn" class="btn primary"><span class="ico" data-i="crown"></span>Create room</button>
+        </div>
+        <div class="sketch mp-action-card">
+          <h3>Join a room</h3>
+          <input id="roomCodeIn" class="txt-in code-in" type="text" maxlength="6" placeholder="CODE" autocomplete="off" spellcheck="false" aria-label="Room code">
+          <button type="button" id="joinRoomBtn" class="btn"><span class="ico" data-i="play"></span>Join room</button>
+        </div>
+      </div>
+      <div id="mpConnStatus" class="mp-conn-status" role="status" aria-live="polite"></div>
+
+      <div class="rules tape">
+        <h3>How multiplayer works</h3>
+        <ul>
+          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>8 players</b> via peer-to-peer rooms. No login needed.</span></li>
+          <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone sees the <b>exact same scatter plot</b> at the same time before the timer runs out.</span></li>
+          <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round based on accuracy, plus <b>+15 sharpest</b> &amp; <b>+10 streak</b> bonuses.</span></li>
+          <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>Compare everyone’s guesses, lines, targets &amp; drawn plots together after each round!</span></li>
+        </ul>
+      </div>
+    </div>
+
     <p class="sign">Hand-drawn (well, almost) by Álvaro Ponte</p>
   </section>
 
+  <section id="lobby" class="screen">
+    <div class="lobby-head">
+      <button id="lobbyBackBtn" class="icon-btn" aria-label="Leave room"><span class="ico" data-i="back"></span></button>
+      <div class="lobby-title">Room Lobby</div>
+      <div class="grow"></div>
+      <span id="lobbyModeBadge" class="p2p-pill">WebRTC P2P</span>
+    </div>
+
+    <div class="code-box tape">
+      <div class="code-lbl">Share this room code with friends</div>
+      <div id="lobbyCode" class="code-val">-----</div>
+      <div class="code-btns">
+        <button type="button" id="copyCodeBtn" class="btn"><span class="ico" data-i="copy"></span>Copy code</button>
+        <button type="button" id="copyLinkBtn" class="btn primary"><span class="ico" data-i="link"></span>Invite link</button>
+      </div>
+    </div>
+
+    <div class="sketch mp-card">
+      <h3><span class="ico" data-i="users"></span>Players <span id="lobbyCount" class="muted" style="font-size:21px;margin-left:auto">1/8</span></h3>
+      <div id="lobbyPlayers"></div>
+    </div>
+
+    <div class="sketch mp-card">
+      <h3><span class="ico" data-i="pin"></span>Match settings</h3>
+      <div class="mp-set-lbl">Challenges</div>
+      <div id="lobbyModes" class="pill-row"></div>
+      <div class="mp-set-lbl">Difficulty</div>
+      <div id="lobbyDiff" class="seg"></div>
+      <div class="mp-set-lbl">Length</div>
+      <div id="lobbyRounds" class="pill-row"></div>
+      <div class="mp-set-lbl">Round timer</div>
+      <div id="lobbyTimer" class="pill-row"></div>
+    </div>
+
+    <div id="lobbyActions"></div>
+  </section>
+
   <section id="game" class="screen">
-    <div class="topbar">
+    <div id="soloTopbar" class="topbar">
       <button id="backBtn" class="icon-btn" aria-label="Back to menu"><span class="ico" data-i="back"></span></button>
       <div id="lives"></div>
       <div class="grow"></div>
       <div class="stat fire" id="streak"></div>
       <div class="stat coin"><span class="ico" data-i="coin"></span><span id="coins">0</span></div>
     </div>
+    <div id="mpTopbar" class="topbar">
+      <button id="mpLeaveBtn" class="icon-btn" aria-label="Leave match"><span class="ico" data-i="back"></span></button>
+      <span id="mpRoundLbl" class="mp-round-pill">Round 1/6</span>
+      <span id="mpTimer" class="mp-timer"><span class="ico" data-i="clock"></span> 25s</span>
+      <div class="grow"></div>
+      <span id="mpRank" class="mp-rank">#1</span>
+      <div class="stat coin"><span class="ico" data-i="coin"></span><span id="mpScore">0</span></div>
+    </div>
+    <div id="mpStatusBar" class="mp-status-bar"></div>
     <div id="modeChips" class="chips"></div>
     <div id="queued" class="queued"></div>
     <div id="special" class="special"><span class="ico" data-i="lens"></span>Bonus round! Catch the outlier</div>
     <div id="prompt" class="prompt"></div>
     <div id="stage"></div>
     <div id="controls" class="controls"></div>
+    <div id="mpLocked" class="mp-locked"></div>
     <div id="feedback" class="feedback"></div>
   </section>
 
@@ -263,7 +461,13 @@ const ICONS={
   bulb:SV(`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
   eye:SV(`<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`),
   trophy:SV(`<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.5 4.5 3.7 4.8M16 6h3.5c0 3-1.5 4.5-3.7 4.8M12 13v4M8.5 20.5h7M10 17h4"/>`),
-  wand:SV(`<path d="M4 20L15 9"/><path d="M17 3v3M15.5 4.5h3M20 8v2M19 9h2M12 4v1.5"/>`)
+  wand:SV(`<path d="M4 20L15 9"/><path d="M17 3v3M15.5 4.5h3M20 8v2M19 9h2M12 4v1.5"/>`),
+  user:SV(`<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.5-6 7.5-6s6.7 2 7.5 6"/>`),
+  users:SV(`<circle cx="9" cy="8.5" r="3.4"/><path d="M3 19.5c.6-3.4 2.7-5 6-5s5.4 1.6 6 5"/><circle cx="16.5" cy="9.5" r="2.7"/><path d="M16.5 14.5c2.4 0 4.2 1.2 4.8 4.2"/>`),
+  crown:SV(`<path d="M3.5 17.5L5 7.5l4.5 4 2.5-5.5 2.5 5.5 4.5-4 1.5 10z"/><path d="M4 20h16"/>`),
+  clock:SV(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>`),
+  copy:SV(`<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`),
+  link:SV(`<path d="M10 13.5a4.5 4.5 0 0 0 6.5.2l2.5-2.5a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"/><path d="M14 10.5a4.5 4.5 0 0 0-6.5-.2L5 12.8a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/>`)
 };
 const ico=(k,style='')=>`<span class="ico"${style?` style="${style}"`:''}>${ICONS[k]||''}</span>`;
 function paintIcons(root=document){root.querySelectorAll('.ico[data-i]').forEach(e=>{e.innerHTML=ICONS[e.dataset.i]||''})}
@@ -431,17 +635,20 @@ const FACT={
 
 /* ---- 1. Correlation ---- */
 corr(R){
-  const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
+  const pts=R.mp?R.mp.pts:scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
   const p=mkPlot($('#stage'),false,true);p.view=viewOf(pts);R.plots=[p];
   say('eye','By eye: what is the correlation <b>r</b> in this scatter plot? Pick a value between −1 and 1.');
   $('#controls').innerHTML=`<div class="slider-wrap"><span>−1</span><input type="range" id="gs" min="-1" max="1" step="0.01" value="0" aria-label="Estimate of r"><span>1</span></div>
     <div class="row"><input id="gi" class="num" type="text" inputmode="decimal" placeholder="r = ?" autocomplete="off" aria-label="Your estimate of r">
-    <button class="btn primary" id="sub">${ico('check')}Check</button></div>`;
+    <button class="btn primary" id="sub">${ico('check')}${R.mp?'Lock in':'Check'}</button></div>`;
   const gs=$('#gs'),gi=$('#gi');
   gs.oninput=()=>{gi.value=fmtIn(+gs.value)};
   gi.oninput=()=>{const v=parseNum(gi.value);if(!isNaN(v))gs.value=clamp(v,-1,1)};
+  R.getDraft=()=>{const g=parseNum(gi.value);return(!isNaN(g)&&g>=-1&&g<=1)?{g}:null};
   const go=()=>{const g=parseNum(gi.value);if(isNaN(g)||g<-1||g>1){toast('Enter a number between −1 and 1');gi.focus();return}
-    gi.blur();const err=Math.abs(g-st.r);
+    gi.blur();
+    if(R.onSubmit){R.onSubmit({g});return}
+    const err=Math.abs(g-st.r);
     resolve({grade:grade(err,.05,.10),
       rows:[['Your guess',fmt(g)],['Actual r',fmt(st.r),'g'],['Absolute error',fmt(err)]],
       legend:[[COL.green,'regression line'],[COL.green,'mean point',true]],
@@ -454,26 +661,29 @@ corr(R){
 
 /* ---- 2. Line ---- */
 line(R){
-  const pts=scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
+  const pts=R.mp?R.mp.pts:scaleZ(genZ(100,pickR()),randScale()),st=stats(pts);
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.h=[];
   say('line','Place <b>two pins</b> to fit the best line, then drag them to fine-tune it. Hint: the best line passes through the <b style="color:var(--orange)">mean point</b>.');
   $('#controls').innerHTML=`<div class="live" id="live"></div>
-    <div class="row"><button class="btn" id="rst">${ico('again')}Reset</button><button class="btn primary" id="sub" disabled>${ico('check')}Check</button></div>`;
+    <div class="row"><button class="btn" id="rst">${ico('again')}Reset</button><button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button></div>`;
   const userLine=()=>{if(R.h.length<2)return null;const[[x1,y1],[x2,y2]]=R.h;if(Math.abs(p.X(x1)-p.X(x2))<6)return null;const b=(y2-y1)/(x2-x1);return{a:y1-b*x1,b}};
   const sseOf=L=>{let s=0;for(const[x,y]of pts)s+=(y-L.a-L.b*x)**2;return s};
   const upd=()=>{const L=userLine();$('#sub').disabled=!L;
     $('#live').innerHTML=L?`${ico('pin',`color:${COL.coral}`)} Squared residuals (lower is better): <span class="sp"></span><b>${fmtInt(sseOf(L))}</b>`
       :ico('pin',`color:${COL.user}`)+' '+(R.h.length<2?`Place ${2-R.h.length} more pin${R.h.length?'':'s'}`:'Move the pins farther apart horizontally');render()};
   let drag=-1;
-  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=26;
+  p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);let best=-1,bd=26;
     R.h.forEach((h,i)=>{const d=Math.hypot(p.X(h[0])-q.px,p.Y(h[1])-q.py);if(d<bd){bd=d;best=i}});
     if(best<0){if(R.h.length<2){R.h.push([q.x,q.y]);best=R.h.length-1}
       else{let md=Infinity;R.h.forEach((h,i)=>{const d=Math.hypot(p.X(h[0])-q.px,p.Y(h[1])-q.py);if(d<md){md=d;best=i}});R.h[best]=[q.x,q.y]}}
-    drag=best;p.c.setPointerCapture(e.pointerId);upd()};
-  p.c.onpointermove=e=>{if(drag<0)return;const q=p.pos(e);R.h[drag]=[q.x,q.y];upd()};
+    drag=best;try{p.c.setPointerCapture(e.pointerId)}catch(_){};upd()};
+  p.c.onpointermove=e=>{if(drag<0||R.locked)return;const q=p.pos(e);R.h[drag]=[q.x,q.y];upd()};
   p.c.onpointerup=p.c.onpointercancel=()=>{drag=-1};
-  $('#rst').onclick=()=>{R.h=[];upd()};
-  $('#sub').onclick=()=>{const L=userLine();if(!L)return;const v=p.view;let d=0;
+  $('#rst').onclick=()=>{if(R.locked)return;R.h=[];upd()};
+  R.getDraft=()=>{const L=userLine();return L?{a:L.a,b:L.b,h:R.h}:null};
+  $('#sub').onclick=()=>{const L=userLine();if(!L)return;
+    if(R.onSubmit){R.onSubmit({a:L.a,b:L.b,h:R.h});return}
+    const v=p.view;let d=0;
     for(let i=0;i<=40;i++){const x=v.xmin+(v.xmax-v.xmin)*i/40;d+=Math.abs((L.a+L.b*x)-(st.a+st.b*x))}d/=41*st.sy;
     let tip;
     if(Math.sign(L.b)!==Math.sign(st.b)&&Math.abs(st.r)>.15)tip='Your line went the wrong way: check which way the points trend.';
@@ -487,32 +697,43 @@ line(R){
   };
   upd();
   R.render=now=>{p.clear();const L=userLine();
-    if(L){const c=p.ctx;c.save();p.clip();c.strokeStyle=COL.coral;c.globalAlpha=R.revealed?.15:.45;c.lineWidth=1.2;c.beginPath();
+    if(L&&!R.mpEntries){const c=p.ctx;c.save();p.clip();c.strokeStyle=COL.coral;c.globalAlpha=R.revealed?.15:.45;c.lineWidth=1.2;c.beginPath();
       for(const[x,y]of pts){c.moveTo(p.X(x),p.Y(y));c.lineTo(p.X(x),p.Y(L.a+L.b*x))}c.stroke();c.restore()}
     p.points(pts,{t0:R.t0,now});
     if(R.revealed){const k=prog(R.rt,now,900),sdb=Math.sign(st.r||1)*st.sy/st.sx;
-      p.line(st.my-sdb*st.mx,sdb,{color:COL.muted,dash:[3,7],width:2,progress:k});
-      p.line(st.a,st.b,{color:COL.green,width:3.4,progress:k})}
-    if(L)p.line(L.a,L.b,{color:COL.user,width:2.8,dash:R.revealed?[8,7]:null});
-    R.h.forEach(h=>p.dot(h[0],h[1],COL.user,9));
+      if(!R.mpEntries)p.line(st.my-sdb*st.mx,sdb,{color:COL.muted,dash:[3,7],width:2,progress:k});
+      if(R.mpEntries){
+        R.mpEntries.forEach(e=>{if(e.valid&&isFinite(e.a)&&isFinite(e.b))p.line(e.a,e.b,{color:e.color,width:e.id===R.myId?3:2.2,dash:e.id===R.myId?[8,6]:[4,6],alpha:e.id===R.myId?.95:.75,progress:k})});
+      }
+      p.line(st.a,st.b,{color:COL.green,width:3.6,progress:k})}
+    if(L&&!R.mpEntries)p.line(L.a,L.b,{color:COL.user,width:2.8,dash:R.revealed?[8,7]:null});
+    if(!R.mpEntries)R.h.forEach(h=>p.dot(h[0],h[1],COL.user,9));
     p.mean(st.mx,st.my,COL.mean,1,'x̄, ȳ');
   };
 },
 
 /* ---- 3. Mean ---- */
 mean(R){
-  let z=genZ(100,pickR());const skew=Math.random()<.6;
-  if(skew){let kx=Math.random()<.7?rand(.5,.8)*sgn():0,ky=Math.random()<.5?rand(.5,.8)*sgn():0;if(!kx&&!ky)kx=.7;
-    z=z.map(([a,b])=>[kx?Math.exp(kx*a):a,ky?Math.exp(ky*b):b])}
-  const pts=scaleZ(z,randScale()),st=stats(pts),med=[median(pts.map(q=>q[0])),median(pts.map(q=>q[1]))];
+  let pts,skew;
+  if(R.mp){pts=R.mp.pts;skew=!!R.mp.skew}
+  else{
+    let z=genZ(100,pickR());skew=Math.random()<.6;
+    if(skew){let kx=Math.random()<.7?rand(.5,.8)*sgn():0,ky=Math.random()<.5?rand(.5,.8)*sgn():0;if(!kx&&!ky)kx=.7;
+      z=z.map(([a,b])=>[kx?Math.exp(kx*a):a,ky?Math.exp(ky*b):b])}
+    pts=scaleZ(z,randScale());
+  }
+  const st=stats(pts),med=[median(pts.map(q=>q[0])),median(pts.map(q=>q[1]))];
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.g=null;
   say('mean','Tap where you think the <b>mean point</b> (x̄, ȳ) is. Drag the target to adjust it.');
-  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}Check</button>`;
+  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
   let drag=false;
-  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;p.c.setPointerCapture(e.pointerId);$('#sub').disabled=false;render()};
-  p.c.onpointermove=e=>{if(!drag)return;const q=p.pos(e);R.g=[q.x,q.y];render()};
+  p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;try{p.c.setPointerCapture(e.pointerId)}catch(_){};$('#sub').disabled=false;render()};
+  p.c.onpointermove=e=>{if(!drag||R.locked)return;const q=p.pos(e);R.g=[q.x,q.y];render()};
   p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
-  $('#sub').onclick=()=>{if(!R.g)return;const err=Math.hypot((R.g[0]-st.mx)/st.sx,(R.g[1]-st.my)/st.sy);
+  R.getDraft=()=>R.g?{g:R.g}:null;
+  $('#sub').onclick=()=>{if(!R.g)return;
+    if(R.onSubmit){R.onSubmit({g:R.g});return}
+    const err=Math.hypot((R.g[0]-st.mx)/st.sx,(R.g[1]-st.my)/st.sy);
     resolve({grade:grade(err,.15,.30),
       rows:[['Distance from the mean',fmt(err)+' σ'],['Your target',`(${fmt(R.g[0],1)}; ${fmt(R.g[1],1)})`],['Actual mean',`(${fmt(st.mx,1)}; ${fmt(st.my,1)})`,'g']],
       legend:skew?[[COL.user,'your target'],[COL.green,'actual mean'],[COL.muted,'median']]:[[COL.user,'your target'],[COL.green,'actual mean']],
@@ -521,31 +742,49 @@ mean(R){
   };
   R.render=now=>{p.clear();p.points(pts,{t0:R.t0,now});
     if(R.revealed){const k=prog(R.rt,now,800);
-      if(R.g)p.seg(R.g[0],R.g[1],lerp(R.g[0],st.mx,k),lerp(R.g[1],st.my,k),COL.ink,2,.45,[4,5]);
+      if(R.mpEntries){
+        R.mpEntries.forEach(e=>{if(e.valid&&Array.isArray(e.g)){
+          p.seg(e.g[0],e.g[1],lerp(e.g[0],st.mx,k),lerp(e.g[1],st.my,k),e.color,1.8,.45,[4,5]);
+          p.mean(e.g[0],e.g[1],e.color,1,e.name.slice(0,8));
+        }});
+      } else if(R.g){p.seg(R.g[0],R.g[1],lerp(R.g[0],st.mx,k),lerp(R.g[1],st.my,k),COL.ink,2,.45,[4,5])}
       if(skew)p.mean(med[0],med[1],COL.muted,k);
-      p.mean(st.mx,st.my,COL.green,k)}
-    if(R.g)p.mean(R.g[0],R.g[1],COL.user,1)};
+      p.mean(st.mx,st.my,COL.green,k,'mean')}
+    if(R.g&&!R.mpEntries)p.mean(R.g[0],R.g[1],COL.user,1)};
 },
 
 /* ---- 4. Rank ---- */
 order(R){
-  const gap={easy:.3,medium:.18,hard:.08}[S.diff];let rs,tries=0;
-  const ok=a=>{const s=[...a].sort((x,y)=>x-y);for(let i=1;i<4;i++)if(s[i]-s[i-1]<(tries>2000?gap/2:gap))return false;return true};
-  do{rs=[0,1,2,3].map(()=>pickR());tries++}while(!ok(rs)&&tries<4000);
+  let sets;
+  if(R.mp){sets=R.mp.sets}
+  else{
+    const gap={easy:.3,medium:.18,hard:.08}[S.diff];let rs,tries=0;
+    const ok=a=>{const s=[...a].sort((x,y)=>x-y);for(let i=1;i<4;i++)if(s[i]-s[i-1]<(tries>2000?gap/2:gap))return false;return true};
+    do{rs=[0,1,2,3].map(()=>pickR());tries++}while(!ok(rs)&&tries<4000);
+    sets=rs.map(r=>genZ(60,r));
+  }
   const grid=document.createElement('div');grid.className='grid2';$('#stage').appendChild(grid);
-  R.items=rs.map(r=>{const pts=genZ(60,r),st=stats(pts),p=mkPlot(grid);p.view=viewOf(pts);p.wrap.classList.add('tap');
+  R.items=sets.map(pts=>{const st=stats(pts),p=mkPlot(grid);p.view=viewOf(pts);p.wrap.classList.add('tap');
     const nb=document.createElement('div');nb.className='numb';p.wrap.appendChild(nb);
     const rb=document.createElement('div');rb.className='rb';p.wrap.appendChild(rb);
     return{pts,st,p,nb,rb,num:0}});
   R.plots=R.items.map(i=>i.p);
   say('order','Tap the plots from <b>lowest</b> to <b>highest</b> r (negative values first). Tap again to remove a number.');
-  $('#controls').innerHTML=`<div class="row"><button class="btn" id="rst">${ico('again')}Clear all</button><button class="btn primary" id="sub" disabled>${ico('check')}Check</button></div>`;
+  $('#controls').innerHTML=`<div class="row"><button class="btn" id="rst">${ico('again')}Clear all</button><button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button></div>`;
   const upd=()=>{R.items.forEach(it=>{if(it.num)it.nb.textContent=it.num;it.nb.classList.toggle('on',!!it.num);it.p.wrap.classList.toggle('assigned',!!it.num)});
     $('#sub').disabled=R.items.some(it=>!it.num)};
-  R.items.forEach(it=>{it.p.wrap.onclick=()=>{if(S.phase!=='play')return;
+  R.items.forEach(it=>{it.p.wrap.onclick=()=>{if(S.phase!=='play'||R.locked)return;
     if(it.num)it.num=0;else{const used=R.items.map(i=>i.num);for(let n=1;n<=4;n++)if(!used.includes(n)){it.num=n;break}}upd()}});
-  $('#rst').onclick=()=>{R.items.forEach(i=>i.num=0);upd()};
-  $('#sub').onclick=()=>{const seq=[...R.items].sort((a,b)=>a.num-b.num).map(i=>i.st.r);let inv=0;
+  $('#rst').onclick=()=>{if(R.locked)return;R.items.forEach(i=>i.num=0);upd()};
+  R.getDraft=()=>R.items.every(it=>it.num)?{nums:R.items.map(it=>it.num)}:null;
+  R.onReveal=()=>{
+    const sorted=R.items.map(i=>i.st.r).sort((a,b)=>a-b);
+    R.items.forEach(it=>{const rank=sorted.indexOf(it.st.r)+1;it.rb.textContent=`r = ${fmt(it.st.r)} · rank ${rank}`;
+      it.rb.classList.add('on');if(it.num)it.rb.classList.add(rank===it.num?'ok':'bad')});
+  };
+  $('#sub').onclick=()=>{
+    if(R.onSubmit){R.onSubmit({nums:R.items.map(it=>it.num)});return}
+    const seq=[...R.items].sort((a,b)=>a.num-b.num).map(i=>i.st.r);let inv=0;
     for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(seq[i]>seq[j])inv++;
     const sorted=[...seq].sort((a,b)=>a-b);
     R.items.forEach(it=>{const rank=sorted.indexOf(it.st.r)+1;it.rb.textContent=`r = ${fmt(it.st.r)} · rank ${rank}`;it.rb.classList.add('on',rank===it.num?'ok':'bad')});
@@ -559,45 +798,57 @@ order(R){
 
 /* ---- 5. Build ---- */
 build(R){
-  let t=Math.round(pickR()*100)/100;if(Math.abs(t)>.95)t=Math.sign(t)*.95;R.target=t;R.pts=[];
+  let t=R.mp?R.mp.target:(Math.round(pickR()*100)/100);if(Math.abs(t)>.95)t=Math.sign(t)*.95;R.target=t;R.pts=[];
   const p=mkPlot($('#stage'),true,true);p.view={xmin:0,xmax:10,ymin:0,ymax:10};R.plots=[p];
   say('build',`Your turn to draw: make a scatter plot with <b class="hl">r = ${fmt(t)}</b>. Tap to add 20–30 points, drag to move them, and tap a point to remove it.`);
   $('#controls').innerHTML=`<div class="live" id="live"></div>
     <div class="row"><button class="btn" id="undo">${ico('back')}Undo</button><button class="btn" id="clr">${ico('again')}Clear</button></div>
-    <button class="btn primary" id="sub" disabled>${ico('check')}Check</button>`;
-  const cur=()=>R.pts.length>=3?stats(R.pts):null;
+    <button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
+  const cur=ptsArr=>(ptsArr||R.pts).length>=3?stats(ptsArr||R.pts):null;
   const upd=()=>{const n=R.pts.length,st=cur();let col=COL.ink;
     if(st&&st.ok){const d=Math.abs(st.r-t);col=d<=.05?COL.green:d<=.10?COL.mean:COL.ink}
     $('#live').innerHTML=`Your r: <b style="color:${col}">${st&&st.ok?fmt(st.r):'—'}</b> target <b>${fmt(t)}</b><span class="sp"></span>${ico('pin',`color:${COL.user}`)} <b>${n}</b>/30`;
     $('#sub').disabled=n<20||!(st&&st.ok);render()};
   let drag=-1,moved=false,start=null,isNew=false;
-  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let best=-1,bd=18;
+  p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);let best=-1,bd=18;
     R.pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<bd){bd=d;best=i}});
     isNew=false;if(best<0){if(R.pts.length>=30){toast('Maximum 30 points');return}R.pts.push([q.x,q.y]);best=R.pts.length-1;isNew=true}
-    drag=best;moved=false;start=[q.px,q.py];p.c.setPointerCapture(e.pointerId);upd()};
-  p.c.onpointermove=e=>{if(drag<0)return;const q=p.pos(e);if(!moved&&Math.hypot(q.px-start[0],q.py-start[1])<5)return;moved=true;R.pts[drag]=[q.x,q.y];upd()};
-  p.c.onpointerup=p.c.onpointercancel=()=>{if(drag>=0&&!moved&&!isNew){R.pts.splice(drag,1);upd()}drag=-1};
-  $('#undo').onclick=()=>{R.pts.pop();upd()};
-  $('#clr').onclick=()=>{R.pts=[];upd()};
-  $('#sub').onclick=()=>{const st=cur();if(!st)return;const err=Math.abs(st.r-t);
+    drag=best;moved=false;start=[q.px,q.py];try{p.c.setPointerCapture(e.pointerId)}catch(_){};upd()};
+  p.c.onpointermove=e=>{if(drag<0||R.locked)return;const q=p.pos(e);if(!moved&&Math.hypot(q.px-start[0],q.py-start[1])<5)return;moved=true;R.pts[drag]=[q.x,q.y];upd()};
+  p.c.onpointerup=p.c.onpointercancel=()=>{if(drag>=0&&!moved&&!isNew&&!R.locked){R.pts.splice(drag,1);upd()}drag=-1};
+  $('#undo').onclick=()=>{if(R.locked)return;R.pts.pop();upd()};
+  $('#clr').onclick=()=>{if(R.locked)return;R.pts=[];upd()};
+  R.getDraft=()=>{const st=cur();return(R.pts.length>=20&&st&&st.ok)?{pts:R.pts}:null};
+  $('#sub').onclick=()=>{const st=cur();if(!st)return;
+    if(R.onSubmit){R.onSubmit({pts:R.pts});return}
+    const err=Math.abs(st.r-t);
     resolve({grade:grade(err,.05,.10),
       rows:[['Target',fmt(t)],['Your r',fmt(st.r),'g'],['Difference',fmt(err)],['Points',String(R.pts.length)]],
       legend:[[COL.green,'your regression line']],
       text:'To increase |r|, bring points closer to a line; to decrease it, add perpendicular scatter. With so few points, a single stray point can change r significantly.'+(t<0?' A negative sign simply means the points trend down to the right.':'')});
   };
   upd();
-  R.render=now=>{p.clear();const st=cur();
+  R.render=now=>{p.clear();
+    const showPts=R.previewEntry&&R.previewEntry.pts?R.previewEntry.pts:R.pts;
+    const dotCol=R.previewEntry?R.previewEntry.color:'#9cc0f0';
+    const st=cur(showPts);
     if(st&&st.ok)R.revealed?p.line(st.a,st.b,{progress:prog(R.rt,now,800),width:3.4}):p.line(st.a,st.b,{color:COL.user,width:2,alpha:.5,dash:[5,7]});
-    R.pts.forEach(q=>p.dot(q[0],q[1],'#9cc0f0',clamp(p.w/75,5,7)));
-    if(R.revealed&&st)p.mean(st.mx,st.my,COL.green,prog(R.rt,now,800))};
+    showPts.forEach(q=>p.dot(q[0],q[1],dotCol,clamp(p.w/75,5,7)));
+    if(R.revealed&&st)p.mean(st.mx,st.my,COL.green,prog(R.rt,now,800));
+    if(R.previewEntry){const c=p.ctx;c.save();c.font=`700 24px ${HANDF}`;c.fillStyle=R.previewEntry.color;c.fillText(`${R.previewEntry.name} · r = ${fmt(R.previewEntry.builtR)}`,p.pad+10,p.pad+24);c.restore()}
+  };
 },
 
 /* ---- 6. Slope trick ---- */
 slope(R){
-  const same=Math.random()<.5,s=sgn();let r1,r2,sy1=1,sy2;
-  if(same){r1=r2=s*rand(.45,.9);const k=rand(2.4,3.6);sy2=Math.random()<.5?k:1/k}
-  else{const gap={easy:.35,medium:.22,hard:.13}[S.diff];let a,b;do{a=rand(.3,.95);b=rand(.3,.95)}while(Math.abs(a-b)<gap);r1=s*a;r2=s*b;sy2=sy1*a/b}
-  const A=genZ(70,r1).map(([x,y])=>[x,y*sy1]),B=genZ(70,r2).map(([x,y])=>[x,y*sy2]);
+  let A,B,same;
+  if(R.mp){A=R.mp.A;B=R.mp.B;same=R.mp.same}
+  else{
+    same=Math.random()<.5;const s=sgn();let r1,r2,sy1=1,sy2;
+    if(same){r1=r2=s*rand(.45,.9);const k=rand(2.4,3.6);sy2=Math.random()<.5?k:1/k}
+    else{const gap={easy:.35,medium:.22,hard:.13}[S.diff];let a,b;do{a=rand(.3,.95);b=rand(.3,.95)}while(Math.abs(a-b)<gap);r1=s*a;r2=s*b;sy2=sy1*a/b}
+    A=genZ(70,r1).map(([x,y])=>[x,y*sy1]);B=genZ(70,r2).map(([x,y])=>[x,y*sy2]);
+  }
   const sA=stats(A),sB=stats(B),view=viewOf(A.concat(B),.08);
   const grid=document.createElement('div');grid.className='grid2';$('#stage').appendChild(grid);
   const pa=mkPlot(grid),pb=mkPlot(grid);pa.view=pb.view=view;R.plots=[pa,pb];
@@ -605,7 +856,10 @@ slope(R){
     const rb=document.createElement('div');rb.className='rb';rb.textContent=`r = ${fmt(st.r)} · slope ${fmt(st.b)}`;p.wrap.appendChild(rb);return rb});
   say('slope','Trick question: do these scatter plots have the <b>same r</b>? Both use the same axis scales.');
   $('#controls').innerHTML=`<div class="row"><button class="btn" id="eq">= Same r</button><button class="btn" id="ne">≠ Different r</button></div>`;
-  const answer=g=>{const right=g===same;tags.forEach(t=>t.classList.add('on',right?'ok':'bad'));
+  R.onReveal=myEntry=>{const cls=!myEntry||!myEntry.valid?'':myEntry.grade==='fine'?'ok':'bad';tags.forEach(t=>{t.classList.add('on');if(cls)t.classList.add(cls)})};
+  const answer=g=>{
+    if(R.onSubmit){$('#eq').classList.toggle('primary',g);$('#ne').classList.toggle('primary',!g);R.onSubmit({g});return}
+    const right=g===same;tags.forEach(t=>t.classList.add('on',right?'ok':'bad'));
     resolve({grade:right?'fine':'miss',okLabel:'Well spotted!',missLabel:'Tricked you!',
       rows:[['Your answer',g?'Same r':'Different r'],['r of A / r of B',`${fmt(sA.r)} / ${fmt(sB.r)}`,'g'],['Slope A / B',`${fmt(sA.b)} / ${fmt(sB.b)}`]],
       text:same?`Same r (${fmt(sA.r)}), very different slopes. Slope is b = r·(sy/sx), so it depends on the scale of y. Correlation measures how tightly points cluster around their line.`
@@ -618,17 +872,24 @@ slope(R){
 
 /* ---- Bonus: catch the outlier ---- */
 outlier(R){
-  const r=sgn()*rand(.35,.85),z=genZ(50,r),dir=sgn();
-  const xo=dir*rand(3.3,4.3),yo=-Math.sign(r)*dir*rand(1.3,2.4),idx=Math.floor(Math.random()*51);
-  z.splice(idx,0,[xo,yo]);
-  const pts=scaleZ(z,randScale()),sAll=stats(pts),sNo=stats(pts.filter((_,i)=>i!==idx));
+  let pts,idx;
+  if(R.mp){pts=R.mp.pts;idx=R.mp.idx}
+  else{
+    const r=sgn()*rand(.35,.85),z=genZ(50,r),dir=sgn();
+    const xo=dir*rand(3.3,4.3),yo=-Math.sign(r)*dir*rand(1.3,2.4);idx=Math.floor(Math.random()*51);
+    z.splice(idx,0,[xo,yo]);pts=scaleZ(z,randScale());
+  }
+  const sAll=stats(pts),sNo=stats(pts.filter((_,i)=>i!==idx));
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts);R.plots=[p];R.sel=-1;
   say('lens','There is <b>one rogue point</b> pulling the line away. Tap to identify it.');
-  $('#controls').innerHTML=`<div class="live" id="live">${ico('lens',`color:${COL.user}`)} Tap the suspicious point</div><button class="btn primary" id="sub" disabled>${ico('target')}This one!</button>`;
-  p.c.onpointerdown=e=>{if(S.phase!=='play')return;e.preventDefault();const q=p.pos(e);let md=Infinity;
+  $('#controls').innerHTML=`<div class="live" id="live">${ico('lens',`color:${COL.user}`)} Tap the suspicious point</div><button class="btn primary" id="sub" disabled>${ico('target')}${R.mp?'Lock in!':'This one!'}</button>`;
+  p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);let md=Infinity;
     pts.forEach((pt,i)=>{const d=Math.hypot(p.X(pt[0])-q.px,p.Y(pt[1])-q.py);if(d<md){md=d;R.sel=i}});
     $('#sub').disabled=false;$('#live').innerHTML=ico('lens',`color:${COL.user}`)+' Selected. Confirm or tap another point.';render()};
-  $('#sub').onclick=()=>{if(R.sel<0)return;const right=R.sel===idx;
+  R.getDraft=()=>R.sel>=0?{sel:R.sel}:null;
+  $('#sub').onclick=()=>{if(R.sel<0)return;
+    if(R.onSubmit){R.onSubmit({sel:R.sel});return}
+    const right=R.sel===idx;
     resolve({grade:right?'fine':'miss',okLabel:'Caught it!',missLabel:'It got away',
       rows:[['r with the outlier',fmt(sAll.r)],['r without it',fmt(sNo.r),'g'],['Slope with it',fmt(sAll.b)],['Slope without it',fmt(sNo.b),'g']],
       legend:[[COL.coral,'line with the outlier'],[COL.green,'line without it']],
@@ -640,19 +901,63 @@ outlier(R){
       p.line(sAll.a,sAll.b,{color:COL.coral,width:2.4,dash:[8,7]});
       p.line(lerp(sAll.a,sNo.a,k),lerp(sAll.b,sNo.b,k),{color:COL.green,width:3.4});
       const o=pts[idx];p.dot(o[0],o[1],COL.coral,6,lerp(1,.5,k));p.ring(o[0],o[1],COL.coral,14,2.4);
-      if(R.sel>=0&&R.sel!==idx)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12,2,.7)}};
+      if(R.mpEntries){
+        R.mpEntries.forEach((e,n)=>{if(e.valid&&Number.isInteger(e.sel)&&pts[e.sel])p.ring(pts[e.sel][0],pts[e.sel][1],e.color,11+(n%3)*2.5,2.2,.85)});
+      } else if(R.sel>=0&&R.sel!==idx)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12,2,.7)}};
 }
 };
 
 /* ================= Game flow ================= */
+function setMPChrome(isMP){
+  $('#soloTopbar').style.display=isMP?'none':'flex';
+  $('#mpTopbar').style.display=isMP?'flex':'none';
+  $('#mpStatusBar').style.display=isMP?'flex':'none';
+  $('#modeChips').style.display=isMP?'none':'flex';
+  $('#queued').style.display=isMP?'none':'';
+  if(!isMP)$('#mpLocked').classList.remove('on');
+}
+function lockControls(){
+  if(S.cur)S.cur.locked=true;
+  const c=$('#controls');c.classList.add('done');c.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+}
+function startMPRound(payload,onSubmit){
+  S.mode=payload.kind;S.phase='play';
+  $('#stage').innerHTML='';const c=$('#controls');c.innerHTML='';c.className='controls';
+  const fb=$('#feedback');fb.className='feedback';fb.innerHTML='';
+  $('#special').classList.toggle('on',payload.kind==='outlier');
+  const R={kind:payload.kind,plots:[],revealed:false,locked:false,t0:performance.now(),render:null,mp:payload,onSubmit,myId:window.MP?window.MP.myId:''};
+  S.cur=R;
+  FACT[payload.kind](R);
+  R.plots.forEach(p=>p.resize());render();animate(1300);
+  window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+}
+function revealMPRound(payload,entries,myEntry){
+  const R=S.cur;if(!R)return;
+  S.phase='feedback';R.revealed=true;R.locked=true;R.rt=performance.now();
+  R.mpEntries=entries;R.myId=window.MP?window.MP.myId:'';
+  lockControls();
+  if(payload.kind==='build'){
+    const firstValid=(myEntry&&myEntry.valid&&myEntry.pts)?myEntry:entries.find(e=>e.valid&&e.pts);
+    if(firstValid)R.previewEntry=firstValid;
+  }
+  if(R.onReveal)R.onReveal(myEntry);
+  animate(2400);render();
+}
+function previewBuildPlot(entry){
+  const R=S.cur;if(!R||R.kind!=='build')return;
+  R.previewEntry=entry;R.rt=performance.now();animate(900);render();
+}
+function getCurDraft(){return S.cur&&S.cur.getDraft?S.cur.getDraft():null}
+
 function newRound(){
+  setMPChrome(false);
   S.round++;S.mode=S.nextMode;S.phase='play';
   let kind=S.mode;S.untilOutlier--;
   if(S.untilOutlier<=0&&S.round>1){kind='outlier';S.untilOutlier=4+Math.floor(Math.random()*3)}
   $('#stage').innerHTML='';const c=$('#controls');c.innerHTML='';c.className='controls';
   const fb=$('#feedback');fb.className='feedback';fb.innerHTML='';
   $('#special').classList.toggle('on',kind==='outlier');
-  const R={kind,plots:[],revealed:false,t0:performance.now(),render:null};S.cur=R;
+  const R={kind,plots:[],revealed:false,locked:false,t0:performance.now(),render:null};S.cur=R;
   FACT[kind](R);
   R.plots.forEach(p=>p.resize());hud();chips();render();animate(1300);
   window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
@@ -670,7 +975,7 @@ function resolve(res){
   S.hist.push(res.grade);
   const old=HS[S.mode]||0;
   if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`🏆 New high score in ${MODES[S.mode].name}!`),700)}}
-  const c=$('#controls');c.classList.add('done');c.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+  lockControls();
   const head={fine:res.okLabel||'Spot on!',close:'So close!',miss:res.missLabel||'Nope!'}[res.grade];
   const hico={fine:'check',close:'almost',miss:'cross'}[res.grade];
   const coinI=ico('coin',`color:${COL.mean}`),heartI=ico('heart',`color:${COL.coral}`),fireI=ico('fire',`color:${COL.coral}`);
@@ -705,6 +1010,7 @@ function chips(){document.querySelectorAll('#modeChips .chip').forEach(b=>b.clas
   $('#queued').textContent=S.nextMode!==S.mode?`→ Next round: ${MODES[S.nextMode].name}`:''}
 
 function startGame(){
+  setMPChrome(false);
   Object.assign(S,{lives:3,coins:0,streak:0,best:0,round:0,fine:0,byMode:{},hist:[],notified:{},untilOutlier:4+Math.floor(Math.random()*3)});
   S.mode=S.nextMode;showScreen('game');newRound();
 }
@@ -717,8 +1023,12 @@ function gameOver(){
     <p class="muted">${S.round} rounds, ${S.fine} spot-on answers and a best streak of ${S.best}.</p>
     <div class="hist">${histEmoji()}</div>
     <div class="ms">${(played.length?played:[S.mode]).map(k=>`<div><span>${ico(MODES[k].icon,`color:${COL.user}`)}${MODES[k].name}</span><b>${S.byMode[k]||0} <span class="muted">(best ${HS[k]||0})</span></b></div>`).join('')}</div>`;
+  $('#shareBtn').onclick=share;
+  $('#againBtn').disabled=false;$('#againBtn').innerHTML=`${ico('again')}Play again`;$('#againBtn').onclick=startGame;
+  $('#menuBtn').innerHTML=`${ico('back')}Back to menu`;$('#menuBtn').onclick=exitToMenu;
   if((S.coins>0))confetti(60);
 }
+function exitToMenu(){S.phase='menu';S.cur=null;setMPChrome(false);showScreen('menu');refreshMenu()}
 function histEmoji(){return S.hist.slice(-40).map(g=>g==='fine'?'🟩':g==='close'?'🟨':'🟥').join('')}
 function shareText(){
   const played=Object.keys(MODES).filter(k=>S.byMode[k]!==undefined).map(k=>`${MODES[k].name} ${S.byMode[k]}`).join(', ');
@@ -754,18 +1064,23 @@ function drawHero(){
   requestAnimationFrame(step);
 }
 
-/* ================= Events ================= */
+/* ================= Events & Multiplayer Bridge ================= */
 $('#playBtn').onclick=startGame;
-$('#backBtn').onclick=()=>{S.phase='menu';S.cur=null;showScreen('menu');refreshMenu()};
+$('#backBtn').onclick=exitToMenu;
 $('#againBtn').onclick=startGame;
-$('#menuBtn').onclick=()=>{S.phase='menu';S.cur=null;showScreen('menu');refreshMenu()};
+$('#menuBtn').onclick=exitToMenu;
 $('#shareBtn').onclick=share;
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.phase==='feedback'&&!e.repeat&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{if(window.MP&&window.MP.active)return;if(e.key==='Enter'&&S.phase==='feedback'&&!e.repeat&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();next()}});
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.cur){S.cur.plots.forEach(p=>p.resize());render()}},80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
+
+window.GTC={$,MODES,DIFFS,ico,RM,toast,confetti,shake,showScreen,exitToMenu,setMPChrome,startMPRound,revealMPRound,previewBuildPlot,lockControls,getCurDraft,describeR,r2txt,biasTip};
 
 try{const d=localStorage.getItem('adc_diff');if(d&&DIFFS[d])S.diff=d}catch(e){}
 paintIcons();buildChips();refreshMenu();drawHero();
 </script>
+<script src="net.js"></script>
+<script src="mp-core.js"></script>
+<script src="mp.js"></script>
 </body>
 </html>
