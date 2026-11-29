@@ -501,7 +501,7 @@
     // Rounds
     const rEl = $('#lobbyRounds');
     rEl.innerHTML = [5, 6, 8, 12].map(n =>
-      `<button type="button" class="pill${MP.settings.rounds === n ? ' sel' : ''}" data-r="${n}" ${isHost ? '' : 'disabled'}>${n} rounds</button>`
+      `<button type="button" class="pill${MP.settings.rounds === n ? ' sel' : ''}" data-r="${n}" ${isHost ? '' : 'disabled'}>${n}</button>`
     ).join('');
     if(isHost){
       rEl.querySelectorAll('button').forEach(b => b.onclick = () => { MP.settings.rounds = Number(b.dataset.r); hostBroadcastLobby(); });
@@ -509,7 +509,7 @@
 
     // Timer
     const tEl = $('#lobbyTimer');
-    tEl.innerHTML = [[15, '15s'], [25, '25s'], [40, '40s'], [0, 'No limit']].map(([sec, lbl]) =>
+    tEl.innerHTML = [[15, '15s'], [25, '25s'], [40, '40s'], [0, '∞']].map(([sec, lbl]) =>
       `<button type="button" class="pill${MP.settings.timerSec === sec ? ' sel' : ''}" data-t="${sec}" ${isHost ? '' : 'disabled'}>${lbl}</button>`
     ).join('');
     if(isHost){
@@ -729,7 +729,7 @@
   }
 
   function updateMPTopbar(){
-    $('#mpRoundLbl').textContent = `Round ${MP.roundIdx + 1}/${MP.totalRounds}`;
+    $('#mpRoundLbl').innerHTML = `<span class="mp-rd-word">Round </span>${MP.roundIdx + 1}/${MP.totalRounds}`;
     const sorted = [...MP.players].sort((a, b) => b.score - a.score);
     const me = MP.players.find(p => p.id === MP.myId);
     const rank = sorted.findIndex(p => p.id === MP.myId) + 1;
@@ -821,19 +821,39 @@
 
   function buildCorrNumberLine(actualR, entries){
     const pct = v => ((Math.max(-1, Math.min(1, v)) + 1) / 2) * 100;
-    const markers = entries.filter(e => e.valid && typeof e.g === 'number').map(e => {
-      const left = pct(e.g);
-      return `<span class="nl-pin" style="left:${left.toFixed(2)}%;--pc:${esc(e.color)}" title="${esc(e.name)}: r = ${MC.fmt(e.g)}">
-        <i class="nl-dot"></i><em>${esc(initials(e.name))}</em>
+    const valid = entries
+      .filter(e => e.valid && typeof e.g === 'number')
+      .map(e => ({ e, left: pct(e.g) }))
+      .sort((a, b) => a.left - b.left);
+
+    // Greedy vertical lane assignment so nearby player badges never overlap
+    const laneLast = [];
+    const MIN_GAP_PCT = 12;
+    const placed = valid.map(item => {
+      let lane = laneLast.findIndex(last => item.left - last >= MIN_GAP_PCT);
+      if(lane < 0){ lane = laneLast.length; laneLast.push(item.left); }
+      else laneLast[lane] = item.left;
+      return { ...item, lane };
+    });
+    const lanesCount = Math.max(1, laneLast.length);
+    const trackTop = 26 + (lanesCount - 1) * 23;
+
+    const markers = placed.map(({ e, left, lane }) => {
+      const bottomPx = 14 + lane * 23;
+      const stemH = bottomPx - 5;
+      return `<span class="nl-pin" style="left:${left.toFixed(2)}%;--pc:${esc(e.color)};z-index:${4 + lane}" title="${esc(e.name)}: r = ${MC.fmt(e.g)}">
+        <i class="nl-stem" style="height:${stemH}px"></i>
+        <i class="nl-dot"></i>
+        <em style="bottom:${bottomPx}px">${esc(initials(e.name))}</em>
       </span>`;
     }).join('');
     const trueLeft = pct(actualR);
     return `<div class="nl-wrap">
       <div class="nl-head"><span>Guesses on the r scale</span><b style="color:var(--green)">Actual r = ${MC.fmt(actualR)}</b></div>
-      <div class="nl-track">
+      <div class="nl-track" style="margin-top:${trackTop}px">
         <div class="nl-zero"></div>
-        <div class="nl-true" style="left:${trueLeft.toFixed(2)}%"><span>★</span></div>
         ${markers}
+        <div class="nl-true" style="left:${trueLeft.toFixed(2)}%" title="Actual r = ${MC.fmt(actualR)}"></div>
       </div>
       <div class="nl-ticks"><span>−1</span><span>−0.5</span><span>0</span><span>0.5</span><span>+1</span></div>
     </div>`;
@@ -843,6 +863,8 @@
     clearTimers();
     MP.phase = 'reveal';
     $('#mpLocked').classList.remove('on');
+    const tEl = $('#mpTimer');
+    if(tEl){ tEl.className = 'mp-timer done'; tEl.innerHTML = `${G.ico('eye')} Reveal`; }
     updateMPTopbar();
 
     const entries = msg.entries || [];
@@ -1000,10 +1022,8 @@
           <span class="mp-dot" style="background:${esc(p.color)}"></span>
           <span>${esc(p.name)}${p.id === MP.myId ? ' <small class="muted">(you)</small>' : ''}</span>
         </span>
-        <span class="mp-fin-right">
-          <span class="mp-fin-hist">${histStr(p.hist)}</span>
-          <b>${p.score} pts</b>
-        </span>
+        <span class="mp-fin-hist">${histStr(p.hist)}</span>
+        <b>${p.score} pts</b>
       </div>`).join('')}</div>`;
 
     $('#overBody').innerHTML = `
@@ -1061,8 +1081,13 @@
     $('#tabSolo').onclick = () => setMenuTab('solo');
     $('#tabMP').onclick = () => setMenuTab('mp');
 
+    const syncJoinCTA = () => {
+      const hasCode = Net.cleanCode($('#roomCodeIn').value).length >= 4;
+      $('#joinRoomBtn').classList.toggle('primary', hasCode);
+      $('#createRoomBtn').classList.toggle('primary', !hasCode);
+    };
     $('#mpName').oninput = e => { MP.profile.name = e.target.value; saveProfile(); };
-    $('#roomCodeIn').oninput = e => { e.target.value = Net.cleanCode(e.target.value); };
+    $('#roomCodeIn').oninput = e => { e.target.value = Net.cleanCode(e.target.value); syncJoinCTA(); };
     $('#roomCodeIn').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); joinRoomFlow(); } };
 
     $('#createRoomBtn').onclick = hostRoom;
@@ -1099,7 +1124,9 @@
       if(roomParam && roomParam.length >= 4){
         setMenuTab('mp');
         $('#roomCodeIn').value = roomParam;
+        syncJoinCTA();
         G.toast(`Ready to join room ${roomParam}!`);
+        setTimeout(() => $('#joinRoomBtn').focus(), 120);
       }
     }catch(e){}
   }
