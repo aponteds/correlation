@@ -928,12 +928,16 @@
 
     const fb = $('#feedback');
     fb.innerHTML = `
-      <div class="fb-head ${grade}">${G.ico(hico)}${head}</div>
-      <div class="fb-gain">${gainHtml}</div>
-      ${corrBar}
-      ${boardHtml}
-      <p class="fb-text">${G.ico('bulb')}<span>${explain}</span></p>
-      ${actionHtml}`;
+      <div class="fb-top">
+        <div class="fb-head ${grade}">${G.ico(hico)}${head}</div>
+        <div class="fb-gain">${gainHtml}</div>
+      </div>
+      <div class="fb-scroll">
+        ${corrBar}
+        ${boardHtml}
+        <p class="fb-text">${G.ico('bulb')}<span>${explain}</span></p>
+      </div>
+      <div class="fb-foot">${actionHtml}</div>`;
     fb.classList.add('show');
 
     if(canPreview){
@@ -965,8 +969,6 @@
 
     if(myEntry && (myEntry.grade === 'fine' || myEntry.bestBonus > 0)) G.confetti(70);
     else if(myEntry && myEntry.grade === 'miss') G.shake($('#stage'));
-
-    setTimeout(() => fb.scrollIntoView({ behavior: G.RM ? 'auto' : 'smooth', block: 'nearest' }), 260);
   }
 
   function updateRevealReadyUI(){
