@@ -266,9 +266,24 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
 .code-btns{display:flex;gap:6px;flex-wrap:nowrap;flex:none}
 .code-btns .btn{font-size:18px;padding:5px 10px 4px;gap:5px}
 .lobby-players-card{display:flex;flex-direction:column;min-height:0;max-height:130px}
-.lobby-players-list{overflow-y:auto;min-height:0;scrollbar-width:thin}
+.lobby-players-list{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1;scrollbar-width:thin}
 .lobby-settings-card{flex:1;min-height:0;display:flex;flex-direction:column}
-.lobby-settings-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.lobby-settings-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:2px}
+.lobby-mob-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+.lobby-mob-tabs .pill{padding:5px 6px 4px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:5px}
+.lobby-players-card.team-lobby-card{flex:1;max-height:none}
+@media (max-width: 819px){
+  .lobby-col-left{flex:1;min-height:0}
+  .lobby-col-right{flex:none}
+  .lobby-players-card{flex:1;max-height:none}
+  #lobby.mob-tab-teams .lobby-settings-card{display:none}
+  #lobby.mob-tab-settings .lobby-players-card{display:none}
+  #lobby.mob-tab-settings .lobby-col-left{flex:none}
+  #lobby.mob-tab-settings .lobby-col-right{flex:1;min-height:0}
+}
+@media (min-width: 820px) and (min-height: 540px){
+  .lobby-mob-tabs{display:none}
+}
 .lobby-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lobby-actions{flex:none}
 .mp-player-row{display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1.5px dashed rgba(43,42,31,.2);font-size:14.5px}
@@ -365,6 +380,62 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
   .mp-fin-hist{flex-basis:100%;order:3;padding-left:24px;letter-spacing:1.5px}
 }
 
+/* ---------- Team Mode UI & Fusion Reveal ---------- */
+.play-tabs.tabs3 button{padding:7px 4px 6px;gap:4px}
+.play-tabs.tabs3 button .ico{font-size:17px}
+.play-tabs.tabs3 button span.t{font-size:clamp(18px,4.8vw,22px)}
+.team-tag{background:var(--blue)!important}
+.lobby-head-badges{display:flex;align-items:center;gap:6px;flex:none}
+.team-mode-pill{font-family:var(--hand);font-size:16px;font-weight:700;padding:1px 8px;border:1.5px solid var(--ink);border-radius:var(--wobble2);background:#e8f1fd;color:var(--blue);display:none;align-items:center;gap:4px}
+.team-mode-pill.on{display:inline-flex}
+.team-card{border:2px solid var(--ink);border-radius:var(--wobble2);background:var(--paper);padding:7px 9px;margin-bottom:7px;transition:background .15s,border-color .15s}
+.team-card:last-child{margin-bottom:0}
+.team-card.mine{background:var(--sticky);box-shadow:2px 2px 0 rgba(43,42,31,.12)}
+.team-card-head{display:flex;align-items:center;gap:7px}
+.team-card-name{font-family:var(--hand);font-size:21px;font-weight:700;line-height:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-card-cnt{font-family:var(--hand);font-size:17px;color:var(--ink2);font-weight:700;flex:none}
+.team-join-btn{border:1.5px solid var(--ink);border-radius:var(--wobble2);background:var(--paper);padding:2px 9px 1px;font-family:var(--hand);font-size:17px;font-weight:700;cursor:pointer;flex:none}
+.team-join-btn:hover{background:#dff3d4}
+.team-members{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px}
+.team-mem-chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:1px 7px 1px 5px;border:1.5px solid rgba(43,42,31,.28);border-radius:12px;background:rgba(255,255,255,.85)}
+.team-mem-chip.me{border-color:var(--blue);background:#e8f1fd;color:var(--blue)}
+.team-mem-chip .mp-kick{width:19px;height:19px;font-size:14px;border-width:1px;margin-left:2px}
+.team-unassigned{padding:5px 8px;margin-bottom:7px;border:1.5px dashed var(--orange);border-radius:var(--wobble2);background:#fff8e6;font-size:12.5px;color:var(--ink2)}
+.team-create-bar{display:none;gap:6px;margin-top:8px;padding-top:7px;border-top:1.5px dashed rgba(43,42,31,.2);flex:none}
+.team-create-bar.on{display:flex}
+.team-create-bar .txt-in{font-size:19px;padding:3px 9px 2px;flex:1;min-width:0}
+.team-create-bar .btn{font-size:18px;padding:4px 11px 3px;flex:none;white-space:nowrap}
+.lobby-format-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
+
+/* Team Reveal: Fusion number line & expandable team rows */
+.nl-fuse-bar{position:absolute;top:50%;height:5px;transform:translateY(-50%);border-radius:4px;opacity:.45;z-index:2;pointer-events:none}
+.nl-pin.mem .nl-dot{width:8px;height:8px;opacity:.85}
+.nl-pin.mem em{font-size:13px;opacity:.92;padding:0 3px}
+.nl-pin.team-avg{z-index:8!important}
+.nl-pin.team-avg .nl-dot{width:14px;height:14px;border-width:2.5px;box-shadow:0 0 0 2px #fff}
+.nl-pin.team-avg em{font-size:15px;border-width:2px;background:var(--sticky)}
+.nl-subnote{font-size:11.5px;color:var(--ink2);margin-top:4px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.team-focus-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0 6px}
+.team-focus-chip{border:1.5px solid var(--ink);border-radius:14px;background:rgba(255,255,255,.85);padding:1px 8px;font-family:var(--hand);font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.team-focus-chip.sel{background:var(--sticky);box-shadow:1px 2px 0 rgba(43,42,31,.15)}
+.team-block{border-bottom:1px dashed rgba(43,42,31,.2);padding:3px 0}
+.team-block:last-child{border-bottom:none}
+.team-block .mp-row{border-bottom:none;cursor:pointer}
+.team-block.focused > .mp-row{background:rgba(63,127,214,.12)}
+.team-block.my-team > .mp-row{background:rgba(255,216,77,.28)}
+.team-block.focused.my-team > .mp-row{background:rgba(255,216,77,.42);outline:1.5px solid rgba(43,42,31,.25)}
+.crowd-pill{font-family:var(--hand);font-size:14.5px;font-weight:700;background:#dff3d4;color:var(--moss);border:1px solid var(--green);padding:0 5px;border-radius:7px;white-space:nowrap}
+.team-mems-list{display:none;padding:2px 6px 5px 28px;border-top:1px dotted rgba(43,42,31,.15)}
+.team-block.focused .team-mems-list{display:block}
+.team-mem-row{display:flex;align-items:center;gap:6px;font-size:12px;padding:2px 4px;border-radius:6px;color:var(--ink2)}
+.team-mem-row.me{color:var(--ink);font-weight:600;background:rgba(255,255,255,.65)}
+.team-mem-row.previewable{cursor:pointer}
+.team-mem-row.previewable:hover,.team-mem-row.previewable.active{background:rgba(63,127,214,.15);color:var(--ink)}
+.team-mem-row .mp-dot{width:9px;height:9px;border-width:1.4px}
+.team-mem-row .tm-sum{margin-left:auto;font-family:var(--hand);font-size:15.5px;font-weight:700;color:var(--ink)}
+.team-mem-row .tm-sum.g-fine{color:var(--green)}.team-mem-row .tm-sum.g-close{color:var(--orange)}.team-mem-row .tm-sum.g-miss{color:var(--coral)}
+.mp-team-pod-mems{font-size:11.5px;color:var(--ink2);margin-left:4px;font-weight:400}
+
 /* ---------- Wide / Desktop & Landscape Responsive Zero-Scroll ---------- */
 @media (min-width: 740px){
   #app{max-width:1040px;padding:12px 22px 14px}
@@ -440,9 +511,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
     </div>
 
     <div class="menu-nav">
-      <div class="seg play-tabs" role="tablist" aria-label="Game mode">
+      <div class="seg play-tabs tabs3" role="tablist" aria-label="Game mode">
         <button type="button" id="tabSolo" class="sel" role="tab"><span class="ico" data-i="user"></span><span class="t">Solo</span></button>
-        <button type="button" id="tabMP" role="tab"><span class="ico" data-i="users"></span><span class="t">Multiplayer</span><span class="live-tag">Live</span></button>
+        <button type="button" id="tabMP" role="tab"><span class="ico" data-i="users"></span><span class="t">Multi</span></button>
+        <button type="button" id="tabTeam" role="tab"><span class="ico" data-i="team"></span><span class="t">Team</span></button>
       </div>
       <button type="button" id="rulesBtn" class="icon-btn rules-btn" aria-label="How it works" title="How it works"><span class="ico" data-i="bulb"></span></button>
     </div>
@@ -480,9 +552,9 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
 
         <div class="mp-split">
           <div class="sketch mp-action-card">
-            <h3>Host a room</h3>
-            <p>Get a 5-letter code &amp; invite link. Pick modes, rounds &amp; timer.</p>
-            <button type="button" id="createRoomBtn" class="btn primary"><span class="ico" data-i="crown"></span>Create room</button>
+            <h3 id="hostCardTitle">Host a room</h3>
+            <p id="hostCardDesc">Get a 5-letter code &amp; invite link. Pick modes, rounds &amp; timer.</p>
+            <button type="button" id="createRoomBtn" class="btn primary"><span class="ico" data-i="crown"></span><span id="createRoomLbl">Create room</span></button>
           </div>
           <div class="sketch mp-action-card">
             <h3>Join a room</h3>
@@ -498,10 +570,20 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
       <div class="rules tape" id="mpRules">
         <h3>How multiplayer works</h3>
         <ul>
-          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>8 players</b> via peer-to-peer rooms. No login needed.</span></li>
+          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>32 players</b> via peer-to-peer rooms. No login needed.</span></li>
           <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone sees the <b>exact same scatter plot</b> at the same time before the timer runs out.</span></li>
           <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round based on accuracy, plus <b>+15 sharpest</b> &amp; <b>+10 streak</b> bonuses.</span></li>
           <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>Compare everyone’s guesses, lines, targets &amp; drawn plots together after each round!</span></li>
+        </ul>
+      </div>
+
+      <div class="rules tape" id="teamRules" style="display:none">
+        <h3>How team mode works</h3>
+        <ul>
+          <li><span class="ico" data-i="team" style="color:var(--blue)"></span><span>Join an existing team or <b>create your own</b> inside the room — up to <b>12 teams &amp; 32 players</b> at once!</span></li>
+          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Every teammate answers independently, then your team’s guesses <b>average &amp; fuse</b> into one consensus answer.</span></li>
+          <li><span class="ico" data-i="line" style="color:var(--orange)"></span><span>Watch each teammate’s <b>individual line or guess visually merge</b> into the team average on reveal!</span></li>
+          <li><span class="ico" data-i="trophy" style="color:var(--green)"></span><span>Teams accumulate points every round (+15 sharpest team &amp; +10 streak) to win the <b>Team Podium</b>.</span></li>
         </ul>
       </div>
     </div>
@@ -509,12 +591,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
     <p class="sign">Hand-drawn (well, almost) by Álvaro Ponte</p>
   </section>
 
-  <section id="lobby" class="screen">
+  <section id="lobby" class="screen mob-tab-teams">
     <div class="lobby-head">
       <button id="lobbyBackBtn" class="icon-btn" aria-label="Leave room"><span class="ico" data-i="back"></span></button>
-      <div class="lobby-title">Room Lobby</div>
+      <div class="lobby-title" id="lobbyTitle">Room Lobby</div>
       <div class="grow"></div>
-      <span id="lobbyModeBadge" class="p2p-pill">WebRTC P2P</span>
+      <div class="lobby-head-badges">
+        <span id="lobbyTeamBadge" class="team-mode-pill"><span class="ico" data-i="team"></span>Teams</span>
+        <span id="lobbyModeBadge" class="p2p-pill">WebRTC P2P</span>
+      </div>
     </div>
 
     <div class="lobby-body">
@@ -530,9 +615,18 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
           </div>
         </div>
 
-        <div class="sketch mp-card lobby-players-card">
-          <h3><span class="ico" data-i="users"></span>Players <span id="lobbyCount" class="muted" style="font-size:20px;margin-left:auto">1/8</span></h3>
+        <div class="lobby-mob-tabs" id="lobbyMobTabs">
+          <button type="button" class="pill sel" id="lobbyTabTeams"><span class="ico" data-i="users"></span><span id="lobbyTabTeamsLbl">Players</span></button>
+          <button type="button" class="pill" id="lobbyTabSettings"><span class="ico" data-i="pin"></span>Settings</button>
+        </div>
+
+        <div id="lobbyPlayersCard" class="sketch mp-card lobby-players-card">
+          <h3><span class="ico" id="lobbyListIco" data-i="users"></span><span id="lobbyListTitle">Players</span> <span id="lobbyCount" class="muted" style="font-size:20px;margin-left:auto">1/32</span></h3>
           <div id="lobbyPlayers" class="lobby-players-list"></div>
+          <div id="teamCreateBar" class="team-create-bar">
+            <input id="newTeamName" class="txt-in" type="text" maxlength="18" placeholder="New team name…" autocomplete="off" aria-label="New team name">
+            <button type="button" id="createTeamBtn" class="btn primary"><span class="ico" data-i="plus"></span>Team</button>
+          </div>
         </div>
       </div>
 
@@ -540,6 +634,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:2px solid var(
         <div class="sketch mp-card lobby-settings-card">
           <h3><span class="ico" data-i="pin"></span>Match settings</h3>
           <div class="lobby-settings-scroll">
+            <div class="mp-set-lbl">Format</div>
+            <div id="lobbyFormat" class="lobby-format-row"></div>
             <div class="mp-set-lbl">Challenges</div>
             <div id="lobbyModes" class="pill-row"></div>
             <div class="mp-set-lbl">Difficulty</div>
@@ -650,7 +746,9 @@ const ICONS={
   crown:SV(`<path d="M3.5 17.5L5 7.5l4.5 4 2.5-5.5 2.5 5.5 4.5-4 1.5 10z"/><path d="M4 20h16"/>`),
   clock:SV(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>`),
   copy:SV(`<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`),
-  link:SV(`<path d="M10 13.5a4.5 4.5 0 0 0 6.5.2l2.5-2.5a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"/><path d="M14 10.5a4.5 4.5 0 0 0-6.5-.2L5 12.8a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/>`)
+  link:SV(`<path d="M10 13.5a4.5 4.5 0 0 0 6.5.2l2.5-2.5a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"/><path d="M14 10.5a4.5 4.5 0 0 0-6.5-.2L5 12.8a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/>`),
+  team:SV(`<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.1-7.5 9.5-4.4-1.4-7.5-4.9-7.5-9.5V6L12 3z"/><circle cx="12" cy="10" r="2.2"/><path d="M8.5 16c.6-1.8 1.9-2.8 3.5-2.8s2.9 1 3.5 2.8"/>`),
+  plus:SV(`<path d="M12 5v14M5 12h14" stroke-width="2.6"/>`)
 };
 const ico=(k,style='')=>`<span class="ico"${style?` style="${style}"`:''}>${ICONS[k]||''}</span>`;
 function paintIcons(root=document){root.querySelectorAll('.ico[data-i]').forEach(e=>{e.innerHTML=ICONS[e.dataset.i]||''})}
@@ -771,6 +869,13 @@ class Plot{
     c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(this.X(x)-r*.3,this.Y(y)-r*.3,r*.28,0,TAU);c.fill();c.restore()}
   ring(x,y,color,r=11,w=2.6,alpha=1){const c=this.ctx,X=this.X(x),Y=this.Y(y);c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';
     c.beginPath();c.ellipse(X,Y,r,r*.9,.4,0,TAU*.95);c.stroke();c.beginPath();c.ellipse(X,Y,r+2.5,r*.95,-.3,.6,TAU*.8);c.globalAlpha=alpha*.55;c.stroke();c.restore()}
+  lineTag(a,b,text,color,{t=.78,alpha=1,size=17,bold=false}={}){if(alpha<=0||!text)return;const v=this.view,c=this.ctx;
+    const x=lerp(v.xmin,v.xmax,t),y=a+b*x;
+    c.save();c.globalAlpha=alpha;c.font=`${bold?'700':'600'} ${size}px ${HANDF}`;
+    const tw=c.measureText(text).width;
+    const X=clamp(this.X(x),this.pad+4,Math.max(this.pad+4,this.w-this.pad-tw-4)),Y=clamp(this.Y(y),this.pad+18,this.h-this.pad-10);
+    c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.92)';c.strokeText(text,X,Y-5);
+    c.fillStyle=color;c.fillText(text,X,Y-5);c.restore()}
 }
 function mkPlot(parent,interactive,taped){const w=document.createElement('div');w.className='plotwrap'+(taped?' taped':'');parent.appendChild(w);return new Plot(w,interactive)}
 
@@ -880,17 +985,57 @@ line(R){
   };
   upd();
   R.render=now=>{p.clear();const L=userLine();
-    if(L&&!R.mpEntries){const c=p.ctx;c.save();p.clip();c.strokeStyle=COL.coral;c.globalAlpha=R.revealed?.15:.45;c.lineWidth=1.2;c.beginPath();
+    if(L&&!R.mpEntries&&!R.teamEntries){const c=p.ctx;c.save();p.clip();c.strokeStyle=COL.coral;c.globalAlpha=R.revealed?.15:.45;c.lineWidth=1.2;c.beginPath();
       for(const[x,y]of pts){c.moveTo(p.X(x),p.Y(y));c.lineTo(p.X(x),p.Y(L.a+L.b*x))}c.stroke();c.restore()}
     p.points(pts,{t0:R.t0,now});
-    if(R.revealed){const k=prog(R.rt,now,900),sdb=Math.sign(st.r||1)*st.sy/st.sx;
-      if(!R.mpEntries)p.line(st.my-sdb*st.mx,sdb,{color:COL.muted,dash:[3,7],width:2,progress:k});
-      if(R.mpEntries){
+    if(R.revealed){
+      const k=prog(R.rt,now,900),sdb=Math.sign(st.r||1)*st.sy/st.sx;
+      if(!R.mpEntries&&!R.teamEntries)p.line(st.my-sdb*st.mx,sdb,{color:COL.muted,dash:[3,7],width:2,progress:k});
+      if(R.teamEntries){
+        const kIn=prog(R.rt,now,650),kFuse=prog(R.rt+600,now,950),kTrue=prog(R.rt+1150,now,750);
+        const focus=R.focusTeamId==='all'?null:(R.teamEntries.find(t=>t.id===R.focusTeamId)||R.teamEntries[0]);
+        if(focus){
+          // Faint other teams' fused lines for context
+          R.teamEntries.forEach(t=>{if(t.id!==focus.id&&t.valid&&isFinite(t.a)&&isFinite(t.b))p.line(t.a,t.b,{color:t.color,width:1.6,dash:[2,6],alpha:.26*kFuse,progress:kFuse})});
+          // Each teammate's individual line + animated fusion convergence into the team average
+          const v=p.view,mems=(focus.members||[]).filter(m=>m.valid&&isFinite(m.a)&&isFinite(m.b));
+          mems.forEach((m,i)=>{
+            p.line(m.a,m.b,{color:m.color,width:m.id===R.myId?2.4:1.7,dash:[5,5],alpha:lerp(.88,.48,kFuse),progress:kIn});
+            p.lineTag(m.a,m.b,m.name.slice(0,8),m.color,{t:[.14,.8,.26,.72][i%4],alpha:lerp(.95,.68,kFuse),size:16});
+            if(focus.valid&&kFuse>0){
+              // Vertical averaging connectors showing how the individual lines combine into the mean
+              [.25,.5,.75].forEach(fr=>{
+                const xv=lerp(v.xmin,v.xmax,fr),ym=m.a+m.b*xv,yt=focus.a+focus.b*xv;
+                p.seg(xv,ym,xv,lerp(ym,yt,kFuse),m.color,1.3,.32*kFuse,[2,4]);
+              });
+              // Morphing ghost line sweeping from individual line onto team average line
+              if(kFuse<1){
+                p.line(lerp(m.a,focus.a,kFuse),lerp(m.b,focus.b,kFuse),{color:focus.color,width:2.2,alpha:.42*(1-kFuse*.5),progress:1});
+              }
+            }
+          });
+          if(focus.valid&&isFinite(focus.a)&&isFinite(focus.b)){
+            p.line(focus.a,focus.b,{color:focus.color,width:4.2,alpha:clamp(kFuse*1.3,0,1),progress:kFuse});
+            p.lineTag(focus.a,focus.b,`${focus.name.slice(0,12)} avg`,focus.color,{t:.72,alpha:kFuse,size:20,bold:true});
+          }
+          p.line(st.a,st.b,{color:COL.green,width:3.4,progress:kTrue});
+        } else {
+          // All teams overview: every team's bold fused line
+          R.teamEntries.forEach((t,i)=>{if(t.valid&&isFinite(t.a)&&isFinite(t.b)){
+            p.line(t.a,t.b,{color:t.color,width:t.id===R.myTeamId?3.6:2.6,dash:t.id===R.myTeamId?null:[7,5],alpha:.9,progress:k});
+            p.lineTag(t.a,t.b,t.name.slice(0,11),t.color,{t:.2+(i%4)*.2,alpha:k,size:18,bold:t.id===R.myTeamId});
+          }});
+          p.line(st.a,st.b,{color:COL.green,width:3.6,progress:k});
+        }
+      } else if(R.mpEntries){
         R.mpEntries.forEach(e=>{if(e.valid&&isFinite(e.a)&&isFinite(e.b))p.line(e.a,e.b,{color:e.color,width:e.id===R.myId?3:2.2,dash:e.id===R.myId?[8,6]:[4,6],alpha:e.id===R.myId?.95:.75,progress:k})});
+        p.line(st.a,st.b,{color:COL.green,width:3.6,progress:k});
+      } else {
+        p.line(st.a,st.b,{color:COL.green,width:3.6,progress:k});
       }
-      p.line(st.a,st.b,{color:COL.green,width:3.6,progress:k})}
-    if(L&&!R.mpEntries)p.line(L.a,L.b,{color:COL.user,width:2.8,dash:R.revealed?[8,7]:null});
-    if(!R.mpEntries)R.h.forEach(h=>p.dot(h[0],h[1],COL.user,9));
+    }
+    if(L&&!R.mpEntries&&!R.teamEntries)p.line(L.a,L.b,{color:COL.user,width:2.8,dash:R.revealed?[8,7]:null});
+    if(!R.mpEntries&&!R.teamEntries)R.h.forEach(h=>p.dot(h[0],h[1],COL.user,9));
     p.mean(st.mx,st.my,COL.mean,1,'x̄, ȳ');
   };
 },
@@ -925,15 +1070,45 @@ mean(R){
   };
   R.render=now=>{p.clear();p.points(pts,{t0:R.t0,now});
     if(R.revealed){const k=prog(R.rt,now,800);
-      if(R.mpEntries){
+      if(R.teamEntries){
+        const kIn=prog(R.rt,now,550),kFuse=prog(R.rt+550,now,850),kTrue=prog(R.rt+1100,now,700);
+        const focus=R.focusTeamId==='all'?null:(R.teamEntries.find(t=>t.id===R.focusTeamId)||R.teamEntries[0]);
+        if(focus){
+          const mems=(focus.members||[]).filter(m=>m.valid&&Array.isArray(m.g));
+          mems.forEach(m=>{
+            p.dot(m.g[0],m.g[1],m.color,5.5,.85*kIn);
+            if(focus.valid&&Array.isArray(focus.g)&&kFuse>0){
+              p.seg(m.g[0],m.g[1],lerp(m.g[0],focus.g[0],kFuse),lerp(m.g[1],focus.g[1],kFuse),focus.color,1.8,.62,[4,4]);
+            }
+          });
+          if(focus.valid&&Array.isArray(focus.g)){
+            p.seg(focus.g[0],focus.g[1],lerp(focus.g[0],st.mx,kTrue),lerp(focus.g[1],st.my,kTrue),COL.ink,2,.45,[4,5]);
+            p.mean(focus.g[0],focus.g[1],focus.color,kFuse,focus.name.slice(0,10)+' avg');
+          }
+          if(skew)p.mean(med[0],med[1],COL.muted,kTrue);
+          p.mean(st.mx,st.my,COL.green,kTrue,'mean');
+        } else {
+          R.teamEntries.forEach(t=>{if(t.valid&&Array.isArray(t.g)){
+            p.seg(t.g[0],t.g[1],lerp(t.g[0],st.mx,k),lerp(t.g[1],st.my,k),t.color,1.8,.45,[4,5]);
+            p.mean(t.g[0],t.g[1],t.color,1,t.name.slice(0,10));
+          }});
+          if(skew)p.mean(med[0],med[1],COL.muted,k);
+          p.mean(st.mx,st.my,COL.green,k,'mean');
+        }
+      } else if(R.mpEntries){
         R.mpEntries.forEach(e=>{if(e.valid&&Array.isArray(e.g)){
           p.seg(e.g[0],e.g[1],lerp(e.g[0],st.mx,k),lerp(e.g[1],st.my,k),e.color,1.8,.45,[4,5]);
           p.mean(e.g[0],e.g[1],e.color,1,e.name.slice(0,8));
         }});
-      } else if(R.g){p.seg(R.g[0],R.g[1],lerp(R.g[0],st.mx,k),lerp(R.g[1],st.my,k),COL.ink,2,.45,[4,5])}
-      if(skew)p.mean(med[0],med[1],COL.muted,k);
-      p.mean(st.mx,st.my,COL.green,k,'mean')}
-    if(R.g&&!R.mpEntries)p.mean(R.g[0],R.g[1],COL.user,1)};
+        if(skew)p.mean(med[0],med[1],COL.muted,k);
+        p.mean(st.mx,st.my,COL.green,k,'mean');
+      } else {
+        if(R.g)p.seg(R.g[0],R.g[1],lerp(R.g[0],st.mx,k),lerp(R.g[1],st.my,k),COL.ink,2,.45,[4,5]);
+        if(skew)p.mean(med[0],med[1],COL.muted,k);
+        p.mean(st.mx,st.my,COL.green,k,'mean');
+      }
+    }
+    if(R.g&&!R.mpEntries&&!R.teamEntries)p.mean(R.g[0],R.g[1],COL.user,1)};
 },
 
 /* ---- 4. Rank ---- */
@@ -1011,6 +1186,26 @@ build(R){
   };
   upd();
   R.render=now=>{p.clear();
+    if(R.revealed&&R.previewEntry&&R.previewEntry.isTeam){
+      const T=R.previewEntry,mems=(T.members||[]).filter(m=>m.valid&&Array.isArray(m.pts)&&m.pts.length>=3);
+      const kIn=prog(R.rt,now,550),kFuse=prog(R.rt+500,now,900);
+      mems.forEach((m,i)=>{
+        const mst=cur(m.pts);
+        m.pts.forEach(q=>p.dot(q[0],q[1],m.color,clamp(p.w/90,3.8,5.5),.42*kIn));
+        if(mst&&mst.ok){
+          p.line(mst.a,mst.b,{color:m.color,width:1.8,dash:[5,5],alpha:lerp(.85,.45,kFuse),progress:kIn});
+          p.lineTag(mst.a,mst.b,m.name.slice(0,8),m.color,{t:.18+(i%4)*.2,alpha:.75,size:15});
+          if(isFinite(T.a)&&isFinite(T.b)&&kFuse>0&&kFuse<1){
+            p.line(lerp(mst.a,T.a,kFuse),lerp(mst.b,T.b,kFuse),{color:T.color,width:2.2,alpha:.45*(1-kFuse*.5),progress:1});
+          }
+        }
+      });
+      if(isFinite(T.a)&&isFinite(T.b))p.line(T.a,T.b,{color:T.color,width:4,alpha:clamp(kFuse*1.3,0,1),progress:kFuse});
+      const c=p.ctx;c.save();c.font=`700 22px ${HANDF}`;c.lineWidth=4;c.strokeStyle='rgba(255,255,255,.92)';
+      const lbl=`${T.name} · avg r = ${fmt(T.builtR)}`;
+      c.strokeText(lbl,p.pad+10,p.pad+22);c.fillStyle=T.color;c.fillText(lbl,p.pad+10,p.pad+22);c.restore();
+      return;
+    }
     const showPts=R.previewEntry&&R.previewEntry.pts?R.previewEntry.pts:R.pts;
     const dotCol=R.previewEntry?R.previewEntry.color:'#9cc0f0';
     const st=cur(showPts);
@@ -1083,7 +1278,21 @@ outlier(R){
       p.line(sAll.a,sAll.b,{color:COL.coral,width:2.4,dash:[8,7]});
       p.line(lerp(sAll.a,sNo.a,k),lerp(sAll.b,sNo.b,k),{color:COL.green,width:3.4});
       const o=pts[idx];p.dot(o[0],o[1],COL.coral,6,lerp(1,.5,k));p.ring(o[0],o[1],COL.coral,14,2.4);
-      if(R.mpEntries){
+      if(R.teamEntries){
+        const focus=R.focusTeamId==='all'?null:(R.teamEntries.find(t=>t.id===R.focusTeamId)||R.teamEntries[0]);
+        if(focus){
+          const mems=(focus.members||[]).filter(m=>m.valid&&Number.isInteger(m.sel)&&pts[m.sel]);
+          const tp=focus.valid&&Number.isInteger(focus.sel)&&pts[focus.sel]?pts[focus.sel]:null;
+          mems.forEach((m,n)=>{
+            const mp=pts[m.sel];
+            p.ring(mp[0],mp[1],m.color,9+(n%3)*2,1.8,.7);
+            if(tp&&m.sel!==focus.sel)p.seg(mp[0],mp[1],tp[0],tp[1],focus.color,1.5,.5,[3,4]);
+          });
+          if(tp)p.ring(tp[0],tp[1],focus.color,15,3.2,.95);
+        } else {
+          R.teamEntries.forEach((t,n)=>{if(t.valid&&Number.isInteger(t.sel)&&pts[t.sel])p.ring(pts[t.sel][0],pts[t.sel][1],t.color,11+(n%3)*2.5,2.6,.9)});
+        }
+      } else if(R.mpEntries){
         R.mpEntries.forEach((e,n)=>{if(e.valid&&Number.isInteger(e.sel)&&pts[e.sel])p.ring(pts[e.sel][0],pts[e.sel][1],e.color,11+(n%3)*2.5,2.2,.85)});
       } else if(R.sel>=0&&R.sel!==idx)p.ring(pts[R.sel][0],pts[R.sel][1],COL.user,12,2,.7)}};
 }
@@ -1114,23 +1323,47 @@ function startMPRound(payload,onSubmit){
   FACT[payload.kind](R);
   R.plots.forEach(p=>p.resize());render();animate(1300);
 }
-function revealMPRound(payload,entries,myEntry){
+function revealMPRound(payload,entries,myEntry,teamOpts){
   const R=S.cur;if(!R)return;
   S.phase='feedback';R.revealed=true;R.locked=true;R.rt=performance.now();
-  R.mpEntries=entries;R.myId=window.MP?window.MP.myId:'';
+  R.myId=window.MP?window.MP.myId:'';
+  if(teamOpts&&teamOpts.teamMode){
+    R.teamEntries=teamOpts.teamEntries||[];
+    R.myTeamId=teamOpts.myTeamId||'';
+    R.focusTeamId=teamOpts.focusTeamId||R.myTeamId||(R.teamEntries[0]?R.teamEntries[0].id:'all');
+    R.mpEntries=null;
+  } else {
+    R.mpEntries=entries;
+    R.teamEntries=null;
+  }
   lockControls();
   $('#game').classList.add('in-feedback');
   if(payload.kind==='build'){
-    const firstValid=(myEntry&&myEntry.valid&&myEntry.pts)?myEntry:entries.find(e=>e.valid&&e.pts);
-    if(firstValid)R.previewEntry=firstValid;
+    if(teamOpts&&teamOpts.teamMode){
+      const t=R.teamEntries.find(x=>x.id===R.focusTeamId&&x.valid)||R.teamEntries.find(x=>x.valid);
+      if(t)R.previewEntry=t;
+    } else {
+      const firstValid=(myEntry&&myEntry.valid&&myEntry.pts)?myEntry:entries.find(e=>e.valid&&e.pts);
+      if(firstValid)R.previewEntry=firstValid;
+    }
   }
   if(R.onReveal)R.onReveal(myEntry);
   requestAnimationFrame(resizePlots);
+  animate(2600);render();
+}
+function focusTeamReveal(teamId){
+  const R=S.cur;if(!R||!R.teamEntries)return;
+  R.focusTeamId=teamId;
+  if(R.kind==='build'){
+    const t=R.teamEntries.find(x=>x.id===teamId);
+    if(t&&t.valid)R.previewEntry=t;
+  }
+  R.rt=performance.now();
   animate(2400);render();
 }
 function previewBuildPlot(entry){
   const R=S.cur;if(!R||R.kind!=='build')return;
-  R.previewEntry=entry;R.rt=performance.now();animate(900);render();
+  R.previewEntry=entry;R.rt=performance.now();animate(1600);render();
 }
 function getCurDraft(){return S.cur&&S.cur.getDraft?S.cur.getDraft():null}
 
@@ -1247,7 +1480,8 @@ function refreshMenu(){
 }
 function openRules(){
   const mpOn=$('#mpPanel').style.display!=='none';
-  $('#rulesModalBody').innerHTML=$(mpOn?'#mpRules':'#soloRules').innerHTML;
+  const teamOn=mpOn&&$('#teamRules').style.display!=='none';
+  $('#rulesModalBody').innerHTML=$(teamOn?'#teamRules':mpOn?'#mpRules':'#soloRules').innerHTML;
   $('#rulesModal').hidden=false;
 }
 function closeRules(){$('#rulesModal').hidden=true}
@@ -1280,7 +1514,7 @@ if(window.ResizeObserver){new ResizeObserver(()=>resizePlots()).observe($('#stag
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{resizePlots();if($('#menu').classList.contains('active'))drawHero()},80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
 
-window.GTC={$,MODES,DIFFS,ico,RM,toast,confetti,shake,showScreen,exitToMenu,setMPChrome,startMPRound,revealMPRound,previewBuildPlot,lockControls,getCurDraft,describeR,r2txt,biasTip};
+window.GTC={$,MODES,DIFFS,ico,RM,toast,confetti,shake,showScreen,exitToMenu,setMPChrome,startMPRound,revealMPRound,focusTeamReveal,previewBuildPlot,lockControls,getCurDraft,describeR,r2txt,biasTip};
 
 try{const d=localStorage.getItem('adc_diff');if(d&&DIFFS[d])S.diff=d}catch(e){}
 paintIcons();buildChips();refreshMenu();drawHero();

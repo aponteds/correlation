@@ -9,7 +9,32 @@
     '#8b5cf6', // purple
     '#0d9488', // teal
     '#d946ef', // magenta
-    '#b45309'  // sienna
+    '#b45309', // sienna
+    '#2563eb', // royal
+    '#db2777', // rose
+    '#65a30d', // lime
+    '#0284c7'  // sky
+  ];
+
+  const TEAM_COLORS = [
+    '#3f7fd6', // blue
+    '#e2574c', // coral
+    '#4f9a3c', // green
+    '#e8a33d', // orange
+    '#8b5cf6', // purple
+    '#0d9488', // teal
+    '#d946ef', // magenta
+    '#b45309', // sienna
+    '#2563eb', // royal
+    '#db2777', // rose
+    '#65a30d', // lime
+    '#0284c7'  // sky
+  ];
+
+  const DEFAULT_TEAM_NAMES = [
+    'Team Alpha', 'Team Beta', 'Team Gamma', 'Team Delta',
+    'Team Sigma', 'Team Lambda', 'Team Omega', 'Team Kappa',
+    'Team Zeta', 'Team Theta', 'Team Prism', 'Team Vector'
   ];
 
   const DEFAULT_NAMES = [
@@ -386,9 +411,228 @@
     return entries;
   }
 
+  /* ---- Team Consensus & Fusion Scoring ---- */
+  function computeTeamConsensus(payload, memberScored, durationMs){
+    const valid = memberScored.filter(m => m.sc.valid);
+    const kind = payload.kind;
+    if(!valid.length){
+      return {
+        sc: { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No answers' },
+        avgElapsedMs: durationMs,
+        crowdBoost: false,
+        avgMemberErr: null
+      };
+    }
+
+    const k = valid.length;
+    const avgElapsedMs = valid.reduce((s, m) => s + (m.elapsedMs || 0), 0) / k;
+    const avgMemberErr = valid.reduce((s, m) => s + (isFinite(m.sc.err) ? m.sc.err : 0), 0) / k;
+    let sc;
+
+    if(kind === 'corr'){
+      const gMean = valid.reduce((s, m) => s + m.sc.g, 0) / k;
+      sc = scoreSubmission(payload, { g: gMean }, avgElapsedMs, durationMs);
+      sc.summary = `avg r = ${fmt(gMean)} (err ${fmt(sc.err)})`;
+    } else if(kind === 'line'){
+      const aMean = valid.reduce((s, m) => s + m.sc.a, 0) / k;
+      const bMean = valid.reduce((s, m) => s + m.sc.b, 0) / k;
+      sc = scoreSubmission(payload, { a: aMean, b: bMean }, avgElapsedMs, durationMs);
+      sc.summary = `fused dist ${fmt(sc.err)} σ`;
+    } else if(kind === 'mean'){
+      const xMean = valid.reduce((s, m) => s + m.sc.g[0], 0) / k;
+      const yMean = valid.reduce((s, m) => s + m.sc.g[1], 0) / k;
+      sc = scoreSubmission(payload, { g: [xMean, yMean] }, avgElapsedMs, durationMs);
+      sc.summary = `avg dist ${fmt(sc.err)} σ`;
+    } else if(kind === 'order'){
+      const avgRank = [0, 1, 2, 3].map(j => valid.reduce((s, m) => s + m.sc.nums[j], 0) / k);
+      const idxs = [0, 1, 2, 3].sort((a, b) => (avgRank[a] - avgRank[b]) || (a - b));
+      const nums = [0, 0, 0, 0];
+      idxs.forEach((plotIdx, rankIdx) => { nums[plotIdx] = rankIdx + 1; });
+      sc = scoreSubmission(payload, { nums }, avgElapsedMs, durationMs);
+      sc.avgRank = avgRank.map(round3);
+      sc.summary = sc.inv === 0 ? 'Consensus: perfect!' : `Consensus: ${sc.inv} ${sc.inv === 1 ? 'inv.' : 'invs.'}`;
+    } else if(kind === 'build'){
+      const rMean = valid.reduce((s, m) => s + m.sc.builtR, 0) / k;
+      const err = Math.abs(rMean - payload.target);
+      const gr = err <= 0.05 + 1e-9 ? 'fine' : err <= 0.10 + 1e-9 ? 'close' : 'miss';
+      const basePts = curvePts(err, 0.05, 0.10, 0.35);
+      // Compute average regression line across valid member point sets for fused canvas preview
+      const memberLines = valid.map(m => stats(m.sc.pts));
+      const aMean = memberLines.reduce((s, st) => s + st.a, 0) / k;
+      const bMean = memberLines.reduce((s, st) => s + st.b, 0) / k;
+      sc = {
+        valid: true, grade: gr, basePts, speedBonus: 0, err,
+        builtR: rMean, a: aMean, b: bMean,
+        summary: `avg r = ${fmt(rMean)} (err ${fmt(err)})`
+      };
+    } else if(kind === 'slope'){
+      const sameVotes = valid.filter(m => m.sc.g === true).length;
+      const diffVotes = k - sameVotes;
+      const speedFrac = durationMs > 0 ? clamp(1 - avgElapsedMs / durationMs, 0, 1) : 0.5;
+      if(sameVotes === diffVotes){
+        sc = {
+          valid: true, grade: 'close', basePts: 50, speedBonus: Math.round(speedFrac * 8),
+          err: 0.5, g: null, sameVotes, diffVotes,
+          summary: `Split vote (${sameVotes}/${k} same)`
+        };
+      } else {
+        const gMaj = sameVotes > diffVotes;
+        const right = gMaj === payload.same;
+        const rightCount = valid.filter(m => m.sc.g === payload.same).length;
+        const basePts = right ? 85 : 0;
+        const speedBonus = right ? Math.round(speedFrac * 15) : 0;
+        sc = {
+          valid: true, grade: right ? 'fine' : 'miss', basePts, speedBonus,
+          err: right ? 0 : 1, g: gMaj, sameVotes, diffVotes,
+          summary: `${gMaj ? '= Same' : '≠ Diff'} (${rightCount}/${k} ✓)`
+        };
+      }
+    } else if(kind === 'outlier'){
+      // Mode of selected point indices; break ties by earliest average elapsed time
+      const buckets = new Map();
+      valid.forEach(m => {
+        const idx = m.sc.sel;
+        if(!buckets.has(idx)) buckets.set(idx, { idx, count: 0, sumMs: 0 });
+        const b = buckets.get(idx);
+        b.count++;
+        b.sumMs += (m.elapsedMs || 0);
+      });
+      const ranked = [...buckets.values()].sort((a, b) => (b.count - a.count) || ((a.sumMs / a.count) - (b.sumMs / b.count)));
+      const pick = ranked[0].idx;
+      const right = pick === payload.idx;
+      const rightCount = valid.filter(m => m.sc.sel === payload.idx).length;
+      const speedFrac = durationMs > 0 ? clamp(1 - avgElapsedMs / durationMs, 0, 1) : 0.5;
+      sc = {
+        valid: true, grade: right ? 'fine' : 'miss',
+        basePts: right ? 85 : 0,
+        speedBonus: right ? Math.round(speedFrac * 15) : 0,
+        err: right ? 0 : 1,
+        sel: pick,
+        summary: right ? `Caught it! (${rightCount}/${k} ✓)` : `Missed (${rightCount}/${k} ✓)`
+      };
+    } else {
+      sc = { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'Unknown' };
+    }
+
+    const isContinuous = kind === 'corr' || kind === 'line' || kind === 'mean' || kind === 'build';
+    const crowdBoost = k >= 2 && isContinuous && isFinite(sc.err) && isFinite(avgMemberErr) && (sc.err + 0.005 < avgMemberErr);
+
+    return { sc, avgElapsedMs, crowdBoost, avgMemberErr: isFinite(avgMemberErr) ? round3(avgMemberErr) : null };
+  }
+
+  function tallyTeamRound(teams, players, payload, submissionsById, durationMs){
+    const activeTeams = teams.filter(t => players.some(p => p.teamId === t.id));
+    const teamResults = activeTeams.map(team => {
+      const members = players.filter(p => p.teamId === team.id);
+      const memberScored = members.map(pl => {
+        const entry = submissionsById[pl.id];
+        const sc = scoreSubmission(payload, entry ? entry.sub : null, entry ? entry.elapsedMs : durationMs, durationMs);
+        return { pl, sc, elapsedMs: entry ? entry.elapsedMs : durationMs };
+      });
+      const consensus = computeTeamConsensus(payload, memberScored, durationMs);
+      const raw = consensus.sc.basePts + consensus.sc.speedBonus;
+      return { team, memberScored, consensus, raw };
+    });
+
+    // Sharpest team bonus (+15) when >= 2 active teams
+    const bestTeamIds = new Set();
+    if(teamResults.length >= 2){
+      const valid = teamResults.filter(x => x.raw > 0);
+      if(valid.length){
+        const isBinary = payload.kind === 'slope' || payload.kind === 'outlier';
+        if(isBinary){
+          const maxRaw = Math.max(...valid.map(x => x.raw));
+          valid.filter(x => x.raw === maxRaw).forEach(x => bestTeamIds.add(x.team.id));
+        } else {
+          const minErr = Math.min(...valid.map(x => x.consensus.sc.err));
+          valid.filter(x => Math.abs(x.consensus.sc.err - minErr) <= 1e-6).forEach(x => bestTeamIds.add(x.team.id));
+        }
+      }
+    }
+
+    const teamEntries = teamResults.map(({ team, memberScored, consensus, raw }) => {
+      const sc = consensus.sc;
+      const bestBonus = bestTeamIds.has(team.id) ? 15 : 0;
+      const newStreak = sc.grade !== 'miss' ? (team.streak || 0) + 1 : 0;
+      const streakBonus = (sc.grade !== 'miss' && newStreak >= 3) ? 10 : 0;
+      const gained = raw + bestBonus + streakBonus;
+      const newScore = (team.score || 0) + gained;
+      const newBestStreak = Math.max(team.bestStreak || 0, newStreak);
+      const newFine = (team.fine || 0) + (sc.grade === 'fine' ? 1 : 0);
+      const histMark = !sc.valid ? 'timeout' : sc.grade;
+
+      const members = memberScored.map(({ pl, sc: msc, elapsedMs }) => {
+        const mNewStreak = msc.grade !== 'miss' ? (pl.streak || 0) + 1 : 0;
+        const mGained = msc.basePts + msc.speedBonus;
+        return {
+          id: pl.id,
+          name: pl.name,
+          color: pl.color,
+          teamId: team.id,
+          valid: msc.valid,
+          grade: msc.grade,
+          gained: mGained,
+          totalScore: (pl.score || 0) + mGained,
+          streak: mNewStreak,
+          bestStreak: Math.max(pl.bestStreak || 0, mNewStreak),
+          fine: (pl.fine || 0) + (msc.grade === 'fine' ? 1 : 0),
+          histMark: !msc.valid ? 'timeout' : msc.grade,
+          err: isFinite(msc.err) ? round3(msc.err) : null,
+          summary: msc.summary,
+          g: msc.g !== undefined ? msc.g : undefined,
+          a: msc.a !== undefined ? msc.a : undefined,
+          b: msc.b !== undefined ? msc.b : undefined,
+          sel: msc.sel !== undefined ? msc.sel : undefined,
+          nums: msc.nums !== undefined ? msc.nums : undefined,
+          builtR: msc.builtR !== undefined ? msc.builtR : undefined,
+          pts: msc.pts !== undefined ? msc.pts : undefined,
+          elapsedMs: Math.round(elapsedMs || 0)
+        };
+      });
+
+      return {
+        id: team.id,
+        name: team.name,
+        color: team.color,
+        isTeam: true,
+        grade: sc.grade,
+        valid: sc.valid,
+        basePts: sc.basePts,
+        speedBonus: sc.speedBonus,
+        bestBonus,
+        streakBonus,
+        gained,
+        totalScore: newScore,
+        streak: newStreak,
+        bestStreak: newBestStreak,
+        fine: newFine,
+        histMark,
+        err: isFinite(sc.err) ? round3(sc.err) : null,
+        avgMemberErr: consensus.avgMemberErr,
+        crowdBoost: consensus.crowdBoost,
+        summary: sc.summary,
+        g: sc.g !== undefined ? sc.g : undefined,
+        a: sc.a !== undefined ? sc.a : undefined,
+        b: sc.b !== undefined ? sc.b : undefined,
+        sel: sc.sel !== undefined ? sc.sel : undefined,
+        nums: sc.nums !== undefined ? sc.nums : undefined,
+        builtR: sc.builtR !== undefined ? sc.builtR : undefined,
+        validCount: members.filter(m => m.valid).length,
+        memberCount: members.length,
+        members,
+        elapsedMs: Math.round(consensus.avgElapsedMs || 0)
+      };
+    });
+
+    teamEntries.sort((x, y) => (y.gained - x.gained) || (y.totalScore - x.totalScore) || (x.elapsedMs - y.elapsedMs));
+    return teamEntries;
+  }
+
   const MPCore = {
     PLAYER_COLORS,
+    TEAM_COLORS,
     DEFAULT_NAMES,
+    DEFAULT_TEAM_NAMES,
     ALL_MODES,
     DEFAULT_SETTINGS,
     sanitizeSettings,
@@ -397,6 +641,8 @@
     generateRoundPayload,
     scoreSubmission,
     tallyRound,
+    computeTeamConsensus,
+    tallyTeamRound,
     stats,
     viewOf,
     fmt
