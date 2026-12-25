@@ -42,7 +42,7 @@
     'Tukey', 'Nightingale', 'Laplace', 'Markov', 'Euler', 'Bernoulli'
   ];
 
-  const ALL_MODES = ['corr', 'line', 'mean', 'order', 'build', 'slope'];
+  const ALL_MODES = ['corr', 'line', 'mean', 'order', 'build', 'count', 'median', 'clusters', 'predict'];
 
   const DEFAULT_SETTINGS = {
     modes: [...ALL_MODES],
@@ -53,8 +53,10 @@
   };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const round2 = v => Math.round(v * 100) / 100;
   const round3 = v => Math.round(v * 1000) / 1000;
   const roundPts = pts => pts.map(([x, y]) => [round3(x), round3(y)]);
+  const roundPts2 = pts => pts.map(([x, y]) => [round2(x), round2(y)]);
 
   function fmt(v, d = 2){
     if(!isFinite(v)) return '—';
@@ -208,22 +210,76 @@
       if(Math.abs(target) > 0.95) target = Math.sign(target) * 0.95;
       return { kind, diff, target };
     }
-    if(kind === 'slope'){
-      const same = rng() < 0.5, s = sgn(rng);
-      let r1, r2, sy1 = 1, sy2;
-      if(same){
-        r1 = r2 = s * rand(0.45, 0.9, rng);
-        const k = rand(2.4, 3.6, rng);
-        sy2 = rng() < 0.5 ? k : 1 / k;
+    if(kind === 'count'){
+      const range = diff === 'easy' ? [45, 160] : diff === 'hard' ? [150, 440] : [85, 300];
+      const n = Math.round(rand(range[0], range[1], rng));
+      const style = rng();
+      let raw = [];
+      if(style < 0.42){
+        raw = scaleZ(genZ(n, rand(-0.9, 0.9, rng), rng), randScale(rng));
+      } else if(style < 0.78){
+        const k = 2 + Math.floor(rng() * 2);
+        const ctrs = [];
+        for(let i = 0; i < k; i++) ctrs.push([rand(20, 80, rng), rand(20, 80, rng), rand(6, 13, rng)]);
+        for(let i = 0; i < n; i++){
+          const c = ctrs[i % k];
+          raw.push([c[0] + randn(rng) * c[2], c[1] + randn(rng) * c[2]]);
+        }
       } else {
-        const gap = { easy: 0.35, medium: 0.22, hard: 0.13 }[diff] || 0.22;
-        let a, b;
-        do { a = rand(0.3, 0.95, rng); b = rand(0.3, 0.95, rng); } while(Math.abs(a - b) < gap);
-        r1 = s * a; r2 = s * b; sy2 = sy1 * a / b;
+        raw = scaleZ(genZ(n, rand(-0.3, 0.3, rng), rng), randScale(rng));
       }
-      const A = roundPts(genZ(70, r1, rng).map(([x, y]) => [x, y * sy1]));
-      const B = roundPts(genZ(70, r2, rng).map(([x, y]) => [x, y * sy2]));
-      return { kind, diff, A, B, same };
+      const pts = roundPts2(raw);
+      return { kind, diff, pts, count: pts.length };
+    }
+    if(kind === 'median'){
+      const axis = rng() < 0.5 ? 'x' : 'y';
+      const n = 90;
+      let z = genZ(n, rand(-0.7, 0.7, rng), rng);
+      const skewMode = rng() < 0.8;
+      if(skewMode){
+        const k = rand(0.65, 1.05, rng) * sgn(rng);
+        z = z.map(([x, y]) => axis === 'x' ? [Math.exp(k * x), y] : [x, Math.exp(k * y)]);
+      } else {
+        const shift = rand(2.2, 3.2, rng);
+        const split = Math.floor(n * rand(0.28, 0.42, rng));
+        z = z.map(([x, y], i) => {
+          const d = i < split ? -shift : shift * 0.45;
+          return axis === 'x' ? [x + d, y] : [x, y + d];
+        });
+      }
+      const pts = roundPts(scaleZ(z, randScale(rng)));
+      return { kind, diff, pts, axis };
+    }
+    if(kind === 'clusters'){
+      const k = 2 + Math.floor(rng() * 5); // 2..6 clusters
+      const minDist = diff === 'easy' ? 27 : diff === 'hard' ? 16 : 21;
+      const radRange = diff === 'easy' ? [3.6, 5.2] : diff === 'hard' ? [5.4, 7.6] : [4.4, 6.4];
+      const centers = [];
+      let tries = 0;
+      while(centers.length < k && tries < 800){
+        tries++;
+        const cx = rand(14, 86, rng), cy = rand(14, 86, rng);
+        const ok = centers.every(([ox, oy]) => Math.hypot(cx - ox, cy - oy) >= (tries > 400 ? minDist * 0.78 : minDist));
+        if(ok) centers.push([cx, cy, rand(radRange[0], radRange[1], rng)]);
+      }
+      while(centers.length < k) centers.push([rand(15, 85, rng), rand(15, 85, rng), rand(radRange[0], radRange[1], rng)]);
+      const pts = [], labels = [];
+      centers.forEach(([cx, cy, sr], ci) => {
+        const cnt = Math.round(rand(22, 36, rng));
+        for(let i = 0; i < cnt; i++){
+          pts.push([cx + randn(rng) * sr, cy + randn(rng) * sr]);
+          labels.push(ci);
+        }
+      });
+      return { kind, diff, pts: roundPts2(pts), labels, centers: centers.map(c => c.map(round2)), k };
+    }
+    if(kind === 'predict'){
+      const rMag = diff === 'easy' ? rand(0.84, 0.96, rng) : diff === 'hard' ? rand(0.50, 0.78, rng) : rand(0.68, 0.90, rng);
+      const pts = roundPts(scaleZ(genZ(85, sgn(rng) * rMag, rng), randScale(rng)));
+      const v = viewOf(pts, 0.08);
+      const frac = rng() < 0.5 ? rand(0.14, 0.30, rng) : rand(0.70, 0.86, rng);
+      const xTarget = round3(v.xmin + (v.xmax - v.xmin) * frac);
+      return { kind, diff, pts, xTarget };
     }
     if(kind === 'outlier'){
       const r = sgn(rng) * rand(0.35, 0.85, rng), z = genZ(50, r, rng), dir = sgn(rng);
@@ -322,12 +378,56 @@
       return { valid: true, grade: gr, basePts, speedBonus: 0, err, builtR: st.r, pts: roundPts(cleanPts), summary: `r = ${fmt(st.r)} (err ${fmt(err)})` };
     }
 
-    if(kind === 'slope'){
-      if(typeof sub.g !== 'boolean') return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No answer' };
-      const right = sub.g === payload.same;
-      const basePts = right ? 85 : 0;
-      const speedBonus = right ? Math.round(speedFrac * 15) : 0;
-      return { valid: true, grade: right ? 'fine' : 'miss', basePts, speedBonus, err: right ? 0 : 1, g: sub.g, summary: `${sub.g ? '= Same' : '≠ Diff'} ${right ? '✓' : '✗'}` };
+    if(kind === 'count'){
+      const g = Math.round(Number(sub.g));
+      if(!isFinite(g) || g < 1 || g > 2000) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No estimate' };
+      const n = payload.pts.length;
+      const diff = Math.abs(g - n);
+      const rel = diff / Math.max(1, n);
+      const effRel = diff <= 3 ? Math.min(rel, 0.04) : rel;
+      const gr = (rel <= 0.08 + 1e-9 || diff <= 3) ? 'fine' : (rel <= 0.18 + 1e-9 || diff <= 7) ? 'close' : 'miss';
+      const basePts = curvePts(effRel, 0.08, 0.18, 0.50);
+      const deltaTxt = diff === 0 ? 'exact!' : `${g > n ? '+' : '−'}${diff}`;
+      return { valid: true, grade: gr, basePts, speedBonus: 0, err: rel, g, summary: `${g} pts (${deltaTxt})` };
+    }
+
+    if(kind === 'median'){
+      const cut = Number(sub.cut);
+      if(!isFinite(cut)) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No cut' };
+      const ax = payload.axis === 'y' ? 1 : 0;
+      const n = payload.pts.length;
+      let below = 0;
+      for(const q of payload.pts){
+        if(q[ax] < cut) below += 1;
+        else if(q[ax] === cut) below += 0.5;
+      }
+      const frac = below / Math.max(1, n);
+      const err = Math.abs(frac - 0.5);
+      const gr = err <= 0.04 + 1e-9 ? 'fine' : err <= 0.09 + 1e-9 ? 'close' : 'miss';
+      const basePts = curvePts(err, 0.04, 0.09, 0.30);
+      const p1 = Math.round(frac * 100);
+      return { valid: true, grade: gr, basePts, speedBonus: 0, err, cut, frac: round3(frac), summary: `${p1}% / ${100 - p1}%` };
+    }
+
+    if(kind === 'clusters'){
+      const k = Math.round(Number(sub.k));
+      if(!Number.isInteger(k) || k < 2 || k > 6) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No pick' };
+      const diff = Math.abs(k - payload.k);
+      const gr = diff === 0 ? 'fine' : diff === 1 ? 'close' : 'miss';
+      const basePts = diff === 0 ? 85 : diff === 1 ? 55 : 0;
+      const speedBonus = diff === 0 ? Math.round(speedFrac * 15) : 0;
+      return { valid: true, grade: gr, basePts, speedBonus, err: diff, k, summary: `${k} groups ${diff === 0 ? '✓' : diff === 1 ? '(±1)' : '✗'}` };
+    }
+
+    if(kind === 'predict'){
+      const y = Number(sub.y);
+      if(!isFinite(y)) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No forecast' };
+      const st = stats(payload.pts);
+      const yTrue = st.a + st.b * payload.xTarget;
+      const err = Math.abs(y - yTrue) / Math.max(1e-6, st.sy);
+      const gr = err <= 0.18 + 1e-9 ? 'fine' : err <= 0.36 + 1e-9 ? 'close' : 'miss';
+      const basePts = curvePts(err, 0.18, 0.36, 0.95);
+      return { valid: true, grade: gr, basePts, speedBonus: 0, err, y, summary: `err ${fmt(err)} σ` };
     }
 
     if(kind === 'outlier'){
@@ -356,7 +456,7 @@
     if(players.length >= 2){
       const valid = scored.filter(x => x.raw > 0);
       if(valid.length){
-        const isBinary = payload.kind === 'slope' || payload.kind === 'outlier';
+        const isBinary = payload.kind === 'outlier' || payload.kind === 'clusters';
         if(isBinary){
           const maxRaw = Math.max(...valid.map(x => x.raw));
           valid.filter(x => x.raw === maxRaw).forEach(x => bestIds.add(x.pl.id));
@@ -401,6 +501,10 @@
         b: sc.b !== undefined ? sc.b : undefined,
         sel: sc.sel !== undefined ? sc.sel : undefined,
         nums: sc.nums !== undefined ? sc.nums : undefined,
+        cut: sc.cut !== undefined ? round3(sc.cut) : undefined,
+        frac: sc.frac !== undefined ? sc.frac : undefined,
+        k: sc.k !== undefined ? sc.k : undefined,
+        y: sc.y !== undefined ? round3(sc.y) : undefined,
         builtR: sc.builtR !== undefined ? sc.builtR : undefined,
         pts: sc.pts !== undefined ? sc.pts : undefined,
         elapsedMs: Math.round(elapsedMs || 0)
@@ -443,14 +547,6 @@
       const yMean = valid.reduce((s, m) => s + m.sc.g[1], 0) / k;
       sc = scoreSubmission(payload, { g: [xMean, yMean] }, avgElapsedMs, durationMs);
       sc.summary = `avg dist ${fmt(sc.err)} σ`;
-    } else if(kind === 'order'){
-      const avgRank = [0, 1, 2, 3].map(j => valid.reduce((s, m) => s + m.sc.nums[j], 0) / k);
-      const idxs = [0, 1, 2, 3].sort((a, b) => (avgRank[a] - avgRank[b]) || (a - b));
-      const nums = [0, 0, 0, 0];
-      idxs.forEach((plotIdx, rankIdx) => { nums[plotIdx] = rankIdx + 1; });
-      sc = scoreSubmission(payload, { nums }, avgElapsedMs, durationMs);
-      sc.avgRank = avgRank.map(round3);
-      sc.summary = sc.inv === 0 ? 'Consensus: perfect!' : `Consensus: ${sc.inv} ${sc.inv === 1 ? 'inv.' : 'invs.'}`;
     } else if(kind === 'build'){
       const rMean = valid.reduce((s, m) => s + m.sc.builtR, 0) / k;
       const err = Math.abs(rMean - payload.target);
@@ -465,30 +561,78 @@
         builtR: rMean, a: aMean, b: bMean,
         summary: `avg r = ${fmt(rMean)} (err ${fmt(err)})`
       };
-    } else if(kind === 'slope'){
-      const sameVotes = valid.filter(m => m.sc.g === true).length;
-      const diffVotes = k - sameVotes;
+    } else if(kind === 'count'){
+      const gMean = valid.reduce((s, m) => s + m.sc.g, 0) / k;
+      const n = payload.pts.length;
+      const diff = Math.abs(gMean - n);
+      const rel = diff / Math.max(1, n);
+      const effRel = diff <= 3 ? Math.min(rel, 0.04) : rel;
+      const gr = (rel <= 0.08 + 1e-9 || diff <= 3) ? 'fine' : (rel <= 0.18 + 1e-9 || diff <= 7) ? 'close' : 'miss';
+      const basePts = curvePts(effRel, 0.08, 0.18, 0.50);
+      const gTxt = Math.abs(gMean - Math.round(gMean)) < 1e-6 ? String(Math.round(gMean)) : fmt(gMean, 1);
+      const dTxt = diff < 0.05 ? 'exact!' : `${gMean > n ? '+' : '−'}${Math.abs(diff - Math.round(diff)) < 1e-6 ? Math.round(diff) : fmt(diff, 1)}`;
+      sc = { valid: true, grade: gr, basePts, speedBonus: 0, err: rel, g: round2(gMean), summary: `avg ${gTxt} pts (${dTxt})` };
+    } else if(kind === 'median'){
+      const cutMean = valid.reduce((s, m) => s + m.sc.cut, 0) / k;
+      sc = scoreSubmission(payload, { cut: cutMean }, avgElapsedMs, durationMs);
+      const p1 = Math.round(sc.frac * 100);
+      sc.summary = `fused ${p1}% / ${100 - p1}%`;
+    } else if(kind === 'clusters'){
+      // Average all teammates' picks continuously so (4, 3) and (4, 5) score symmetrically
+      const kMean = valid.reduce((s, m) => s + m.sc.k, 0) / k;
+      const err = Math.abs(kMean - payload.k);
+      const exactCnt = valid.filter(m => m.sc.k === payload.k).length;
       const speedFrac = durationMs > 0 ? clamp(1 - avgElapsedMs / durationMs, 0, 1) : 0.5;
-      if(sameVotes === diffVotes){
-        sc = {
-          valid: true, grade: 'close', basePts: 50, speedBonus: Math.round(speedFrac * 8),
-          err: 0.5, g: null, sameVotes, diffVotes,
-          summary: `Split vote (${sameVotes}/${k} same)`
-        };
+      let gr, basePts, speedBonus = 0;
+      if(err <= 1e-9){
+        gr = 'fine'; basePts = 85; speedBonus = Math.round(speedFrac * 15);
+      } else if(err <= 0.25 + 1e-9){
+        gr = 'fine'; basePts = 85; speedBonus = Math.round(speedFrac * 10);
+      } else if(err <= 1.0 + 1e-9){
+        gr = 'close'; basePts = Math.round(84 - ((err - 0.25) / 0.75) * 29);
+      } else if(err <= 1.5 + 1e-9){
+        gr = 'miss'; basePts = Math.round(54 - ((err - 1.0) / 0.5) * 34);
       } else {
-        const gMaj = sameVotes > diffVotes;
-        const right = gMaj === payload.same;
-        const rightCount = valid.filter(m => m.sc.g === payload.same).length;
-        const basePts = right ? 85 : 0;
-        const speedBonus = right ? Math.round(speedFrac * 15) : 0;
-        sc = {
-          valid: true, grade: right ? 'fine' : 'miss', basePts, speedBonus,
-          err: right ? 0 : 1, g: gMaj, sameVotes, diffVotes,
-          summary: `${gMaj ? '= Same' : '≠ Diff'} (${rightCount}/${k} ✓)`
-        };
+        gr = 'miss'; basePts = 0;
       }
+      const kTxt = Math.abs(kMean - Math.round(kMean)) < 1e-6 ? String(Math.round(kMean)) : fmt(kMean, 1);
+      sc = {
+        valid: true, grade: gr, basePts, speedBonus, err, k: round2(kMean),
+        summary: `avg ${kTxt} (${exactCnt}/${k} ✓)`
+      };
+    } else if(kind === 'order'){
+      const avgRank = [0, 1, 2, 3].map(j => valid.reduce((s, m) => s + m.sc.nums[j], 0) / k);
+      const idxs = [0, 1, 2, 3].sort((a, b) => (avgRank[a] - avgRank[b]) || (a - b));
+      const nums = [0, 0, 0, 0];
+      idxs.forEach((plotIdx, rankIdx) => { nums[plotIdx] = rankIdx + 1; });
+      // Score fractional inversions directly from averaged ranks so tied teammate ranks average fairly
+      const rs = payload.sets.map(pts => stats(pts).r);
+      let inv = 0;
+      for(let i = 0; i < 4; i++){
+        for(let j = i + 1; j < 4; j++){
+          const diffR = rs[i] - rs[j];
+          if(Math.abs(diffR) < 1e-12) continue;
+          const diffRank = avgRank[i] - avgRank[j];
+          if(Math.abs(diffRank) < 1e-9) inv += 0.5;
+          else if((diffR < 0 && diffRank > 0) || (diffR > 0 && diffRank < 0)) inv += 1;
+        }
+      }
+      const table = [100, 70, 40, 15, 0, 0, 0];
+      const lo = Math.floor(inv), hi = Math.min(6, Math.ceil(inv));
+      const basePts = Math.round(table[lo] + (table[hi] - table[lo]) * (inv - lo));
+      const gr = inv <= 1e-9 ? 'fine' : inv <= 1 + 1e-9 ? 'close' : 'miss';
+      const invTxt = Math.abs(inv - Math.round(inv)) < 1e-6 ? String(Math.round(inv)) : fmt(inv, 1);
+      sc = {
+        valid: true, grade: gr, basePts, speedBonus: 0, err: inv, nums, inv,
+        avgRank: avgRank.map(round3),
+        summary: inv <= 1e-9 ? 'Consensus: perfect!' : `Consensus: ${invTxt} ${inv === 1 ? 'inv.' : 'invs.'}`
+      };
+    } else if(kind === 'predict'){
+      const yMean = valid.reduce((s, m) => s + m.sc.y, 0) / k;
+      sc = scoreSubmission(payload, { y: yMean }, avgElapsedMs, durationMs);
+      sc.summary = `fused err ${fmt(sc.err)} σ`;
     } else if(kind === 'outlier'){
-      // Mode of selected point indices; break ties by earliest average elapsed time
+      // Average accuracy across teammates so mixed picks get fair partial credit instead of 0/100 coin flip
       const buckets = new Map();
       valid.forEach(m => {
         const idx = m.sc.sel;
@@ -499,22 +643,29 @@
       });
       const ranked = [...buckets.values()].sort((a, b) => (b.count - a.count) || ((a.sumMs / a.count) - (b.sumMs / b.count)));
       const pick = ranked[0].idx;
-      const right = pick === payload.idx;
       const rightCount = valid.filter(m => m.sc.sel === payload.idx).length;
+      const rightFrac = rightCount / k;
       const speedFrac = durationMs > 0 ? clamp(1 - avgElapsedMs / durationMs, 0, 1) : 0.5;
+      const basePts = Math.round(rightFrac * 85);
+      const speedBonus = rightCount > 0 ? Math.round(rightFrac * speedFrac * 15) : 0;
+      const gr = rightCount === k ? 'fine' : rightFrac >= 0.5 ? 'close' : 'miss';
       sc = {
-        valid: true, grade: right ? 'fine' : 'miss',
-        basePts: right ? 85 : 0,
-        speedBonus: right ? Math.round(speedFrac * 15) : 0,
-        err: right ? 0 : 1,
+        valid: true, grade: gr,
+        basePts,
+        speedBonus,
+        err: 1 - rightFrac,
         sel: pick,
-        summary: right ? `Caught it! (${rightCount}/${k} ✓)` : `Missed (${rightCount}/${k} ✓)`
+        summary: rightCount === k
+          ? `Caught it! (${rightCount}/${k} ✓)`
+          : rightCount > 0
+            ? `${rightCount}/${k} caught it (${Math.round(rightFrac * 100)}%)`
+            : `Missed (0/${k} ✓)`
       };
     } else {
       sc = { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'Unknown' };
     }
 
-    const isContinuous = kind === 'corr' || kind === 'line' || kind === 'mean' || kind === 'build';
+    const isContinuous = kind === 'corr' || kind === 'line' || kind === 'mean' || kind === 'build' || kind === 'count' || kind === 'median' || kind === 'predict' || kind === 'clusters';
     const crowdBoost = k >= 2 && isContinuous && isFinite(sc.err) && isFinite(avgMemberErr) && (sc.err + 0.005 < avgMemberErr);
 
     return { sc, avgElapsedMs, crowdBoost, avgMemberErr: isFinite(avgMemberErr) ? round3(avgMemberErr) : null };
@@ -539,7 +690,7 @@
     if(teamResults.length >= 2){
       const valid = teamResults.filter(x => x.raw > 0);
       if(valid.length){
-        const isBinary = payload.kind === 'slope' || payload.kind === 'outlier';
+        const isBinary = payload.kind === 'outlier' || payload.kind === 'clusters';
         if(isBinary){
           const maxRaw = Math.max(...valid.map(x => x.raw));
           valid.filter(x => x.raw === maxRaw).forEach(x => bestTeamIds.add(x.team.id));
@@ -584,6 +735,10 @@
           b: msc.b !== undefined ? msc.b : undefined,
           sel: msc.sel !== undefined ? msc.sel : undefined,
           nums: msc.nums !== undefined ? msc.nums : undefined,
+          cut: msc.cut !== undefined ? round3(msc.cut) : undefined,
+          frac: msc.frac !== undefined ? msc.frac : undefined,
+          k: msc.k !== undefined ? msc.k : undefined,
+          y: msc.y !== undefined ? round3(msc.y) : undefined,
           builtR: msc.builtR !== undefined ? msc.builtR : undefined,
           pts: msc.pts !== undefined ? msc.pts : undefined,
           elapsedMs: Math.round(elapsedMs || 0)
@@ -616,6 +771,10 @@
         b: sc.b !== undefined ? sc.b : undefined,
         sel: sc.sel !== undefined ? sc.sel : undefined,
         nums: sc.nums !== undefined ? sc.nums : undefined,
+        cut: sc.cut !== undefined ? round3(sc.cut) : undefined,
+        frac: sc.frac !== undefined ? sc.frac : undefined,
+        k: sc.k !== undefined ? sc.k : undefined,
+        y: sc.y !== undefined ? round3(sc.y) : undefined,
         builtR: sc.builtR !== undefined ? sc.builtR : undefined,
         validCount: members.filter(m => m.valid).length,
         memberCount: members.length,
