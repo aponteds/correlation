@@ -73,7 +73,7 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(32px,9.5vw,50px);line
 .sect{font-family:var(--hand);font-size:clamp(20px,5.5vw,25px);font-weight:700;margin:0;display:flex;align-items:center;gap:6px;line-height:1.05;flex:none}
 .sect .ico{color:var(--moss)}
 .menu-diff-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex:none;flex-wrap:wrap}
-.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1;min-height:0;align-content:stretch}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1;min-height:0;align-content:stretch}
 .mode-card{position:relative;border:2px solid var(--ink);border-radius:var(--wobble);background:linear-gradient(155deg,#fff 0%,color-mix(in srgb,var(--mc,var(--blue)) 9%,#fff) 100%);padding:6px 7px 5px;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s,box-shadow .2s;font-size:inherit;box-shadow:2px 3px 0 rgba(43,42,31,.12);display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:visible}
 .mode-card:nth-child(odd){transform:rotate(-.55deg)}
 .mode-card:nth-child(even){transform:rotate(.55deg);border-radius:var(--wobble2)}
@@ -88,10 +88,11 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(32px,9.5vw,50px);line
 .mode-card small{display:block;color:var(--ink2);font-size:clamp(10px,2.5vw,11.5px);margin-top:2px;line-height:1.15}
 .mode-card .rec{position:absolute;top:5px;right:6px;font-family:var(--hand);font-size:14px;color:var(--orange);background:rgba(255,255,255,.86);border:1.2px solid rgba(232,163,61,.5);border-radius:10px;padding:0 4px;display:inline-flex;align-items:center;gap:2px;font-weight:700;flex:none}
 @media (max-width:500px){
+  .mode-card{padding:5px 8px}
   .mode-card small{display:none}
-  .mode-card-top{align-items:center;text-align:center;width:100%}
-  .mode-card b{text-align:center;font-size:clamp(16.5px,4.6vw,19.5px)}
-  .mode-card .big-ico{width:28px;height:28px}
+  .mode-card-top{flex-direction:row;align-items:center;text-align:left;gap:7px;width:100%}
+  .mode-card b{text-align:left;font-size:clamp(16.5px,4.6vw,19.5px);margin-top:0}
+  .mode-card .big-ico{width:26px;height:26px}
 }
 .seg{display:flex;gap:8px;flex:none}
 .seg button{flex:1;border:2px solid var(--ink);border-radius:var(--wobble2);background:var(--paper);padding:6px 4px 5px;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;box-shadow:1px 2px 0 rgba(43,42,31,.1)}
@@ -605,12 +606,12 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
   .menu-panel{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:center}
   .menu-panel > .rules{display:block;align-self:center;padding:18px 18px 16px}
   .menu-main{justify-content:center;gap:10px}
-  #soloPanel .mode-grid{grid-template-columns:repeat(3,1fr);gap:8px;flex:0 1 auto}
-  .mode-card{padding:8px 9px 7px}
+  #soloPanel .mode-grid{grid-template-columns:repeat(5,1fr);gap:7px;flex:0 1 auto}
+  .mode-card{padding:7px 7px 6px}
   .mode-card-top{flex-direction:column;align-items:flex-start;gap:2px}
-  .mode-card .big-ico{width:28px;height:28px}
-  .mode-card b{font-size:20px}
-  .mode-card small{font-size:11.5px}
+  .mode-card .big-ico{width:26px;height:26px}
+  .mode-card b{font-size:18px}
+  .mode-card small{font-size:10.5px;line-height:1.15}
   .mode-card .rec{position:absolute;top:6px;right:7px}
   .seg button{padding:8px 6px 7px}
   .mp-split{align-content:stretch}
@@ -897,6 +898,7 @@ const ICONS={
   median:SV(`<path d="M12 3v18" stroke-dasharray="3 3" stroke-width="2.4"/><path d="M9.5 4.5L12 2l2.5 2.5M9.5 19.5L12 22l2.5-2.5"/>${D(6,9,1.7)}${D(8,14.5,1.7)}${D(5.5,16,1.7)}${D(17,8,1.7)}${D(18.5,13,1.7)}${D(16,16.5,1.7)}`),
   clusters:SV(`<circle cx="7.5" cy="8.5" r="4.3" stroke-dasharray="2.5 2"/><circle cx="16.8" cy="7.8" r="3.8" stroke-dasharray="2.5 2"/><circle cx="12.5" cy="16.8" r="4.2" stroke-dasharray="2.5 2"/>${D(6.8,8,1.3)}${D(8.5,9.3,1.3)}${D(16.5,7.5,1.3)}${D(17.8,8.8,1.3)}${D(11.8,16.3,1.3)}${D(13.5,17.4,1.3)}`),
   predict:SV(`<path d="M3 20.5h18M3 20.5V3.5"/><path d="M16.5 4.5v16" stroke-dasharray="2.5 2.5" stroke-width="1.8"/>${D(6.5,16.5,1.6)}${D(9.5,14,1.6)}${D(12.5,12,1.6)}<circle cx="16.5" cy="8.8" r="2.8" stroke-width="2.2"/>`),
+  gravity:SV(`<circle cx="7.5" cy="9" r="4.8" fill="currentColor" fill-opacity=".22"/><circle cx="18" cy="16.5" r="2.1" fill="currentColor" fill-opacity=".22"/><circle cx="17.5" cy="6.5" r="1.6" fill="currentColor" fill-opacity=".22"/><path d="M11 12.2h4M13 10.2v4" stroke-width="2.2"/>`),
   build:SV(`<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/>${D(5,7,1.3)}${D(8,4,1.3)}${D(3,11,1.3)}`),
   slope:SV(`<path d="M3 21.5h18.5M3 21.5V3"/><path d="M5 19L12 7" stroke-width="2.4"/><path d="M8 19.5L21 15" stroke-width="2.4"/><path d="M15.5 5.2a2.3 2.3 0 1 1 3.2 2.1c-.8.4-1.2.9-1.2 1.7"/>${D(17.5,11.4,1.1)}`),
   outlier:SV(`<circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5" stroke-width="2.6"/>${D(10,10,2)}`),
@@ -1239,6 +1241,7 @@ const MODES={
   corr:{name:'Correlation',icon:'corr',color:'#3f7fd6',desc:'Estimate r by eye.'},
   line:{name:'Line',icon:'line',color:'#4f9a3c',desc:'Fit the regression line.'},
   mean:{name:'Mean',icon:'mean',color:'#e8a33d',desc:'Find the center (x̄, ȳ).'},
+  gravity:{name:'Gravity',icon:'gravity',color:'#db2777',desc:'Center of mass (weight ∝ r²).'},
   order:{name:'Rank',icon:'order',color:'#e2574c',desc:'Order 4 plots by r.'},
   build:{name:'Build',icon:'build',color:'#0d9488',desc:'Draw a plot with target r.'},
   count:{name:'Point Count',icon:'count',color:'#7c5ce6',desc:'Tons of dots — how many?'},
@@ -1544,6 +1547,145 @@ mean(R){
     }
     if(R.g&&!R.mpEntries&&!R.teamEntries)p.mean(R.g[0],R.g[1],COL.user,1);
     p.drawRipples(now)};
+},
+
+/* ---- 3b. Center of Gravity (Weighted Mean, mass ∝ r²) ---- */
+gravity(R){
+  const wStats=ptsArr=>{
+    const n=ptsArr.length;let W=0,wx=0,wy=0,mx=0,my=0;
+    for(const q of ptsArr){const x=q[0],y=q[1],rad=q[2]>0?q[2]:1,m=rad*rad;W+=m;wx+=m*x;wy+=m*y;mx+=x;my+=y}
+    W=W||1;wx/=W;wy/=W;mx/=Math.max(1,n);my/=Math.max(1,n);
+    let vxx=0,vyy=0;
+    for(const q of ptsArr){const m=(q[2]>0?q[2]:1)**2;vxx+=m*(q[0]-wx)**2;vyy+=m*(q[1]-wy)**2}
+    return{n,wx,wy,mx,my,totalMass:W,sx:Math.sqrt(vxx/W)||1,sy:Math.sqrt(vyy/W)||1};
+  };
+  let pts;
+  if(R.mp){pts=R.mp.pts}
+  else if(window.MPCore&&window.MPCore.generateRoundPayload){
+    pts=window.MPCore.generateRoundPayload('gravity',S.diff).pts;
+  } else {
+    pts=[[25,35,3.5],[75,65,1.2],[70,30,1.1],[60,72,1.3],[35,70,1.4]];
+  }
+  const ws=wStats(pts);
+  const p=mkPlot($('#stage'),true,true);p.view={xmin:0,xmax:100,ymin:0,ymax:100};R.plots=[p];R.g=null;
+  say('gravity','Find the <b>center of gravity</b>! Bigger circles are heavier (mass grows with <b>area = radius²</b>). Tap or drag your pin.');
+  $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
+  let drag=false;
+  p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;p.addRipple(q.x,q.y,'#db2777');SFX.pop(1.0);try{p.c.setPointerCapture(e.pointerId)}catch(_){};$('#sub').disabled=false;render()};
+  p.c.onpointermove=e=>{if(!drag||R.locked)return;const q=p.pos(e);R.g=[q.x,q.y];render()};
+  p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
+  R.getDraft=()=>R.g?{g:R.g}:null;
+  $('#sub').onclick=()=>{if(!R.g)return;
+    if(R.onSubmit){R.onSubmit({g:R.g});return}
+    const err=Math.hypot((R.g[0]-ws.wx)/ws.sx,(R.g[1]-ws.wy)/ws.sy);
+    const bigRatio=Math.max(...pts.map(q=>q[2]))/Math.min(...pts.map(q=>q[2]));
+    resolve({grade:grade(err,.15,.30),okLabel:'Balanced!',
+      rows:[['Distance from center',fmt(err)+' σ'],['Your target',`(${fmt(R.g[0],1)}; ${fmt(R.g[1],1)})`],['Center of gravity',`(${fmt(ws.wx,1)}; ${fmt(ws.wy,1)})`,'g'],['Unweighted mean',`(${fmt(ws.mx,1)}; ${fmt(ws.my,1)})`]],
+      legend:[[COL.user,'your target'],[COL.green,'center of gravity'],[COL.muted,'unweighted mean']],
+      text:`Each circle’s mass scales with its area (radius²), so the largest circle here weighs about ${fmt(bigRatio*bigRatio,1)}× more than the smallest! The center of gravity minimizes ∑ mᵢ·dᵢ² and gets pulled strongly toward heavy circles.`});
+  };
+  const maxRad=Math.max(...pts.map(q=>q[2]||1));
+  const drawMasses=(now,dim)=>{
+    const c=p.ctx,baseR=clamp(p.w/72,3.4,5.6);
+    for(let i=0;i<pts.length;i++){
+      const [x,y,rad]=pts[i];
+      let k=1;
+      if(!R.revealed)k=ease(clamp((now-R.t0-i*22)/380,0,1));
+      if(k<=0)continue;
+      const pop=k<1?1+.35*Math.sin(k*Math.PI):1;
+      const X=p.X(x),Y=p.Y(y),rr=baseR*rad*pop;
+      const heaviness=clamp((rad-1)/Math.max(.5,maxRad-1),0,1);
+      const fillCol=heaviness>.55?'#db2777':heaviness>.22?'#7c5ce6':'#3f7fd6';
+      c.save();
+      c.globalAlpha=(dim?.36:.88)*k;
+      // Soft halo
+      c.fillStyle=fillCol;c.globalAlpha=(dim?.10:.18)*k;
+      c.beginPath();c.arc(X,Y,rr+3.5,0,TAU);c.fill();
+      // Main weighted disk
+      c.globalAlpha=(dim?.38:.78)*k;
+      c.fillStyle=fillCol;
+      c.beginPath();c.arc(X,Y,rr,0,TAU);c.fill();
+      // Hand-drawn ink rim
+      c.globalAlpha=(dim?.42:.88)*k;
+      c.strokeStyle=COL.ink;c.lineWidth=clamp(1.3+heaviness*1.1,1.3,2.4);
+      c.beginPath();c.arc(X,Y,rr,0,TAU);c.stroke();
+      // Subtle paper shine on larger disks
+      if(rr>=7){
+        c.fillStyle='rgba(255,255,255,.5)';c.globalAlpha=(dim?.25:.55)*k;
+        c.beginPath();c.arc(X-rr*.3,Y-rr*.3,rr*.22,0,TAU);c.fill();
+      }
+      c.restore();
+    }
+  };
+  R.render=now=>{p.clear();
+    const dimPts=R.revealed&&(R.mpEntries||R.teamEntries);
+    if(R.revealed){
+      const k=prog(R.rt,now,850),c=p.ctx;
+      // Concentric gravity well rings around the true center of mass
+      const Wx=p.X(ws.wx),Wy=p.Y(ws.wy);
+      c.save();p.clip();c.strokeStyle=COL.green;c.setLineDash([4,5]);
+      [.5,1.0,1.5].forEach((mult,idx)=>{
+        const rx=ws.sx*mult/100*(p.w-2*p.pad)*k,ry=ws.sy*mult/100*(p.h-2*p.pad)*k;
+        c.globalAlpha=(.26-idx*.06)*k;c.lineWidth=1.5;
+        c.beginPath();c.ellipse(Wx,Wy,Math.max(4,rx),Math.max(4,ry),0,0,TAU);c.stroke();
+      });
+      c.restore();
+      // Mass-weighted pull lines from every circle into the true center of gravity
+      pts.forEach(([x,y,rad])=>{
+        const relM=(rad*rad)/(maxRad*maxRad);
+        p.seg(x,y,lerp(x,ws.wx,k),lerp(y,ws.wy,k),'#db2777',1+relM*2.6,(dimPts?.22:.35)*k,[3,4]);
+      });
+    }
+    drawMasses(now,dimPts);
+    if(R.g&&!R.revealed){
+      p.seg(R.g[0],p.view.ymin,R.g[0],R.g[1],'#db2777',1.4,.42,[4,4]);
+      p.seg(p.view.xmin,R.g[1],R.g[0],R.g[1],'#db2777',1.4,.42,[4,4]);
+    }
+    if(R.revealed){
+      const k=prog(R.rt,now,850);
+      if(R.teamEntries){
+        const kIn=prog(R.rt,now,550),kFuse=prog(R.rt+550,now,850),kTrue=prog(R.rt+1100,now,700);
+        const focus=R.focusTeamId==='all'?null:(R.teamEntries.find(t=>t.id===R.focusTeamId)||R.teamEntries[0]);
+        if(focus){
+          const mems=(focus.members||[]).filter(m=>m.valid&&Array.isArray(m.g));
+          mems.forEach(m=>{
+            const isMe=m.id===R.myId;
+            if(focus.valid&&Array.isArray(focus.g)&&kFuse>0){
+              p.seg(m.g[0],m.g[1],lerp(m.g[0],focus.g[0],kFuse),lerp(m.g[1],focus.g[1],kFuse),m.color,2.4,.78,[5,4]);
+            }
+            p.dot(m.g[0],m.g[1],m.color,isMe?7.5:6.5,.95*kIn);
+            p.lineTag(m.g[1],0,m.name.slice(0,8)+(isMe?' ★':''),m.color,{t:clamp(m.g[0]/100+.03,.04,.78),alpha:.92*kIn,size:15,bold:isMe,pill:true});
+          });
+          if(focus.valid&&Array.isArray(focus.g)){
+            p.seg(focus.g[0],focus.g[1],lerp(focus.g[0],ws.wx,kTrue),lerp(focus.g[1],ws.wy,kTrue),COL.ink,2.4,.6,[4,5]);
+            p.mean(focus.g[0],focus.g[1],focus.color,kFuse,focus.name.slice(0,10)+' avg');
+          }
+          p.mean(ws.mx,ws.my,COL.muted,kTrue,'unweighted');
+          p.mean(ws.wx,ws.wy,COL.green,kTrue,'gravity');
+        } else {
+          R.teamEntries.forEach(t=>{if(t.valid&&Array.isArray(t.g)){
+            p.seg(t.g[0],t.g[1],lerp(t.g[0],ws.wx,k),lerp(t.g[1],ws.wy,k),t.color,2.4,.68,[5,4]);
+            p.mean(t.g[0],t.g[1],t.color,1,t.name.slice(0,10));
+          }});
+          p.mean(ws.mx,ws.my,COL.muted,k,'unweighted');
+          p.mean(ws.wx,ws.wy,COL.green,k,'gravity');
+        }
+      } else if(R.mpEntries){
+        R.mpEntries.forEach(e=>{if(e.valid&&Array.isArray(e.g)){
+          p.seg(e.g[0],e.g[1],lerp(e.g[0],ws.wx,k),lerp(e.g[1],ws.wy,k),e.color,2.4,.68,[5,4]);
+          p.mean(e.g[0],e.g[1],e.color,1,e.name.slice(0,8));
+        }});
+        p.mean(ws.mx,ws.my,COL.muted,k,'unweighted');
+        p.mean(ws.wx,ws.wy,COL.green,k,'gravity');
+      } else {
+        if(R.g)p.seg(R.g[0],R.g[1],lerp(R.g[0],ws.wx,k),lerp(R.g[1],ws.wy,k),COL.ink,2,.55,[4,5]);
+        p.mean(ws.mx,ws.my,COL.muted,k,'unweighted');
+        p.mean(ws.wx,ws.wy,COL.green,k,'gravity');
+      }
+    }
+    if(R.g&&!R.mpEntries&&!R.teamEntries)p.mean(R.g[0],R.g[1],COL.user,1);
+    p.drawRipples(now);
+  };
 },
 
 /* ---- 4. Point Count (lots of dots!) ---- */

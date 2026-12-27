@@ -1611,6 +1611,11 @@
           ? 'An asymmetric distribution: the long tail pulls the mean (green) away from the densest cluster and median (gray). Compare everyone’s targets above!'
           : 'A symmetric distribution: the mean lies right at the center of the ellipse. Compare everyone’s targets above!');
     }
+    if(kind === 'gravity'){
+      return isTeam
+        ? 'Each circle’s weight grows with its area (radius²), so a 2× wider circle pulls 4× harder! Teammates’ pins fuse into the bold team center of mass.'
+        : 'Each circle’s weight grows with its area (radius²) — a circle twice as wide is 4× heavier! Compare the true center of gravity (green) against the unweighted mean (gray).';
+    }
     if(kind === 'build'){
       return isTeam
         ? `Target was r = ${MC.fmt(payload.target)}. Tap a team to see everyone’s clouds & lines fuse, or tap any teammate to inspect their individual plot!`
@@ -1629,7 +1634,7 @@
         : `The green ${dir} line is the true 50/50 median (orange dashed = mean). Compare every player’s slice on the plot above!`;
     }
     if(kind === 'clusters'){
-      return `There were ${payload.k} distinct Gaussian clusters (revealed in color above with dashed halos). ${isTeam ? 'Team consensus rounds the average of teammates’ picks.' : 'Spotting groups by eye is the intuition behind k-means clustering!'}`;
+      return `There were ${payload.k} distinct Gaussian clusters (revealed in color above with dashed halos). ${isTeam ? 'Team consensus averages teammates’ picks.' : 'Spotting groups by eye is the intuition behind k-means clustering!'}`;
     }
     if(kind === 'predict'){
       const st = MC.stats(payload.pts);
@@ -1899,7 +1904,7 @@
         gainHtml = parts.join('');
       }
 
-      const showFocusBar = teamEntries.length >= 2 && ['corr', 'line', 'mean', 'build', 'outlier', 'count', 'median', 'predict'].includes(kind);
+      const showFocusBar = teamEntries.length >= 2 && ['corr', 'line', 'mean', 'gravity', 'build', 'outlier', 'count', 'median', 'predict'].includes(kind);
       const focusBarHtml = showFocusBar ? `<div class="team-focus-bar" id="teamFocusBar">
         ${teamEntries.map(t => `<button type="button" class="team-focus-chip${t.id === MP.focusTeamId ? ' sel' : ''}" data-focus="${esc(t.id)}">
           <i class="mp-dot" style="background:${safeColor(t.color)};width:9px;height:9px"></i>${esc(String(t.name || '').slice(0, 12))}

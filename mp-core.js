@@ -42,7 +42,7 @@
     'Tukey', 'Nightingale', 'Laplace', 'Markov', 'Euler', 'Bernoulli'
   ];
 
-  const ALL_MODES = ['corr', 'line', 'mean', 'order', 'build', 'count', 'median', 'clusters', 'predict'];
+  const ALL_MODES = ['corr', 'line', 'mean', 'gravity', 'order', 'build', 'count', 'median', 'clusters', 'predict'];
 
   const DEFAULT_SETTINGS = {
     modes: [...ALL_MODES],
@@ -83,6 +83,31 @@
       sy: Math.sqrt(syy / Math.max(1, n - 1)),
       r, b, a: my - b * mx,
       sse: syy - (sxx > 1e-12 ? (sxy * sxy) / sxx : 0)
+    };
+  }
+
+  function weightedStats(pts){
+    const n = pts.length;
+    let W = 0, wx = 0, wy = 0, mx = 0, my = 0;
+    for(const q of pts){
+      const x = q[0], y = q[1], rad = q[2] > 0 ? q[2] : 1;
+      const m = rad * rad; // 2D area = mass proportional to radius squared
+      W += m; wx += m * x; wy += m * y;
+      mx += x; my += y;
+    }
+    if(W <= 1e-12) W = 1;
+    wx /= W; wy /= W; mx /= Math.max(1, n); my /= Math.max(1, n);
+    let vxx = 0, vyy = 0;
+    for(const q of pts){
+      const x = q[0], y = q[1], rad = q[2] > 0 ? q[2] : 1;
+      const m = rad * rad;
+      vxx += m * (x - wx) * (x - wx);
+      vyy += m * (y - wy) * (y - wy);
+    }
+    return {
+      n, wx, wy, mx, my, totalMass: W,
+      sx: Math.sqrt(vxx / W) || 1,
+      sy: Math.sqrt(vyy / W) || 1
     };
   }
 
@@ -281,6 +306,57 @@
       const xTarget = round3(v.xmin + (v.xmax - v.xmin) * frac);
       return { kind, diff, pts, xTarget };
     }
+    if(kind === 'gravity'){
+      const n = diff === 'easy'
+        ? Math.round(rand(4, 6, rng))
+        : diff === 'hard'
+          ? Math.round(rand(14, 21, rng))
+          : Math.round(rand(8, 13, rng));
+      let bestPts = null, bestShift = -1;
+      for(let attempt = 0; attempt < 24; attempt++){
+        const pts = [];
+        const bigCount = diff === 'easy' ? (rng() < 0.55 ? 1 : 2) : diff === 'hard' ? (1 + Math.floor(rng() * 3)) : (1 + Math.floor(rng() * 2));
+        // Anchor heavy circles on one side and lighter dots across the field for real mass contrast
+        const heavySide = rng() * Math.PI * 2;
+        const radii = [];
+        for(let i = 0; i < n; i++){
+          if(i < bigCount) radii.push(rand(2.8, 4.0, rng));
+          else if(diff === 'medium' && i < bigCount + 3) radii.push(rand(1.7, 2.5, rng));
+          else radii.push(rand(1.0, 1.45, rng));
+        }
+        for(let i = 0; i < n; i++){
+          const rad = radii[i];
+          let px = 50, py = 50;
+          for(let tr = 0; tr < 60; tr++){
+            if(i < bigCount){
+              const ang = heavySide + rand(-1.05, 1.05, rng);
+              const dist = rand(14, 34, rng);
+              px = clamp(50 + Math.cos(ang) * dist, 16, 84);
+              py = clamp(50 + Math.sin(ang) * dist, 16, 84);
+            } else {
+              const bias = diff === 'hard' && rng() < 0.72;
+              if(bias){
+                const ang = heavySide + Math.PI + rand(-1.25, 1.25, rng);
+                const dist = rand(10, 36, rng);
+                px = clamp(50 + Math.cos(ang) * dist, 12, 88);
+                py = clamp(50 + Math.sin(ang) * dist, 12, 88);
+              } else {
+                px = rand(12, 88, rng);
+                py = rand(12, 88, rng);
+              }
+            }
+            const ok = pts.every(([ox, oy, orad]) => Math.hypot(px - ox, py - oy) >= (rad + orad) * 2.7 + 2);
+            if(ok) break;
+          }
+          pts.push([round2(px), round2(py), round2(rad)]);
+        }
+        const ws = weightedStats(pts);
+        const shift = Math.hypot((ws.wx - ws.mx) / ws.sx, (ws.wy - ws.my) / ws.sy);
+        if(shift > bestShift){ bestShift = shift; bestPts = pts; }
+        if(shift >= 0.35) break;
+      }
+      return { kind, diff, pts: bestPts };
+    }
     if(kind === 'outlier'){
       const r = sgn(rng) * rand(0.35, 0.85, rng), z = genZ(50, r, rng), dir = sgn(rng);
       const xo = dir * rand(3.3, 4.3, rng), yo = -Math.sign(r) * dir * rand(1.3, 2.4, rng);
@@ -430,6 +506,17 @@
       return { valid: true, grade: gr, basePts, speedBonus: 0, err, y, summary: `err ${fmt(err)} σ` };
     }
 
+    if(kind === 'gravity'){
+      if(!Array.isArray(sub.g) || sub.g.length !== 2) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No target' };
+      const gx = Number(sub.g[0]), gy = Number(sub.g[1]);
+      if(!isFinite(gx) || !isFinite(gy)) return { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'No target' };
+      const ws = weightedStats(payload.pts);
+      const err = Math.hypot((gx - ws.wx) / ws.sx, (gy - ws.wy) / ws.sy);
+      const gr = err <= 0.15 + 1e-9 ? 'fine' : err <= 0.30 + 1e-9 ? 'close' : 'miss';
+      const basePts = curvePts(err, 0.15, 0.30, 0.80);
+      return { valid: true, grade: gr, basePts, speedBonus: 0, err, g: [gx, gy], summary: `dist ${fmt(err)} σ` };
+    }
+
     if(kind === 'outlier'){
       const sel = Number(sub.sel);
       if(!Number.isInteger(sel) || sel < 0 || sel >= payload.pts.length){
@@ -542,7 +629,7 @@
       const bMean = valid.reduce((s, m) => s + m.sc.b, 0) / k;
       sc = scoreSubmission(payload, { a: aMean, b: bMean }, avgElapsedMs, durationMs);
       sc.summary = `fused dist ${fmt(sc.err)} σ`;
-    } else if(kind === 'mean'){
+    } else if(kind === 'mean' || kind === 'gravity'){
       const xMean = valid.reduce((s, m) => s + m.sc.g[0], 0) / k;
       const yMean = valid.reduce((s, m) => s + m.sc.g[1], 0) / k;
       sc = scoreSubmission(payload, { g: [xMean, yMean] }, avgElapsedMs, durationMs);
@@ -665,7 +752,7 @@
       sc = { valid: false, grade: 'miss', basePts: 0, speedBonus: 0, err: Infinity, summary: 'Unknown' };
     }
 
-    const isContinuous = kind === 'corr' || kind === 'line' || kind === 'mean' || kind === 'build' || kind === 'count' || kind === 'median' || kind === 'predict' || kind === 'clusters';
+    const isContinuous = kind === 'corr' || kind === 'line' || kind === 'mean' || kind === 'gravity' || kind === 'build' || kind === 'count' || kind === 'median' || kind === 'predict' || kind === 'clusters';
     const crowdBoost = k >= 2 && isContinuous && isFinite(sc.err) && isFinite(avgMemberErr) && (sc.err + 0.005 < avgMemberErr);
 
     return { sc, avgElapsedMs, crowdBoost, avgMemberErr: isFinite(avgMemberErr) ? round3(avgMemberErr) : null };
@@ -803,6 +890,7 @@
     computeTeamConsensus,
     tallyTeamRound,
     stats,
+    weightedStats,
     viewOf,
     fmt
   };
