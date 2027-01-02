@@ -628,7 +628,7 @@
       const aMean = valid.reduce((s, m) => s + m.sc.a, 0) / k;
       const bMean = valid.reduce((s, m) => s + m.sc.b, 0) / k;
       sc = scoreSubmission(payload, { a: aMean, b: bMean }, avgElapsedMs, durationMs);
-      sc.summary = `fused dist ${fmt(sc.err)} σ`;
+      sc.summary = `avg dist ${fmt(sc.err)} σ`;
     } else if(kind === 'mean' || kind === 'gravity'){
       const xMean = valid.reduce((s, m) => s + m.sc.g[0], 0) / k;
       const yMean = valid.reduce((s, m) => s + m.sc.g[1], 0) / k;
@@ -663,7 +663,7 @@
       const cutMean = valid.reduce((s, m) => s + m.sc.cut, 0) / k;
       sc = scoreSubmission(payload, { cut: cutMean }, avgElapsedMs, durationMs);
       const p1 = Math.round(sc.frac * 100);
-      sc.summary = `fused ${p1}% / ${100 - p1}%`;
+      sc.summary = `avg ${p1}% / ${100 - p1}%`;
     } else if(kind === 'clusters'){
       // Average all teammates' picks continuously so (4, 3) and (4, 5) score symmetrically
       const kMean = valid.reduce((s, m) => s + m.sc.k, 0) / k;
@@ -717,7 +717,7 @@
     } else if(kind === 'predict'){
       const yMean = valid.reduce((s, m) => s + m.sc.y, 0) / k;
       sc = scoreSubmission(payload, { y: yMean }, avgElapsedMs, durationMs);
-      sc.summary = `fused err ${fmt(sc.err)} σ`;
+      sc.summary = `avg err ${fmt(sc.err)} σ`;
     } else if(kind === 'outlier'){
       // Average accuracy across teammates so mixed picks get fair partial credit instead of 0/100 coin flip
       const buckets = new Map();

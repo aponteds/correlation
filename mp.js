@@ -186,11 +186,11 @@
         <path d="M28 79L160 27" stroke="#4f9a3c" stroke-width="3.6" stroke-linecap="round"/>
         <rect x="194" y="10" width="98" height="40" rx="10" fill="#ffe0dc" stroke="#e2574c" stroke-width="2"/>
         <circle cx="213" cy="30" r="10.5" fill="#e2574c"/><path d="M213 24.5v5.5l3.8 2.2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
-        <text x="228" y="36" font-family="Caveat,cursive" font-size="19.5" font-weight="700" fill="#e2574c">5s TIC!</text>
+        <text x="228" y="36" font-family="Caveat,cursive" font-size="19.5" font-weight="700" fill="#e2574c">0:05</text>
         <rect x="194" y="58" width="98" height="42" rx="10" fill="#e8f1fd" stroke="#3f7fd6" stroke-width="2"/>
         <circle cx="214" cy="79" r="7" fill="#3f7fd6" stroke="#2b2a1f" stroke-width="1.6"/>
         <circle cx="229" cy="79" r="7" fill="#8b5cf6" stroke="#2b2a1f" stroke-width="1.6"/>
-        <text x="242" y="84" font-family="Caveat,cursive" font-size="18" font-weight="700" fill="#2b2a1f">Fuse!</text>
+        <text x="242" y="84" font-family="Caveat,cursive" font-size="18" font-weight="700" fill="#2b2a1f">avg</text>
         <rect x="304" y="10" width="110" height="90" rx="10" fill="#fff1a8" stroke="#2b2a1f" stroke-width="2"/>
         <rect x="316" y="64" width="24" height="28" rx="4" fill="#d8e9ff" stroke="#2b2a1f" stroke-width="1.8"/>
         <rect x="346" y="42" width="26" height="50" rx="4" fill="#ffd84d" stroke="#2b2a1f" stroke-width="1.8"/>
@@ -212,14 +212,14 @@
       <circle cx="98" cy="30" r="7.5" fill="#e8a33d" stroke="#2b2a1f" stroke-width="1.6"/>
       <rect x="194" y="10" width="98" height="42" rx="10" fill="#ffe0dc" stroke="#e2574c" stroke-width="2"/>
       <circle cx="213" cy="31" r="10.5" fill="#e2574c"/><path d="M213 25.5v5.5l3.8 2.2" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <text x="228" y="37" font-family="Caveat,cursive" font-size="19.5" font-weight="700" fill="#e2574c">5s TIC!</text>
+      <text x="228" y="37" font-family="Caveat,cursive" font-size="19.5" font-weight="700" fill="#e2574c">0:05</text>
       <rect x="194" y="58" width="98" height="42" rx="10" fill="#dff3d4" stroke="#4f9a3c" stroke-width="2"/>
       <text x="243" y="85" text-anchor="middle" font-family="Caveat,cursive" font-size="21" font-weight="700" fill="#4f7a3a">r = +0.92</text>
       <rect x="304" y="10" width="110" height="90" rx="10" fill="#fff1a8" stroke="#2b2a1f" stroke-width="2"/>
       <rect x="316" y="64" width="24" height="28" rx="4" fill="#d8e9ff" stroke="#2b2a1f" stroke-width="1.8"/>
       <rect x="346" y="42" width="26" height="50" rx="4" fill="#ffd84d" stroke="#2b2a1f" stroke-width="1.8"/>
       <rect x="378" y="72" width="24" height="20" rx="4" fill="#ffe0dc" stroke="#2b2a1f" stroke-width="1.8"/>
-      <text x="359" y="34" text-anchor="middle" font-family="Caveat,cursive" font-size="22" font-weight="700" fill="#e8a33d">👑 #1</text>
+      <text x="359" y="34" text-anchor="middle" font-family="Caveat,cursive" font-size="22" font-weight="700" fill="#e8a33d">#1</text>
     </svg>`;
   }
 
@@ -239,20 +239,20 @@
       badge.className = 'mp-pop-badge' + (isTeam ? ' team' : '');
       badge.innerHTML = `${G.ico(isTeam ? 'team' : 'users')} ${isTeam ? 'Live Team Mode' : 'Live Multiplayer'}`;
     }
-    if(title) title.textContent = isTeam ? 'Team up & fuse your guesses!' : 'Compete live with friends!';
+    if(title) title.textContent = isTeam ? 'Play as a team' : 'Play live with friends';
     if(sub) sub.textContent = isTeam
-      ? 'Create or join teams right in the lobby. Every teammate’s answer merges visually into one consensus score!'
-      : 'Share a 5-letter room code and race against the countdown clock on the exact same scatter plot.';
+      ? 'Create or join teams in the lobby. The team answer is the average of everyone’s guesses.'
+      : 'Share a 5-letter code. Everyone gets the same plot and the same timer.';
     if(hero) hero.innerHTML = buildMPPopupHeroSVG(isTeam);
     if(steps){
       const cards = isTeam ? [
         { ico: 'team', bg: '#e8f1fd', col: 'var(--blue)', t: '1. Pick a team', d: 'Up to 32 players & 12 teams. No login needed.' },
-        { ico: 'clock', bg: '#ffe0dc', col: 'var(--coral)', t: '2. Beat the clock', d: 'Live timer flashes & ticks tic-tac in the last 5s!' },
-        { ico: 'line', bg: '#dff3d4', col: 'var(--green)', t: '3. Watch fusion', d: 'Teammates’ lines & guesses merge into the team average.' }
+        { ico: 'clock', bg: '#ffe0dc', col: 'var(--coral)', t: '2. Beat the clock', d: 'The clock ticks in the last 5 seconds.' },
+        { ico: 'line', bg: '#dff3d4', col: 'var(--green)', t: '3. See the average', d: 'Each answer is shown next to the team average.' }
       ] : [
-        { ico: 'users', bg: '#dff3d4', col: 'var(--moss)', t: '1. Share code', d: 'Instant 5-letter room for up to 32 players — mobile & desktop.' },
-        { ico: 'clock', bg: '#ffe0dc', col: 'var(--coral)', t: '2. Beat the clock', d: 'Live timer flashes & ticks tic-tac in the last 5s!' },
-        { ico: 'trophy', bg: '#fff1a8', col: 'var(--orange)', t: '3. Compare & win', d: 'See everyone’s guesses side by side & climb the podium.' }
+        { ico: 'users', bg: '#dff3d4', col: 'var(--moss)', t: '1. Share code', d: '5-letter room, up to 32 players, phone or desktop.' },
+        { ico: 'clock', bg: '#ffe0dc', col: 'var(--coral)', t: '2. Beat the clock', d: 'The clock ticks in the last 5 seconds.' },
+        { ico: 'trophy', bg: '#fff1a8', col: 'var(--orange)', t: '3. Compare & win', d: 'See everyone’s answers and the podium.' }
       ];
       steps.innerHTML = cards.map(c => `
         <div class="mp-pop-step">
@@ -316,7 +316,7 @@
       const lblEl = $('#createRoomLbl');
       if(titleEl) titleEl.textContent = isTeam ? 'Host a team room' : 'Host a room';
       if(descEl) descEl.textContent = isTeam
-        ? 'Up to 32 players & 12 teams. Join or create teams right inside the lobby!'
+        ? 'Up to 32 players and 12 teams. Teams are set up in the lobby.'
         : 'Get a 5-letter code & invite link. Pick modes, rounds & timer.';
       if(lblEl) lblEl.textContent = isTeam ? 'Create team room' : 'Create room';
       const mpR = $('#mpRules'), tmR = $('#teamRules');
@@ -696,7 +696,7 @@
           score: 0, streak: 0, bestStreak: 0, fine: 0, hist: [],
           connected: true, spectating: joiningMidMatch
         });
-        G.toast(`${name} joined the room!`);
+        G.toast(`${name} joined`);
       } else {
         existing.name = name;
         existing.connected = true;
@@ -979,7 +979,7 @@
       const unassigned = connPlayers.filter(p => !p.teamId || !MP.teams.some(t => t.id === p.teamId));
       let html = '';
       if(!myTid && !spectatingWait){
-        html += `<div class="team-unassigned"><b>Choose a team</b> below or create your own!</div>`;
+        html += `<div class="team-unassigned"><b>Choose a team</b> below or create your own.</div>`;
       } else if(unassigned.length){
         html += `<div class="team-unassigned">Choosing team: ${unassigned.map(p => esc(p.name)).join(', ')}</div>`;
       }
@@ -999,7 +999,7 @@
                 <span>${esc(p.name)}${me ? ' (you)' : ''}</span>${crown}${kick}
               </span>`;
             }).join('')
-          : `<span class="muted" style="font-size:12px">Empty — tap Join!</span>`;
+          : `<span class="muted" style="font-size:12px">Empty</span>`;
         return `<div class="team-card${mine ? ' mine' : ''}" style="border-color:${mine ? esc(t.color) : 'var(--ink)'}">
           <div class="team-card-head">
             <span class="mp-dot lg" style="background:${esc(t.color)}"></span>
@@ -1103,10 +1103,10 @@
     // Footer actions
     const foot = $('#lobbyActions');
     if(spectatingWait){
-      foot.innerHTML = `<div class="mp-wait-note">${G.ico('clock')} Match in progress (Round ${MP.roundIdx + 1}/${MP.totalRounds}). You’ll automatically join on the next round!</div>`;
+      foot.innerHTML = `<div class="mp-wait-note">${G.ico('clock')} Match in progress (Round ${MP.roundIdx + 1}/${MP.totalRounds}). You’ll join next round.</div>`;
     } else if(isHost){
       const enough = connPlayers.length >= 2;
-      const startLbl = isTeam ? 'Start team match!' : 'Start match!';
+      const startLbl = isTeam ? 'Start team match' : 'Start match';
       foot.innerHTML = `
         <button id="startMatchBtn" class="btn primary wide" ${enough ? '' : 'disabled'}>
           ${enough ? `${startLbl} ${G.ico('play')}` : 'Waiting for friends to join…'}
@@ -1602,47 +1602,47 @@
     if(kind === 'line'){
       const st = MC.stats(payload.pts);
       return isTeam
-        ? `Dashed lines are each teammate’s fit; the bold line is their fused team average! True slope is r·(sy/sx) = ${MC.fmt(st.r)} × ${MC.fmt(st.sy / st.sx)} = ${MC.fmt(st.b)}. Tap any team to inspect its fusion.`
+        ? `Dashed lines are each teammate’s fit; the bold line is the team average. True slope is r·(sy/sx) = ${MC.fmt(st.r)} × ${MC.fmt(st.sy / st.sx)} = ${MC.fmt(st.b)}. Tap a team to see its lines.`
         : `The least-squares line passes through (x̄, ȳ) with slope r·(sy/sx) = ${MC.fmt(st.r)} × ${MC.fmt(st.sy / st.sx)} = ${MC.fmt(st.b)}. Every player’s fitted line is drawn above in their color.`;
     }
     if(kind === 'mean'){
       return isTeam
-        ? 'Each teammate’s dot pulls into the bold Team Average target! Averaging cancels out individual errors around the true green mean.'
+        ? 'The bold target is the team average of everyone’s dots. Averaging tends to cancel out individual errors around the true mean (green).'
         : (payload.skew
-          ? 'An asymmetric distribution: the long tail pulls the mean (green) away from the densest cluster and median (gray). Compare everyone’s targets above!'
-          : 'A symmetric distribution: the mean lies right at the center of the ellipse. Compare everyone’s targets above!');
+          ? 'An asymmetric distribution: the long tail pulls the mean (green) away from the densest cluster and median (gray).'
+          : 'A symmetric distribution: the mean lies right at the center of the ellipse.');
     }
     if(kind === 'gravity'){
       return isTeam
-        ? 'Each circle’s weight grows with its area (radius²), so a 2× wider circle pulls 4× harder! Teammates’ pins fuse into the bold team center of mass.'
-        : 'Each circle’s weight grows with its area (radius²) — a circle twice as wide is 4× heavier! Compare the true center of gravity (green) against the unweighted mean (gray).';
+        ? 'Each circle’s weight grows with its area (radius²), so a circle twice as wide weighs 4×. The bold pin is the team average.'
+        : 'Each circle’s weight grows with its area (radius²), so a circle twice as wide weighs 4×. Compare the true center of gravity (green) against the unweighted mean (gray).';
     }
     if(kind === 'build'){
       return isTeam
-        ? `Target was r = ${MC.fmt(payload.target)}. Tap a team to see everyone’s clouds & lines fuse, or tap any teammate to inspect their individual plot!`
-        : `Target was r = ${MC.fmt(payload.target)}. Tap any player below to inspect the scatter plot they drew!`;
+        ? `Target was r = ${MC.fmt(payload.target)}. Tap a team or a teammate to see their plots.`
+        : `Target was r = ${MC.fmt(payload.target)}. Tap a player below to see the plot they drew.`;
     }
     if(kind === 'count'){
       const n = payload.pts.length;
       return isTeam
-        ? `There were exactly ${n} points! Averaging a team’s count estimates demonstrates the classic “wisdom of the crowd” (jellybean-jar effect).`
-        : `There were exactly ${n} points on the plot. Dense clouds often trick our eyes into underestimating — compare everyone’s guesses above!`;
+        ? `There were exactly ${n} points. Averaging several estimates usually beats most individual guesses (the jellybean-jar effect).`
+        : `There were exactly ${n} points on the plot. Dense clouds usually get underestimated.`;
     }
     if(kind === 'median'){
       const dir = payload.axis === 'y' ? 'horizontal' : 'vertical';
       return isTeam
-        ? `The green ${dir} line splits the ${payload.pts.length} points 50/50. Watch each teammate’s slice fuse into the team average!`
-        : `The green ${dir} line is the true 50/50 median (orange dashed = mean). Compare every player’s slice on the plot above!`;
+        ? `The green ${dir} line splits the ${payload.pts.length} points 50/50. The bold line is the team average.`
+        : `The green ${dir} line is the true 50/50 median (orange dashed = mean).`;
     }
     if(kind === 'clusters'){
-      return `There were ${payload.k} distinct Gaussian clusters (revealed in color above with dashed halos). ${isTeam ? 'Team consensus averages teammates’ picks.' : 'Spotting groups by eye is the intuition behind k-means clustering!'}`;
+      return `There were ${payload.k} distinct Gaussian clusters (revealed in color above with dashed halos). ${isTeam ? 'Team consensus averages teammates’ picks.' : 'Spotting groups by eye is the idea behind k-means clustering.'}`;
     }
     if(kind === 'predict'){
       const st = MC.stats(payload.pts);
       const yTrue = st.a + st.b * payload.xTarget;
       return isTeam
-        ? `The regression prediction at x* was ŷ = ${MC.fmt(yTrue, 1)} (r = ${MC.fmt(st.r)}). Teammates’ pins fuse along the rail into the bold team forecast!`
-        : `The regression prediction at x* was ŷ = ${MC.fmt(yTrue, 1)} (r = ${MC.fmt(st.r)}). Compare everyone’s forecast pins along the target rail!`;
+        ? `The regression prediction at x* was ŷ = ${MC.fmt(yTrue, 1)} (r = ${MC.fmt(st.r)}). The bold pin is the team average.`
+        : `The regression prediction at x* was ŷ = ${MC.fmt(yTrue, 1)} (r = ${MC.fmt(st.r)}). Everyone’s pins are shown on the rail.`;
     }
     if(kind === 'order'){
       const rs = payload.sets.map(pts => MC.stats(pts).r).sort((a, b) => a - b);
@@ -1704,7 +1704,7 @@
     let subNote = '';
 
     if(focus){
-      headLabel = `${esc(focus.name)} fusion on the r scale`;
+      headLabel = `${esc(focus.name)}: team average on the r scale`;
       const mems = (focus.members || []).filter(m => m.valid && typeof m.g === 'number');
       if(mems.length >= 2){
         const xs = mems.map(m => pct(m.g));
@@ -1812,7 +1812,7 @@
     const items = [];
     let fuseBarHtml = '', headLabel = 'All teams’ count averages', subNote = '';
     if(focus){
-      headLabel = `${esc(focus.name)} count fusion`;
+      headLabel = `${esc(focus.name)}: team average count`;
       const mems = (focus.members || []).filter(m => m.valid && typeof m.g === 'number');
       if(mems.length >= 2){
         const xs = mems.map(m => pct(m.g));
@@ -1901,7 +1901,7 @@
         const parts = [`<span>${G.ico('coin', 'color:#e8a33d')}+${safeInt(myTeam.gained)} team pts</span>`];
         if(safeInt(myTeam.bestBonus) > 0) parts.push(`<span style="color:var(--orange)">${G.ico('crown')}+${safeInt(myTeam.bestBonus)} sharpest</span>`);
         if(safeInt(myTeam.streakBonus) > 0) parts.push(`<span style="color:var(--coral)">${G.ico('fire')}+${safeInt(myTeam.streakBonus)} streak</span>`);
-        if(myTeam.crowdBoost) parts.push(`<span class="crowd-pill">✨ Crowd boost!</span>`);
+        if(myTeam.crowdBoost) parts.push(`<span class="crowd-pill">Crowd boost</span>`);
         gainHtml = parts.join('');
       }
 
@@ -1929,7 +1929,7 @@
           const isFocused = t.id === MP.focusTeamId;
           const tGrade = safeGrade(t.grade);
           const crown = safeInt(t.bestBonus) > 0 ? `<span class="mp-crown" title="Sharpest team">${G.ico('crown')}</span>` : '';
-          const boost = t.crowdBoost ? `<span class="crowd-pill" title="Team average beat average individual error">✨ avg</span>` : '';
+          const boost = t.crowdBoost ? `<span class="crowd-pill" title="Team average beat average individual error">avg</span>` : '';
           const memRows = (t.members || []).map(m => {
             const isMe = m.id === MP.myId;
             const prevCls = canPreviewBuild && m.valid && m.pts ? ' previewable' : '';
@@ -2010,7 +2010,7 @@
       if(myTeam && G.sfx) G.sfx.grade(grade);
       if(myTeam && (grade === 'fine' || safeInt(myTeam.bestBonus) > 0)){
         G.confetti(80);
-        if(G.floatBadge) G.floatBadge(safeInt(myTeam.bestBonus) > 0 ? `+${safeInt(myTeam.gained)} pts 👑 Sharpest!` : `+${safeInt(myTeam.gained)} team pts!`, '#4f9a3c');
+        if(G.floatBadge) G.floatBadge(safeInt(myTeam.bestBonus) > 0 ? `+${safeInt(myTeam.gained)} pts · sharpest` : `+${safeInt(myTeam.gained)} team pts`, '#4f9a3c');
       } else if(myTeam && grade === 'close'){
         if(G.floatBadge) G.floatBadge(`So close! +${safeInt(myTeam.gained)} pts`, '#e8a33d');
       } else if(myTeam && grade === 'miss'){
@@ -2096,7 +2096,7 @@
       if(myEntry && G.sfx) G.sfx.grade(grade);
       if(myEntry && (grade === 'fine' || safeInt(myEntry.bestBonus) > 0)){
         G.confetti(80);
-        if(G.floatBadge) G.floatBadge(safeInt(myEntry.bestBonus) > 0 ? `+${safeInt(myEntry.gained)} pts 👑 Sharpest!` : `+${safeInt(myEntry.gained)} pts!`, '#4f9a3c');
+        if(G.floatBadge) G.floatBadge(safeInt(myEntry.bestBonus) > 0 ? `+${safeInt(myEntry.gained)} pts · sharpest` : `+${safeInt(myEntry.gained)} pts`, '#4f9a3c');
       } else if(myEntry && grade === 'close'){
         if(G.floatBadge) G.floatBadge(`So close! +${safeInt(myEntry.gained)} pts`, '#e8a33d');
       } else if(myEntry && grade === 'miss'){
@@ -2217,9 +2217,9 @@
     const lines = (msg.standings || []).map((p, i) =>
       `${medals[i] || (i + 1) + '.'} ${p.name}: ${p.score} pts ${histStr(p.hist)}`
     );
-    const text = `📈 Guess the Correlation — ${isTeam ? 'Team Mode' : 'Multiplayer'} (${G.DIFFS[msg.diff || 'medium'].name}, ${msg.totalRounds} rounds)\n${lines.join('\n')}\nThink your team has sharper eyes?`;
+    const text = `📈 Guess the Correlation — ${isTeam ? 'Team Mode' : 'Multiplayer'} (${G.DIFFS[msg.diff || 'medium'].name}, ${msg.totalRounds} rounds)\n${lines.join('\n')}`;
     try{ if(navigator.share){ await navigator.share({ text }); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
-    try{ await navigator.clipboard.writeText(text); G.toast('Match results copied!'); return; }catch(e){}
+    try{ await navigator.clipboard.writeText(text); G.toast('Results copied'); return; }catch(e){}
     G.toast('Could not copy');
   }
 
@@ -2299,13 +2299,13 @@
     const ltT = $('#lobbyTabTeams'), ltS = $('#lobbyTabSettings');
     if(ltT) ltT.onclick = () => setLobbyMobTab('teams');
     if(ltS) ltS.onclick = () => setLobbyMobTab('settings');
-    $('#copyCodeBtn').onclick = () => copyText(MP.code, `Copied code ${MP.code}!`);
+    $('#copyCodeBtn').onclick = () => copyText(MP.code, `Code ${MP.code} copied`);
     $('#copyLinkBtn').onclick = async () => {
       const url = inviteUrl(MP.code);
       if(navigator.share){
         try{ await navigator.share({ title: 'Guess the Correlation', text: `Join my ${MP.teamMode ? 'team ' : ''}room (${MP.code})!`, url }); return; }catch(e){ if(e && e.name === 'AbortError') return; }
       }
-      copyText(url, 'Invite link copied!');
+      copyText(url, 'Invite link copied');
     };
     $('#mpLeaveBtn').onclick = () => {
       if(MP.phase === 'play' || MP.phase === 'reveal'){
@@ -2330,7 +2330,7 @@
         setMenuTab('mp', { skipPopup: true });
         $('#roomCodeIn').value = roomParam;
         syncJoinCTA();
-        G.toast(`Ready to join room ${roomParam}!`);
+        G.toast(`Joining room ${roomParam}`);
         setTimeout(() => $('#joinRoomBtn').focus(), 120);
       }
     }catch(e){}

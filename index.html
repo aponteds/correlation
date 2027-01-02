@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Train your eye with scatter plots — solo or live peer-to-peer multiplayer with up to 8 friends. No formulas (well, almost).">
+<meta name="description" content="Train your eye with scatter plots, solo or in a live room with friends. No formulas (well, almost).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guess the Correlation — Solo & Live Multiplayer">
-<meta property="og:description" content="Train your eye with scatter plots. Compete live with friends in real-time rooms — no login needed.">
+<meta property="og:title" content="Guess the Correlation">
+<meta property="og:description" content="Train your eye with scatter plots. Play solo or in a live room with friends. No login.">
 <meta property="og:url" content="https://correlation-d458.netlify.app/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1a8' stroke='%232b2a1f' stroke-width='2'/%3E%3Cpath d='M6 6v20h20' fill='none' stroke='%232b2a1f' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M8 23L25 8' stroke='%234f9a3c' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='20' r='2' fill='%233f7fd6'/%3E%3Ccircle cx='15' cy='16' r='2' fill='%233f7fd6'/%3E%3Ccircle cx='19' cy='14' r='2' fill='%233f7fd6'/%3E%3Ccircle cx='23' cy='10' r='2' fill='%233f7fd6'/%3E%3C/svg%3E">
@@ -735,7 +735,7 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
           <p id="diffHint" class="hint"></p>
         </div>
         <div id="diffSeg" class="seg"></div>
-        <button id="playBtn" class="btn primary wide">Let’s play! <span class="ico" data-i="play"></span></button>
+        <button id="playBtn" class="btn primary wide">Play <span class="ico" data-i="play"></span></button>
       </div>
       <div class="menu-side">
         <div class="rules tape" id="soloRules">
@@ -793,20 +793,20 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
         <div class="rules tape" id="mpRules">
           <h3>How multiplayer works</h3>
           <ul>
-            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>32 players</b> via peer-to-peer rooms. No login needed.</span></li>
-            <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone sees the <b>exact same scatter plot</b> at the same time before the timer runs out.</span></li>
-            <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round based on accuracy, plus <b>+15 sharpest</b> &amp; <b>+10 streak</b> bonuses.</span></li>
-            <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>Compare everyone’s guesses, lines, targets &amp; drawn plots together after each round!</span></li>
+            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Up to <b>32 players</b> per room. No login.</span></li>
+            <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone gets <b>the same plot</b> and the same timer.</span></li>
+            <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round for accuracy, <b>+15</b> for the closest guess, <b>+10</b> for a streak.</span></li>
+            <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>After each round you see everyone’s answers on the same plot.</span></li>
           </ul>
         </div>
 
         <div class="rules tape" id="teamRules" style="display:none">
           <h3>How team mode works</h3>
           <ul>
-            <li><span class="ico" data-i="team" style="color:var(--blue)"></span><span>Join an existing team or <b>create your own</b> inside the room — up to <b>12 teams &amp; 32 players</b> at once!</span></li>
-            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Every teammate answers independently, then your team’s guesses <b>average &amp; fuse</b> into one consensus answer.</span></li>
-            <li><span class="ico" data-i="line" style="color:var(--orange)"></span><span>Watch each teammate’s <b>individual line or guess visually merge</b> into the team average on reveal!</span></li>
-            <li><span class="ico" data-i="trophy" style="color:var(--green)"></span><span>Teams accumulate points every round (+15 sharpest team &amp; +10 streak) to win the <b>Team Podium</b>.</span></li>
+            <li><span class="ico" data-i="team" style="color:var(--blue)"></span><span>Join a team or <b>create your own</b> in the lobby. Up to <b>12 teams</b> and <b>32 players</b>.</span></li>
+            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Everyone answers on their own. The team answer is the <b>average</b> of your guesses.</span></li>
+            <li><span class="ico" data-i="line" style="color:var(--orange)"></span><span>On reveal you see each teammate’s answer next to the team average.</span></li>
+            <li><span class="ico" data-i="trophy" style="color:var(--green)"></span><span>Teams add up points each round: <b>+15</b> for the closest team, <b>+10</b> for a streak.</span></li>
           </ul>
         </div>
 
@@ -949,8 +949,8 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
   <div class="modal-card mp-popup-card tape" role="dialog" aria-modal="true" aria-labelledby="mpPopTitle">
     <button type="button" id="mpPopClose" class="icon-btn modal-close" aria-label="Close"><span class="ico" data-i="cross"></span></button>
     <div id="mpPopBadge" class="mp-pop-badge"><span class="ico" data-i="users"></span> Live Multiplayer</div>
-    <h2 id="mpPopTitle" class="mp-pop-title">Compete live with friends!</h2>
-    <p id="mpPopSub" class="mp-pop-sub">Same scatter plot, live countdown clock, and side-by-side visual reveals — no account needed.</p>
+    <h2 id="mpPopTitle" class="mp-pop-title">Play live with friends</h2>
+    <p id="mpPopSub" class="mp-pop-sub">Share a 5-letter code. Everyone gets the same plot and the same timer.</p>
     <div class="mp-pop-hero" id="mpPopHero" aria-hidden="true"></div>
     <div class="mp-pop-steps" id="mpPopSteps"></div>
     <div class="mp-pop-actions">
@@ -1326,13 +1326,13 @@ const MODES={
   gravity:{name:'Gravity',icon:'gravity',color:'#db2777',desc:'Center of mass (weight ∝ r²).'},
   order:{name:'Rank',icon:'order',color:'#e2574c',desc:'Order 4 plots by r.'},
   build:{name:'Build',icon:'build',color:'#0d9488',desc:'Draw a plot with target r.'},
-  count:{name:'Point Count',icon:'count',color:'#7c5ce6',desc:'Tons of dots — how many?'},
+  count:{name:'Point Count',icon:'count',color:'#7c5ce6',desc:'How many dots?'},
   median:{name:'Split 50/50',icon:'median',color:'#d946ef',desc:'Slice the cloud in half.'},
   clusters:{name:'Clusters',icon:'clusters',color:'#d97706',desc:'Spot the hidden groups.'},
   predict:{name:'Predict Y',icon:'predict',color:'#0284c7',desc:'Forecast y on the rail.'}
 };
 const SOLO_MODES={
-  mix:{name:'Random Mix',icon:'mix',color:'#4f7a3a',desc:'All 10 challenges shuffled — beat your high score!'},
+  mix:{name:'Random Mix',icon:'mix',color:'#4f7a3a',desc:'All 10 challenges, shuffled. Chase your high score.'},
   ...MODES
 };
 const DIFFS={easy:{name:'Easy',n:1,hint:'Clear patterns: |r| above 0.75 or below 0.25.'},
@@ -1476,7 +1476,7 @@ line(R){
     if(Math.sign(L.b)!==Math.sign(st.b)&&Math.abs(st.r)>.15)tip='Your line went the wrong way: check which way the points trend.';
     else if(Math.abs(L.b)>Math.abs(st.b)*1.15)tip='Your line was too steep. A common mistake is following the ellipse axis (gray) instead of the regression line, which is flatter because |r| < 1. This is regression toward the mean.';
     else if(Math.abs(L.b)<Math.abs(st.b)*.85)tip='Your line was too flat: the points showed a stronger trend.';
-    else tip='Excellent slope!';
+    else tip='Good slope.';
     resolve({grade:grade(d,.12,.25),
       rows:[['Your slope',fmt(L.b)],['Actual slope',fmt(st.b),'g'],['Distance between lines',fmt(d)+' σ'],['Your squared residuals / minimum',`${fmtInt(sseOf(L))} / ${fmtInt(st.sse)}`]],
       legend:[[COL.user,'your line'],[COL.green,'least squares'],[COL.muted,'ellipse axis']],
@@ -1654,7 +1654,7 @@ gravity(R){
   }
   const ws=wStats(pts);
   const p=mkPlot($('#stage'),true,true);p.view={xmin:0,xmax:100,ymin:0,ymax:100};R.plots=[p];R.g=null;
-  say('gravity','Find the <b>center of gravity</b>! Bigger circles are heavier (mass grows with <b>area = radius²</b>). Tap or drag your pin.');
+  say('gravity','Find the <b>center of gravity</b>. Bigger circles are heavier (mass grows with <b>area = radius²</b>). Tap or drag your pin.');
   $('#controls').innerHTML=`<button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
   let drag=false;
   p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();const q=p.pos(e);R.g=[q.x,q.y];drag=true;p.addRipple(q.x,q.y,'#db2777');SFX.pop(1.0);try{p.c.setPointerCapture(e.pointerId)}catch(_){};$('#sub').disabled=false;render()};
@@ -1797,7 +1797,7 @@ count(R){
   const order=[...pts].sort((a,b)=>a[0]-b[0]);
   const p=mkPlot($('#stage'),false,true);p.view=viewOf(pts,.08);R.plots=[p];
   const sMax=Math.max(450,Math.ceil(N/50)*50+50);
-  say('count','How many <b>points</b> are in this cloud? Don’t count one by one — estimate the total by eye!');
+  say('count','How many <b>points</b> are in this cloud? Estimate by eye, don’t count them one by one.');
   $('#controls').innerHTML=`<div class="r-meter-head"><span style="font-size:12.5px;color:var(--ink2)">Slide or type your count</span><span id="cPill" class="r-meter-pill">~150 pts · Medium cloud</span></div>
     <div class="slider-wrap"><span>20</span><input type="range" id="cs" class="r-slider count-slider" min="20" max="${sMax}" step="5" value="150" aria-label="Estimated point count"><span>${sMax}</span></div>
     <div class="row"><input id="ci" class="num" type="text" inputmode="numeric" placeholder="N = ?" autocomplete="off" aria-label="Your count estimate">
@@ -1823,9 +1823,9 @@ count(R){
     const diff=Math.abs(g-N),rel=diff/Math.max(1,N);
     const gr=(rel<=.08+1e-9||diff<=3)?'fine':(rel<=.18+1e-9||diff<=7)?'close':'miss';
     const bias=g<N?'Humans almost always underestimate dense point clouds (a classic perceptual bias called numerosity underestimation).'
-      :g>N?'You overestimated! Clustered dots can look like more when spread unevenly across the frame.'
-      :'Exact bullseye! Incredible numerosity intuition!';
-    resolve({grade:gr,okLabel:diff===0?'Exact count!':'Eagle counter!',
+      :g>N?'You overestimated. Unevenly spread dots can look like more than they are.'
+      :'Exactly right.';
+    resolve({grade:gr,okLabel:diff===0?'Exact count!':'Good estimate',
       rows:[['Your estimate',String(g)],['Actual count',String(N),'g'],['Difference',`${g>=N?'+':'−'}${diff} (${fmt(rel*100,1)}%)`]],
       text:`There were exactly ${N} points on the plot. ${bias}`});
   };
@@ -1883,13 +1883,13 @@ median(R){
   const p=mkPlot($('#stage'),true,true);p.view=viewOf(pts,.08);R.plots=[p];R.cut=null;
   const dirWord=axis==='x'?'vertical':'horizontal';
   const sideA=axis==='x'?'left':'below',sideB=axis==='x'?'right':'above';
-  say('median',`Drag a <b>${dirWord} cut</b> to slice the cloud into <b>50% ${sideA}</b> and <b>50% ${sideB}</b> (the median!).`);
+  say('median',`Drag a <b>${dirWord} cut</b> to slice the cloud into <b>50% ${sideA}</b> and <b>50% ${sideB}</b> (the median).`);
   $('#controls').innerHTML=`<div class="live" id="live">${ico('median',`color:#d946ef`)} Tap or drag on the plot to place your ${dirWord} slice</div>
     <button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
   const fracOf=cut=>{let b=0;for(const v of vals){if(v<cut)b+=1;else if(v===cut)b+=.5}return b/vals.length};
   let drag=false;
   const setCut=e=>{const q=p.pos(e);R.cut=ax===0?q.x:q.y;$('#sub').disabled=false;
-    $('#live').innerHTML=`${ico('median',`color:#d946ef`)} ${axis.toUpperCase()} slice placed — drag to fine-tune for a 50/50 split!`;render()};
+    $('#live').innerHTML=`${ico('median',`color:#d946ef`)} ${axis.toUpperCase()} slice placed. Drag to adjust.`;render()};
   p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();drag=true;setCut(e);p.addRipple(ax===0?R.cut:(p.view.xmin+p.view.xmax)/2,ax===1?R.cut:(p.view.ymin+p.view.ymax)/2,'#d946ef');SFX.pop(1.05);try{p.c.setPointerCapture(e.pointerId)}catch(_){}};
   p.c.onpointermove=e=>{if(!drag||R.locked)return;setCut(e)};
   p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
@@ -2067,7 +2067,7 @@ predict(R){
     <button class="btn primary" id="sub" disabled>${ico('check')}${R.mp?'Lock in':'Check'}</button>`;
   let drag=false;
   const setY=e=>{const q=p.pos(e);R.yPick=q.y;$('#sub').disabled=false;
-    $('#live').innerHTML=`${ico('predict',`color:#0284c7`)} Predicted ŷ = <b>${fmt(R.yPick,1)}</b> — drag up/down to fine-tune`;render()};
+    $('#live').innerHTML=`${ico('predict',`color:#0284c7`)} Predicted ŷ = <b>${fmt(R.yPick,1)}</b>. Drag up or down to adjust.`;render()};
   p.c.onpointerdown=e=>{if(S.phase!=='play'||R.locked)return;e.preventDefault();drag=true;setY(e);p.addRipple(xTarget,R.yPick,'#0284c7');SFX.pop(1.06);try{p.c.setPointerCapture(e.pointerId)}catch(_){}};
   p.c.onpointermove=e=>{if(!drag||R.locked)return;setY(e)};
   p.c.onpointerup=p.c.onpointercancel=()=>{drag=false};
@@ -2075,7 +2075,7 @@ predict(R){
   $('#sub').onclick=()=>{if(R.yPick===null)return;
     if(R.onSubmit){R.onSubmit({y:R.yPick});return}
     const err=Math.abs(R.yPick-yTrue)/Math.max(1e-6,st.sy);
-    resolve({grade:grade(err,.18,.36),okLabel:'Bullseye forecast!',
+    resolve({grade:grade(err,.18,.36),okLabel:'Good forecast',
       rows:[['Your prediction ŷ',fmt(R.yPick,1)],['Regression prediction',fmt(yTrue,1),'g'],['Vertical error',fmt(err)+' σ']],
       legend:[[COL.green,'regression line & band'],[COL.user,'your forecast']],
       text:`The regression forecast at x* = ${fmt(xTarget,1)} is ŷ = ${fmt(yTrue,1)}. Remember regression toward the mean: when |r| < 1 (${fmt(st.r)}), predictions away from the center stay slightly closer to ȳ than the naive diagonal.`});
@@ -2453,7 +2453,7 @@ function resolve(res){
   }
   S.hist.push(res.grade);
   const old=HS[S.mode]||0;
-  if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`🏆 New high score in ${SOLO_MODES[S.mode].name}!`),700)}}
+  if(S.byMode[S.mode]>old){HS[S.mode]=S.byMode[S.mode];saveHS();if(old>0&&!S.notified[S.mode]){S.notified[S.mode]=true;setTimeout(()=>toast(`New high score in ${SOLO_MODES[S.mode].name}`),700)}}
   lockControls();
   $('#game').classList.add('in-feedback');
   stageGlow(res.grade);
@@ -2477,7 +2477,7 @@ function resolve(res){
   $('#next').onclick=next;
   hud(['#coins','#lives']);chips();
   requestAnimationFrame(resizePlots);
-  if(res.grade==='fine'){confetti();floatBadge(mult>1?`+${coins} coins 🔥 ×2!`:`+${coins} coins!`,COL.green)}
+  if(res.grade==='fine'){confetti();floatBadge(mult>1?`+${coins} coins ×2`:`+${coins} coins`,COL.green)}
   else if(res.grade==='close'){floatBadge(`So close! +${coins}`,COL.mean)}
   else{shake($('#stage'));floatBadge('−1 life',COL.coral)}
 }
@@ -2524,7 +2524,7 @@ function exitToMenu(){S.phase='menu';S.cur=null;setMPChrome(false);showScreen('m
 function histEmoji(){return S.hist.slice(-40).map(g=>g==='fine'?'🟩':g==='close'?'🟨':'🟥').join('')}
 function shareText(){
   const played=Object.keys(SOLO_MODES).filter(k=>S.byMode[k]!==undefined).map(k=>`${SOLO_MODES[k].name} ${S.byMode[k]}`).join(', ');
-  return `📈 Guess the Correlation (${DIFFS[S.diff].name})\n🪙 ${S.coins} coins in ${S.round} rounds, 🔥 best streak ${S.best}\n${histEmoji()}\nModes: ${played}\nCan you beat my scatter-plot skills?`;
+  return `📈 Guess the Correlation (${DIFFS[S.diff].name})\n🪙 ${S.coins} coins in ${S.round} rounds, 🔥 best streak ${S.best}\n${histEmoji()}\nModes: ${played}\nCan you beat it?`;
 }
 async function share(){
   const t=shareText();
