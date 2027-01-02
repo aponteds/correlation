@@ -131,12 +131,8 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(32px,9.5vw,50px);line
 .retro-unit.games .retro-d{color:#ffd84d;text-shadow:0 0 6px rgba(255,216,77,.5)}
 .retro-d.bump{animation:retroFlip .32s ease}
 @keyframes retroFlip{0%{transform:scaleY(.35);filter:brightness(1.5)}100%{transform:scaleY(1);filter:none}}
-@media (max-width:460px){
-  .retro-foot{gap:4px 8px}
-  .retro-unit{padding:2px 5px 2px 6px;gap:4px}
-  .retro-lbl{font-size:8.5px}
-  .retro-d{width:12.5px;height:16.5px;font-size:11px}
-  .retro-foot .sign{display:none}
+@media (max-width:739px),(max-height:539px){
+  .retro-foot{display:none}
 }
 
 /* Modals (Rules & Multiplayer Popup) */
