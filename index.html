@@ -117,23 +117,18 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(32px,9.5vw,50px);line
 .rules ul{list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.35}
 .rules li{display:flex;gap:8px;align-items:flex-start}
 .rules li .ico{margin-top:1px;font-size:16px}
-.menu-panel > .rules{display:none}
+.menu-panel > .menu-side{display:none}
 .sign{text-align:center;font-family:var(--hand);font-size:15px;color:var(--muted);margin-top:0;flex:none;line-height:1.1}
 
-/* Retro mechanical / LED hit & games counters */
-.retro-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;flex:none;padding-top:0}
-.retro-bar{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
-.retro-unit{display:inline-flex;align-items:center;gap:5px;padding:2px 6px 2px 7px;background:#23221c;border:2px solid var(--ink);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),2px 2px 0 rgba(43,42,31,.24);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Courier New",monospace}
-.retro-lbl{font-size:9.5px;font-weight:700;letter-spacing:.11em;color:#bfb9a4;text-transform:uppercase;line-height:1}
+/* Retro mechanical / LED games counter (shown under How it works on desktop) */
+.retro-side{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:100%}
+.retro-unit{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 9px;background:#23221c;border:2px solid var(--ink);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),2px 2px 0 rgba(43,42,31,.24);font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Courier New",monospace}
+.retro-lbl{font-size:10px;font-weight:700;letter-spacing:.11em;color:#bfb9a4;text-transform:uppercase;line-height:1}
 .retro-digits{display:inline-flex;gap:2px}
-.retro-d{position:relative;display:inline-grid;place-items:center;width:14px;height:18px;background:linear-gradient(180deg,#11110e 0%,#1c1b16 49%,#0e0e0b 51%,#181713 100%);border:1px solid #3f3d33;border-radius:3px;font-style:normal;font-size:12px;font-weight:700;line-height:1;box-shadow:inset 0 1px 2px rgba(0,0,0,.75);color:#7df990;text-shadow:0 0 6px rgba(125,249,144,.55)}
+.retro-d{position:relative;display:inline-grid;place-items:center;width:15px;height:20px;background:linear-gradient(180deg,#11110e 0%,#1c1b16 49%,#0e0e0b 51%,#181713 100%);border:1px solid #3f3d33;border-radius:3px;font-style:normal;font-size:13px;font-weight:700;line-height:1;box-shadow:inset 0 1px 2px rgba(0,0,0,.75);color:#ffd84d;text-shadow:0 0 6px rgba(255,216,77,.5)}
 .retro-d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.62);pointer-events:none}
-.retro-unit.games .retro-d{color:#ffd84d;text-shadow:0 0 6px rgba(255,216,77,.5)}
 .retro-d.bump{animation:retroFlip .32s ease}
 @keyframes retroFlip{0%{transform:scaleY(.35);filter:brightness(1.5)}100%{transform:scaleY(1);filter:none}}
-@media (max-width:739px),(max-height:539px){
-  .retro-foot{display:none}
-}
 
 /* Modals (Rules & Multiplayer Popup) */
 .modal-bg{position:fixed;inset:0;background:rgba(43,42,31,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:30;display:grid;place-items:center;padding:16px;animation:fadeIn .2s ease}
@@ -628,7 +623,9 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
   .menu-nav{max-width:420px;width:100%;margin:0 auto 2px}
   .rules-btn{display:none}
   .menu-panel{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:minmax(0,1fr);gap:22px;align-items:stretch}
-  .menu-panel > .rules{display:block;align-self:center;max-height:100%;overflow-y:auto;padding:16px 18px 14px}
+  .menu-panel > .menu-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;align-self:center;max-height:100%;overflow-y:auto;padding:10px 2px 4px;scrollbar-width:none}
+  .menu-panel > .menu-side::-webkit-scrollbar{display:none}
+  .menu-side > .rules{width:100%;padding:16px 18px 14px}
   .menu-main{height:100%;max-height:100%;min-height:0;justify-content:center;gap:8px}
   #mpPanel .menu-main{overflow-y:auto;scrollbar-width:none}
   #mpPanel .menu-main::-webkit-scrollbar{display:none}
@@ -670,11 +667,12 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
   .seg button{padding:5px 5px 4px}
   .seg button span.t{font-size:19px}
   .btn.wide{font-size:22px;padding:5px 12px 4px;margin-top:0}
-  .menu-panel > .rules{padding:12px 14px 11px}
+  .menu-panel > .menu-side{gap:10px}
+  .menu-side > .rules{padding:12px 14px 11px}
   .rules h3{font-size:22px;margin-bottom:4px}
   .rules ul{gap:4px;font-size:12.5px}
-  .retro-unit{padding:1px 5px 1px 6px}
-  .retro-d{width:12.5px;height:16px;font-size:11px}
+  .retro-unit{padding:3px 7px 3px 8px}
+  .retro-d{width:13.5px;height:18px;font-size:12px}
 }
 
 @media (min-width: 820px) and (max-height: 605px){
@@ -739,15 +737,24 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
         <div id="diffSeg" class="seg"></div>
         <button id="playBtn" class="btn primary wide">Let’s play! <span class="ico" data-i="play"></span></button>
       </div>
-      <div class="rules tape" id="soloRules">
-        <h3>How it works</h3>
-        <ul>
-          <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Start with <b>3 lives</b>. A miss costs one.</span></li>
-          <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Spot on: <b>+1 life and +5 coins</b>. Close: <b>+1 coin</b>.</span></li>
-          <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span>Get <b>3 correct answers in a row</b> to earn double coins.</span></li>
-          <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>An <b>outlier</b> sneaks in occasionally. Catch it.</span></li>
-          <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Switch modes between rounds.</span></li>
-        </ul>
+      <div class="menu-side">
+        <div class="rules tape" id="soloRules">
+          <h3>How it works</h3>
+          <ul>
+            <li><span class="ico" data-i="heart" style="color:var(--coral)"></span><span>Start with <b>3 lives</b>. A miss costs one.</span></li>
+            <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Spot on: <b>+1 life and +5 coins</b>. Close: <b>+1 coin</b>.</span></li>
+            <li><span class="ico" data-i="fire" style="color:var(--coral)"></span><span>Get <b>3 correct answers in a row</b> to earn double coins.</span></li>
+            <li><span class="ico" data-i="lens" style="color:var(--blue)"></span><span>An <b>outlier</b> sneaks in occasionally. Catch it.</span></li>
+            <li><span class="ico" data-i="swap" style="color:var(--moss)"></span><span>Switch modes between rounds.</span></li>
+          </ul>
+        </div>
+        <div class="retro-side">
+          <div class="retro-unit games" title="Total games played">
+            <span class="retro-lbl">GAMES</span>
+            <span class="retro-digits" data-cnt-games aria-live="polite"></span>
+          </div>
+          <span class="sign">Hand-drawn (well, almost) by Álvaro Ponte</span>
+        </div>
       </div>
     </div>
 
@@ -782,40 +789,36 @@ input[type=range].count-slider{background:linear-gradient(90deg,#e8e3fc 0%,#c4b5
         <div id="mpConnStatus" class="mp-conn-status" role="status" aria-live="polite"></div>
       </div>
 
-      <div class="rules tape" id="mpRules">
-        <h3>How multiplayer works</h3>
-        <ul>
-          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>32 players</b> via peer-to-peer rooms. No login needed.</span></li>
-          <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone sees the <b>exact same scatter plot</b> at the same time before the timer runs out.</span></li>
-          <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round based on accuracy, plus <b>+15 sharpest</b> &amp; <b>+10 streak</b> bonuses.</span></li>
-          <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>Compare everyone’s guesses, lines, targets &amp; drawn plots together after each round!</span></li>
-        </ul>
-      </div>
+      <div class="menu-side">
+        <div class="rules tape" id="mpRules">
+          <h3>How multiplayer works</h3>
+          <ul>
+            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Play live with up to <b>32 players</b> via peer-to-peer rooms. No login needed.</span></li>
+            <li><span class="ico" data-i="clock" style="color:var(--blue)"></span><span>Everyone sees the <b>exact same scatter plot</b> at the same time before the timer runs out.</span></li>
+            <li><span class="ico" data-i="target" style="color:var(--green)"></span><span>Up to <b>100 pts</b> per round based on accuracy, plus <b>+15 sharpest</b> &amp; <b>+10 streak</b> bonuses.</span></li>
+            <li><span class="ico" data-i="eye" style="color:var(--orange)"></span><span>Compare everyone’s guesses, lines, targets &amp; drawn plots together after each round!</span></li>
+          </ul>
+        </div>
 
-      <div class="rules tape" id="teamRules" style="display:none">
-        <h3>How team mode works</h3>
-        <ul>
-          <li><span class="ico" data-i="team" style="color:var(--blue)"></span><span>Join an existing team or <b>create your own</b> inside the room — up to <b>12 teams &amp; 32 players</b> at once!</span></li>
-          <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Every teammate answers independently, then your team’s guesses <b>average &amp; fuse</b> into one consensus answer.</span></li>
-          <li><span class="ico" data-i="line" style="color:var(--orange)"></span><span>Watch each teammate’s <b>individual line or guess visually merge</b> into the team average on reveal!</span></li>
-          <li><span class="ico" data-i="trophy" style="color:var(--green)"></span><span>Teams accumulate points every round (+15 sharpest team &amp; +10 streak) to win the <b>Team Podium</b>.</span></li>
-        </ul>
+        <div class="rules tape" id="teamRules" style="display:none">
+          <h3>How team mode works</h3>
+          <ul>
+            <li><span class="ico" data-i="team" style="color:var(--blue)"></span><span>Join an existing team or <b>create your own</b> inside the room — up to <b>12 teams &amp; 32 players</b> at once!</span></li>
+            <li><span class="ico" data-i="users" style="color:var(--moss)"></span><span>Every teammate answers independently, then your team’s guesses <b>average &amp; fuse</b> into one consensus answer.</span></li>
+            <li><span class="ico" data-i="line" style="color:var(--orange)"></span><span>Watch each teammate’s <b>individual line or guess visually merge</b> into the team average on reveal!</span></li>
+            <li><span class="ico" data-i="trophy" style="color:var(--green)"></span><span>Teams accumulate points every round (+15 sharpest team &amp; +10 streak) to win the <b>Team Podium</b>.</span></li>
+          </ul>
+        </div>
+
+        <div class="retro-side">
+          <div class="retro-unit games" title="Total games played">
+            <span class="retro-lbl">GAMES</span>
+            <span class="retro-digits" data-cnt-games aria-live="polite"></span>
+          </div>
+          <span class="sign">Hand-drawn (well, almost) by Álvaro Ponte</span>
+        </div>
       </div>
     </div>
-
-    <footer class="retro-foot">
-      <div class="retro-bar" aria-label="Retro site counters">
-        <div class="retro-unit views" title="Total visits">
-          <span class="retro-lbl">VIEWS</span>
-          <span id="cntViews" class="retro-digits" aria-live="polite"></span>
-        </div>
-        <div class="retro-unit games" title="Total games played">
-          <span class="retro-lbl">GAMES</span>
-          <span id="cntGames" class="retro-digits" aria-live="polite"></span>
-        </div>
-      </div>
-      <span class="sign">Hand-drawn (well, almost) by Álvaro Ponte</span>
-    </footer>
   </section>
 
   <section id="lobby" class="screen mob-tab-teams">
@@ -2551,12 +2554,12 @@ function refreshMenu(){
   $('#diffHint').textContent=DIFFS[S.diff].hint;
 }
 
-/* ================= Retro Global Counters (Netlify Blobs + local fallback) ================= */
+/* ================= Retro Global Games Counter (Netlify Blobs + local fallback) ================= */
 const SITE_STATS=(()=>{
-  const LS_KEY='gtc_retro_stats_v1',SS_KEY='gtc_viewed_v1',API='/.netlify/functions/stats';
-  let cur={views:0,games:0},prev={views:-1,games:-1};
+  const LS_KEY='gtc_retro_stats_v1',API='/.netlify/functions/stats';
+  let cur={games:0},prev={games:-1};
   function loadCache(){
-    try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');cur.views=Math.max(0,Math.floor(+d.views||0));cur.games=Math.max(0,Math.floor(+d.games||0))}catch(e){}
+    try{const d=JSON.parse(localStorage.getItem(LS_KEY)||'{}');cur.games=Math.max(0,Math.floor(+d.games||0))}catch(e){}
   }
   function saveCache(){try{localStorage.setItem(LS_KEY,JSON.stringify(cur))}catch(e){}}
   function renderDigits(el,val,oldVal){
@@ -2566,14 +2569,12 @@ const SITE_STATS=(()=>{
     el.innerHTML=[...s].map((ch,i)=>`<i class="retro-d${os&&os[i]!==ch?' bump':''}">${ch}</i>`).join('');
   }
   function paint(){
-    renderDigits($('#cntViews'),cur.views,prev.views);
-    renderDigits($('#cntGames'),cur.games,prev.games);
-    prev={views:cur.views,games:cur.games};
+    document.querySelectorAll('[data-cnt-games]').forEach(el=>renderDigits(el,cur.games,prev.games));
+    prev={games:cur.games};
   }
   function apply(data){
     if(!data||typeof data!=='object')return;
-    const v=Math.floor(Number(data.views)),g=Math.floor(Number(data.games));
-    if(isFinite(v)&&v>=0)cur.views=v;
+    const g=Math.floor(Number(data.games));
     if(isFinite(g)&&g>=0)cur.games=g;
     saveCache();paint();
   }
@@ -2583,19 +2584,13 @@ const SITE_STATS=(()=>{
       const r=await fetch(API,opts);
       if(!r.ok)throw new Error(r.status);
       const data=await r.json();
-      if(typeof data.views==='number'&&typeof data.games==='number'){apply(data);return}
+      if(typeof data.games==='number'){apply(data);return}
     }catch(e){}
     // Offline / local static server fallback
-    if(event==='view')cur.views++;
-    else if(event==='game')cur.games++;
+    if(event==='game')cur.games++;
     saveCache();paint();
   }
-  function init(){
-    loadCache();paint();
-    let seen=false;
-    try{seen=sessionStorage.getItem(SS_KEY)==='1';if(!seen)sessionStorage.setItem(SS_KEY,'1')}catch(e){}
-    sync(seen?null:'view');
-  }
+  function init(){loadCache();paint();sync(null)}
   function trackGame(){sync('game')}
   return{init,trackGame};
 })();
