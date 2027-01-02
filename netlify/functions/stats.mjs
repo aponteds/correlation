@@ -41,7 +41,7 @@ export default async (req) => {
 
         const opts = res && res.etag ? { onlyIfMatch: res.etag } : { onlyIfNew: true };
         const wr = await store.setJSON(KEY, cur, opts);
-        if(wr && wr.modified !== false){
+        if(!wr || wr.modified !== false){
           return new Response(JSON.stringify(cur), { status: 200, headers: HEADERS });
         }
       }
