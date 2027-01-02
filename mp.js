@@ -1148,6 +1148,7 @@
     MP.roundIdx = 0;
     MP.lastReveal = null;
     MP.lastMatchOver = null;
+    if(G.trackGame) G.trackGame();
     hostLaunchRound(0);
   }
 
